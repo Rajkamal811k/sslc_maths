@@ -1,5 +1,14 @@
 from app.models.user import OAuthAccount, User, UserSession, VerificationToken
-from app.models.curriculum import Chapter, Question, QuizResult, StudentProgress, TextbookPDF
+from app.models.curriculum import (
+    Chapter,
+    ChapterJourney,
+    Question,
+    QuizResult,
+    StudentProgress,
+    StudentStageProgress,
+    SumReflection,
+    TextbookPDF,
+)
 
 __all__ = [
     "User",
@@ -7,8 +16,11 @@ __all__ = [
     "UserSession",
     "VerificationToken",
     "Chapter",
+    "ChapterJourney",
     "Question",
     "TextbookPDF",
     "StudentProgress",
+    "StudentStageProgress",
+    "SumReflection",
     "QuizResult",
 ]

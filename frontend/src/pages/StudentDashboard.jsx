@@ -74,7 +74,7 @@ export function StudentDashboard() {
             <Link
               to={
                 progress?.continue_chapter_id
-                  ? `/practice?chapter=${progress.continue_chapter_id}`
+                  ? `/learn/${progress.continue_chapter_id}`
                   : "/practice"
               }
               className="inline-flex items-center gap-2 rounded-full bg-purple-600 hover:bg-purple-700 px-7 py-3 text-sm font-extrabold uppercase tracking-wider text-white shadow-md shadow-purple-200 transition"
@@ -163,7 +163,7 @@ export function StudentDashboard() {
                   return (
                     <Link
                       key={ch.chapter_id}
-                      to={`/practice?chapter=${ch.chapter_id}`}
+                      to={`/learn/${ch.chapter_id}`}
                       className={`group rounded-3xl ${theme.bg} border ${theme.border} p-5 flex flex-col justify-between gap-4 hover:-translate-y-1 transition shadow-sm`}
                     >
                       <div>
@@ -202,24 +202,51 @@ export function StudentDashboard() {
               </div>
             </section>
 
-            {/* Weak Topics & Previous Quiz Results */}
+            {/* Formula Mastery & Sum Reflections + Weak Topics */}
             <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="rounded-3xl bg-white p-6 border border-purple-100 shadow-sm">
-                <h2 className="text-lg font-black text-slate-900">{t.weakTopics}</h2>
-                {progress?.weak_topics?.length ? (
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {progress.weak_topics.map((topic) => (
-                      <span
-                        key={topic}
-                        className="rounded-full bg-amber-100 border border-amber-300 px-3.5 py-1.5 text-xs font-extrabold text-amber-900"
-                      >
-                        {topic}
-                      </span>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="mt-4 text-sm font-semibold text-emerald-700">{t.noWeakTopics}</p>
-                )}
+              <div className="rounded-3xl bg-white p-6 border border-purple-100 shadow-sm space-y-4">
+                <div>
+                  <h2 className="text-lg font-black text-slate-900">Formula Mastery</h2>
+                  <p className="mt-1 text-2xl font-black text-purple-600">
+                    {progress?.formulas_mastered ?? 0} / 8 Chapters
+                  </p>
+                </div>
+                <div className="border-t border-slate-100 pt-4">
+                  <h3 className="text-sm font-black text-slate-900">Recent Sum Reflections</h3>
+                  {progress?.recent_reflections?.length ? (
+                    <ul className="mt-2 space-y-2">
+                      {progress.recent_reflections.map((ref, idx) => (
+                        <li key={idx} className="rounded-xl bg-[#F5F3FF] p-2.5 text-xs">
+                          <p className="font-extrabold text-purple-800">{ref.chapter_title}</p>
+                          <p className="font-semibold text-slate-600">
+                            {ref.confidence} • {ref.struggle_reason}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-2 text-xs font-semibold text-slate-500">
+                      Complete a chapter&apos;s 8-stage journey to save your first reflection!
+                    </p>
+                  )}
+                </div>
+                <div className="border-t border-slate-100 pt-4">
+                  <h3 className="text-sm font-black text-slate-900">{t.weakTopics}</h3>
+                  {progress?.weak_topics?.length ? (
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {progress.weak_topics.map((topic) => (
+                        <span
+                          key={topic}
+                          className="rounded-full bg-amber-100 border border-amber-300 px-3 py-1 text-xs font-extrabold text-amber-900"
+                        >
+                          {topic}
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="mt-2 text-xs font-semibold text-emerald-700">{t.noWeakTopics}</p>
+                  )}
+                </div>
               </div>
 
               <div className="lg:col-span-2 rounded-3xl bg-white p-6 border border-purple-100 shadow-sm">

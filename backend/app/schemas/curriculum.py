@@ -126,6 +126,35 @@ class ChapterProgressSummary(BaseModel):
     accuracy: float
 
 
+class ReflectionSummaryItem(BaseModel):
+    chapter_id: str
+    chapter_title: str
+    confidence: str
+    struggle_reason: str
+    takeaway_note: str
+    created_at: datetime
+
+
+class StageCompleteRequest(BaseModel):
+    score: float = Field(default=100.0, ge=0.0, le=100.0)
+
+
+class SumReflectionRequest(BaseModel):
+    confidence: str = Field(..., min_length=2, max_length=30)
+    struggle_reason: str = Field(..., min_length=2, max_length=120)
+    takeaway_note: str = Field(default="", max_length=500)
+
+
+class ChapterJourneyResponse(BaseModel):
+    chapter_id: str
+    chapter_number: int
+    title_en: str
+    title_ta: str
+    stages: dict
+    completed_stages: list[int]
+    latest_reflection: ReflectionSummaryItem | None = None
+
+
 class StudentDashboardProgressResponse(BaseModel):
     total_attempted: int
     correct_answers: int
@@ -135,6 +164,8 @@ class StudentDashboardProgressResponse(BaseModel):
     weak_topics: list[str]
     chapter_progress: list[ChapterProgressSummary]
     continue_chapter_id: str | None = None
+    formulas_mastered: int = 0
+    recent_reflections: list[ReflectionSummaryItem] = Field(default_factory=list)
 
 
 class AdminStudentSummary(BaseModel):

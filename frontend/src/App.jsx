@@ -6,6 +6,7 @@ import { AdminDashboard } from "./pages/AdminDashboard";
 import { AdminLogin } from "./pages/AdminLogin";
 import { ForgotPassword } from "./pages/ForgotPassword";
 import { Home } from "./pages/Home";
+import { LearningJourney } from "./pages/LearningJourney";
 import { Login } from "./pages/Login";
 import { Practice } from "./pages/Practice";
 import { PrivacyPolicy } from "./pages/PrivacyPolicy";
@@ -42,6 +43,14 @@ export function AppRoutes() {
         element={
           <ProtectedRoute requiredRole="student">
             <Practice />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/learn/:chapterId"
+        element={
+          <ProtectedRoute requiredRole="student">
+            <LearningJourney />
           </ProtectedRoute>
         }
       />

@@ -4,9 +4,18 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.dependencies.auth import get_current_student, require_csrf
-from app.models.curriculum import Chapter, Question, QuizResult, StudentProgress
+from app.models.curriculum import (
+    Chapter,
+    ChapterJourney,
+    Question,
+    QuizResult,
+    StudentProgress,
+    StudentStageProgress,
+    SumReflection,
+)
 from app.models.user import User
 from app.schemas.curriculum import (
+    ChapterJourneyResponse,
     ChapterProgressSummary,
     ChapterResponse,
     PracticeAnswerRequest,
@@ -14,7 +23,10 @@ from app.schemas.curriculum import (
     QuestionResponse,
     QuizResultResponse,
     QuizSubmitRequest,
+    ReflectionSummaryItem,
+    StageCompleteRequest,
     StudentDashboardProgressResponse,
+    SumReflectionRequest,
 )
 
 router = APIRouter(prefix="/students", tags=["students"])
@@ -125,6 +137,35 @@ def get_student_progress(
     if not continue_chapter_id and chapters:
         continue_chapter_id = chapters[0].id
 
+    formulas_mastered = (
+        db.query(StudentStageProgress)
+        .filter(
+            StudentStageProgress.user_id == current_user.id,
+            StudentStageProgress.stage_number == 3,
+        )
+        .count()
+    )
+
+    ch_title_map = {ch.id: ch.title_en for ch in chapters}
+    reflections = (
+        db.query(SumReflection)
+        .filter(SumReflection.user_id == current_user.id)
+        .order_by(SumReflection.created_at.desc())
+        .limit(3)
+        .all()
+    )
+    recent_reflections = [
+        ReflectionSummaryItem(
+            chapter_id=r.chapter_id,
+            chapter_title=ch_title_map.get(r.chapter_id, "Chapter"),
+            confidence=r.confidence,
+            struggle_reason=r.struggle_reason,
+            takeaway_note=r.takeaway_note,
+            created_at=r.created_at,
+        )
+        for r in reflections
+    ]
+
     return StudentDashboardProgressResponse(
         total_attempted=total_attempted,
         correct_answers=correct_answers,
@@ -134,6 +175,8 @@ def get_student_progress(
         weak_topics=weak_topics,
         chapter_progress=chapter_summaries,
         continue_chapter_id=continue_chapter_id,
+        formulas_mastered=formulas_mastered,
+        recent_reflections=recent_reflections,
     )
 
 
@@ -294,3 +337,165 @@ def submit_quiz(
     db.commit()
     db.refresh(result)
     return result
+
+
+@router.get("/chapters/{chapter_id}/journey", response_model=ChapterJourneyResponse)
+def get_chapter_journey(
+    chapter_id: str,
+    current_user: User = Depends(get_current_student),
+    db: Session = Depends(get_db),
+):
+    chapter = (
+        db.query(Chapter)
+        .filter(Chapter.id == chapter_id, Chapter.is_published.is_(True))
+        .first()
+    )
+    if not chapter:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Chapter not found.")
+
+    journey = db.query(ChapterJourney).filter(ChapterJourney.chapter_id == chapter.id).first()
+    stages = journey.stages_json if journey else {}
+
+    completed_rows = (
+        db.query(StudentStageProgress)
+        .filter(
+            StudentStageProgress.user_id == current_user.id,
+            StudentStageProgress.chapter_id == chapter.id,
+        )
+        .all()
+    )
+    completed_stages = sorted({r.stage_number for r in completed_rows})
+
+    latest_ref = (
+        db.query(SumReflection)
+        .filter(
+            SumReflection.user_id == current_user.id,
+            SumReflection.chapter_id == chapter.id,
+        )
+        .order_by(SumReflection.created_at.desc())
+        .first()
+    )
+    latest_reflection = (
+        ReflectionSummaryItem(
+            chapter_id=chapter.id,
+            chapter_title=chapter.title_en,
+            confidence=latest_ref.confidence,
+            struggle_reason=latest_ref.struggle_reason,
+            takeaway_note=latest_ref.takeaway_note,
+            created_at=latest_ref.created_at,
+        )
+        if latest_ref
+        else None
+    )
+
+    return ChapterJourneyResponse(
+        chapter_id=chapter.id,
+        chapter_number=chapter.number,
+        title_en=chapter.title_en,
+        title_ta=chapter.title_ta,
+        stages=stages,
+        completed_stages=completed_stages,
+        latest_reflection=latest_reflection,
+    )
+
+
+@router.post("/chapters/{chapter_id}/stages/{stage_number}/complete")
+def complete_journey_stage(
+    chapter_id: str,
+    stage_number: int,
+    payload: StageCompleteRequest,
+    current_user: User = Depends(get_current_student),
+    db: Session = Depends(get_db),
+    _: None = Depends(require_csrf),
+):
+    if stage_number < 1 or stage_number > 8:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Stage must be between 1 and 8.")
+
+    chapter = db.query(Chapter).filter(Chapter.id == chapter_id).first()
+    if not chapter:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Chapter not found.")
+
+    existing = (
+        db.query(StudentStageProgress)
+        .filter(
+            StudentStageProgress.user_id == current_user.id,
+            StudentStageProgress.chapter_id == chapter_id,
+            StudentStageProgress.stage_number == stage_number,
+        )
+        .first()
+    )
+    if existing:
+        existing.score = payload.score
+    else:
+        db.add(
+            StudentStageProgress(
+                user_id=current_user.id,
+                chapter_id=chapter_id,
+                stage_number=stage_number,
+                score=payload.score,
+            )
+        )
+    db.commit()
+
+    completed = sorted({
+        r.stage_number
+        for r in db.query(StudentStageProgress)
+        .filter(
+            StudentStageProgress.user_id == current_user.id,
+            StudentStageProgress.chapter_id == chapter_id,
+        )
+        .all()
+    })
+    return {"completed_stages": completed}
+
+
+@router.post("/chapters/{chapter_id}/reflection", response_model=ReflectionSummaryItem)
+def save_sum_reflection(
+    chapter_id: str,
+    payload: SumReflectionRequest,
+    current_user: User = Depends(get_current_student),
+    db: Session = Depends(get_db),
+    _: None = Depends(require_csrf),
+):
+    chapter = db.query(Chapter).filter(Chapter.id == chapter_id).first()
+    if not chapter:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Chapter not found.")
+
+    ref = SumReflection(
+        user_id=current_user.id,
+        chapter_id=chapter_id,
+        confidence=payload.confidence.strip(),
+        struggle_reason=payload.struggle_reason.strip(),
+        takeaway_note=payload.takeaway_note.strip(),
+    )
+    db.add(ref)
+
+    existing_stage8 = (
+        db.query(StudentStageProgress)
+        .filter(
+            StudentStageProgress.user_id == current_user.id,
+            StudentStageProgress.chapter_id == chapter_id,
+            StudentStageProgress.stage_number == 8,
+        )
+        .first()
+    )
+    if not existing_stage8:
+        db.add(
+            StudentStageProgress(
+                user_id=current_user.id,
+                chapter_id=chapter_id,
+                stage_number=8,
+                score=100.0,
+            )
+        )
+
+    db.commit()
+    db.refresh(ref)
+    return ReflectionSummaryItem(
+        chapter_id=chapter.id,
+        chapter_title=chapter.title_en,
+        confidence=ref.confidence,
+        struggle_reason=ref.struggle_reason,
+        takeaway_note=ref.takeaway_note,
+        created_at=ref.created_at,
+    )

@@ -1,4 +1,5 @@
 from sqlalchemy.orm import Session
+from app.journey_seed import seed_journeys
 from app.models.curriculum import Chapter, Question
 
 SEED_CHAPTERS = [
@@ -255,4 +256,9 @@ def seed_curriculum(db: Session) -> dict[str, int]:
                 questions_created += 1
 
     db.commit()
-    return {"chapters_created": chapters_created, "questions_created": questions_created}
+    journeys_seeded = seed_journeys(db)
+    return {
+        "chapters_created": chapters_created,
+        "questions_created": questions_created,
+        "journeys_seeded": journeys_seeded,
+    }
