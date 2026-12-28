@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { vi } from "vitest";
 import { LanguageProvider } from "../context/LanguageContext";
 import { Login } from "../pages/Login";
+import { reinsertQuestion, shuffleOptions } from "../pages/MasteryQuiz";
 import { MathSymbols } from "../pages/MathSymbols";
 import { Register } from "../pages/Register";
 
@@ -79,5 +80,18 @@ describe("Magizh Maths Academy Auth UI", () => {
     expect(screen.getByText(/Both sides have the exact same value/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "தமிழ்" }));
     expect(screen.getByText(/இரு பக்கங்களின் மதிப்பும் ஒரே அளவாக/i)).toBeInTheDocument();
+  });
+
+  it("re-inserts missed quiz questions 2 slots later with shuffled options", () => {
+    const q1 = { id: "q1", options_json: ["A", "B", "C", "D"] };
+    const rest = [
+      { id: "q2", options_json: ["1", "2"] },
+      { id: "q3", options_json: ["3", "4"] },
+      { id: "q4", options_json: ["5", "6"] },
+    ];
+    const nextQueue = reinsertQuestion(rest, q1, 2);
+    expect(nextQueue.map((q) => q.id)).toEqual(["q2", "q3", "q1", "q4"]);
+    expect(nextQueue[2].isRepeat).toBe(true);
+    expect(shuffleOptions(q1.options_json).map((o) => o.originalIndex).sort()).toEqual([0, 1, 2, 3]);
   });
 });

@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { BookOpen, Home as HomeIcon, LayoutDashboard, LogOut, Pi, ShieldCheck, User } from "lucide-react";
+import { BookOpen, Home as HomeIcon, LayoutDashboard, LogOut, Pi, ShieldCheck, Trophy, User } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
 import { Avatar } from "./Avatar";
@@ -49,6 +49,10 @@ export function Navbar() {
               <Link to="/practice" className={navLinkClass("/practice")}>
                 <BookOpen className="h-4 w-4" />
                 <span className="hidden md:inline">{t.practice}</span>
+              </Link>
+              <Link to="/quiz" className={navLinkClass("/quiz")}>
+                <Trophy className="h-4 w-4" />
+                <span className="hidden md:inline">{lang === "ta" ? "வினாடி வினா" : "Quiz"}</span>
               </Link>
               <Link to="/symbols" className={navLinkClass("/symbols")}>
                 <Pi className="h-4 w-4" />

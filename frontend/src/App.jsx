@@ -11,6 +11,7 @@ const AdminDashboard = lazy(() => import("./pages/AdminDashboard").then((m) => (
 const AdminLogin = lazy(() => import("./pages/AdminLogin").then((m) => ({ default: m.AdminLogin })));
 const ForgotPassword = lazy(() => import("./pages/ForgotPassword").then((m) => ({ default: m.ForgotPassword })));
 const LearningJourney = lazy(() => import("./pages/LearningJourney").then((m) => ({ default: m.LearningJourney })));
+const MasteryQuiz = lazy(() => import("./pages/MasteryQuiz").then((m) => ({ default: m.MasteryQuiz })));
 const MathSymbols = lazy(() => import("./pages/MathSymbols").then((m) => ({ default: m.MathSymbols })));
 const Practice = lazy(() => import("./pages/Practice").then((m) => ({ default: m.Practice })));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy").then((m) => ({ default: m.PrivacyPolicy })));
@@ -64,6 +65,14 @@ export function AppRoutes() {
           element={
             <ProtectedRoute requiredRole="student">
               <LearningJourney />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/quiz"
+          element={
+            <ProtectedRoute requiredRole="student">
+              <MasteryQuiz />
             </ProtectedRoute>
           }
         />

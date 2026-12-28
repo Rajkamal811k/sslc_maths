@@ -193,6 +193,33 @@ def get_student_progress(
     )
 
 
+@router.get("/quiz-questions", response_model=list[QuestionResponse])
+def get_quiz_questions(
+    chapter_id: str | None = None,
+    current_user: User = Depends(get_current_student),
+    db: Session = Depends(get_db),
+):
+    """Return published questions for a specific chapter or all chapters combined."""
+    query = db.query(Question).filter(Question.is_published.is_(True))
+    if chapter_id:
+        query = query.filter(Question.chapter_id == chapter_id)
+    questions = query.order_by(Question.created_at.asc()).all()
+    return [
+        QuestionResponse(
+            id=q.id,
+            chapter_id=q.chapter_id,
+            question_text_en=q.question_text_en,
+            question_text_ta=q.question_text_ta,
+            options_json=q.options_json,
+            topic=q.topic,
+            difficulty=q.difficulty,
+            is_verified=q.is_verified,
+            is_published=q.is_published,
+        )
+        for q in questions
+    ]
+
+
 @router.get("/retry-questions", response_model=list[QuestionResponse])
 def get_retry_questions(
     current_user: User = Depends(get_current_student),

@@ -72,6 +72,12 @@ export function StudentDashboard() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
+              <Link
+                to="/quiz"
+                className="inline-flex items-center gap-2 rounded-lg bg-white hover:bg-[#FFE596] px-5 py-3 text-sm font-black text-[#141D3D] shadow-md transition"
+              >
+                <span>Mastery Quiz</span>
+              </Link>
               {(progress?.retry_count ?? 0) > 0 && (
                 <Link
                   to="/practice?mode=retry"
