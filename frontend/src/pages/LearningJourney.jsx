@@ -89,7 +89,9 @@ export function LearningJourney() {
 
   // Stage 6: Exercise state
   const [exChoice, setExChoice] = useState(null);
-  const [exChecked, setExChecked] = useState(false);
+  const [exCorrect, setExCorrect] = useState(false);
+  const [exAttempts, setExAttempts] = useState(0);
+  const [exShowSolution, setExShowSolution] = useState(false);
   const [showHint, setShowHint] = useState(false);
 
   // Stage 7: Sum Drill state
@@ -599,22 +601,42 @@ export function LearningJourney() {
                       type="button"
                       onClick={() => {
                         setExChoice(oIdx);
-                        setExChecked(true);
+                        if (oIdx === ex.correct) {
+                          setExCorrect(true);
+                          setExShowSolution(true);
+                        } else {
+                          setExAttempts((n) => n + 1);
+                          setShowHint(true);
+                        }
                       }}
                       className={`rounded-xl border p-3 text-sm font-bold ${
                         exChoice === oIdx
                           ? oIdx === ex.correct
                             ? "bg-emerald-50 border-emerald-500 text-emerald-800"
                             : "bg-rose-50 border-rose-400 text-rose-700"
-                          : "bg-white border-slate-200 hover:bg-purple-50"
+                          : "bg-white border-slate-200 hover:bg-[#FFE596]/50"
                       }`}
                     >
                       {opt}
                     </button>
                   ))}
                 </div>
-                {exChecked && (
-                  <p className="text-xs font-bold text-slate-700 bg-slate-50 p-3 rounded-xl">
+                {exChoice !== null && !exCorrect && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs font-bold text-rose-800">
+                    <span>Not quite! Try another option (Attempt #{exAttempts}).</span>
+                    {exAttempts >= 2 && !exShowSolution && (
+                      <button
+                        type="button"
+                        onClick={() => setExShowSolution(true)}
+                        className="underline font-extrabold text-[#141D3D]"
+                      >
+                        Show Solution
+                      </button>
+                    )}
+                  </div>
+                )}
+                {(exCorrect || exShowSolution) && (
+                  <p className="text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
                     Solution: {ex.solution}
                   </p>
                 )}
@@ -622,9 +644,9 @@ export function LearningJourney() {
             ))}
             <button
               type="button"
-              disabled={!exChecked && !completedStages.includes(6)}
+              disabled={!exCorrect && !completedStages.includes(6)}
               onClick={() => completeStage(6)}
-              className="inline-flex items-center gap-2 rounded-full bg-purple-600 hover:bg-purple-700 disabled:opacity-40 px-7 py-3 text-sm font-extrabold text-white shadow-md transition"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#C85A27] hover:bg-[#b24d1f] disabled:opacity-40 px-7 py-3 text-sm font-extrabold text-white shadow-md transition"
             >
               <span>Next: Sum Drill (Spot the Mistake!)</span>
               <ArrowRight className="h-4 w-4" />

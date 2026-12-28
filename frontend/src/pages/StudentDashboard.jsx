@@ -71,17 +71,27 @@ export function StudentDashboard() {
               </div>
             </div>
 
-            <Link
-              to={
-                progress?.continue_chapter_id
-                  ? `/learn/${progress.continue_chapter_id}`
-                  : "/practice"
-              }
-              className="inline-flex items-center gap-2 rounded-lg bg-[#C85A27] hover:bg-[#b24d1f] px-7 py-3 text-sm font-extrabold uppercase tracking-wider text-white shadow-md transition"
-            >
-              <span>{t.continuePractising}</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              {(progress?.retry_count ?? 0) > 0 && (
+                <Link
+                  to="/practice?mode=retry"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#FFD66B] hover:bg-[#FFE596] px-5 py-3 text-sm font-black text-[#141D3D] shadow-md transition"
+                >
+                  <span>Retry {progress.retry_count} Wrong</span>
+                </Link>
+              )}
+              <Link
+                to={
+                  progress?.continue_chapter_id
+                    ? `/learn/${progress.continue_chapter_id}`
+                    : "/practice"
+                }
+                className="inline-flex items-center gap-2 rounded-lg bg-[#C85A27] hover:bg-[#b24d1f] px-7 py-3 text-sm font-extrabold uppercase tracking-wider text-white shadow-md transition"
+              >
+                <span>{t.continuePractising}</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </section>
 

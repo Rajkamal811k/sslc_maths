@@ -171,6 +171,13 @@ def get_student_progress(
         for r in reflections
     ]
 
+    # Count questions whose latest attempt was incorrect (for Retry Wrong Questions)
+    seen_latest: dict[str, bool] = {}
+    for r in progress_rows:
+        if r.question_id not in seen_latest:
+            seen_latest[r.question_id] = r.is_correct
+    retry_count = sum(1 for ok in seen_latest.values() if not ok)
+
     return StudentDashboardProgressResponse(
         total_attempted=total_attempted,
         correct_answers=correct_answers,
@@ -181,8 +188,51 @@ def get_student_progress(
         chapter_progress=chapter_summaries,
         continue_chapter_id=continue_chapter_id,
         formulas_mastered=formulas_mastered,
+        retry_count=retry_count,
         recent_reflections=recent_reflections,
     )
+
+
+@router.get("/retry-questions", response_model=list[QuestionResponse])
+def get_retry_questions(
+    current_user: User = Depends(get_current_student),
+    db: Session = Depends(get_db),
+):
+    """Return questions whose most recent attempt by the student was incorrect."""
+    progress_rows = (
+        db.query(StudentProgress)
+        .filter(StudentProgress.user_id == current_user.id)
+        .order_by(StudentProgress.attempted_at.desc())
+        .all()
+    )
+    seen_latest: dict[str, bool] = {}
+    for r in progress_rows:
+        if r.question_id not in seen_latest:
+            seen_latest[r.question_id] = r.is_correct
+
+    wrong_ids = [qid for qid, ok in seen_latest.items() if not ok]
+    if not wrong_ids:
+        return []
+
+    questions = (
+        db.query(Question)
+        .filter(Question.id.in_(wrong_ids), Question.is_published.is_(True))
+        .all()
+    )
+    return [
+        QuestionResponse(
+            id=q.id,
+            chapter_id=q.chapter_id,
+            question_text_en=q.question_text_en,
+            question_text_ta=q.question_text_ta,
+            options_json=q.options_json,
+            topic=q.topic,
+            difficulty=q.difficulty,
+            is_verified=q.is_verified,
+            is_published=q.is_published,
+        )
+        for q in questions
+    ]
 
 
 @router.get("/results", response_model=list[QuizResultResponse])

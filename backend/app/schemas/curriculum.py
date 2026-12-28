@@ -165,6 +165,7 @@ class StudentDashboardProgressResponse(BaseModel):
     chapter_progress: list[ChapterProgressSummary]
     continue_chapter_id: str | None = None
     formulas_mastered: int = 0
+    retry_count: int = 0
     recent_reflections: list[ReflectionSummaryItem] = Field(default_factory=list)
 
 

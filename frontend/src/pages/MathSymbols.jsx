@@ -331,6 +331,8 @@ export function MathSymbols() {
 
             {QUIZ_QUESTIONS.map((q, qIdx) => {
               const opts = isTa && q.options_ta ? q.options_ta : q.options_en || q.options;
+              const picked = quizAnswers[qIdx];
+              const isWrong = picked !== undefined && picked !== q.correct;
               return (
                 <div key={qIdx} className="rounded-2xl bg-white border-2 border-[#E5DEC9] p-5 shadow-sm space-y-3">
                   <p className="font-extrabold text-[#141D3D]">
@@ -343,7 +345,7 @@ export function MathSymbols() {
                         type="button"
                         onClick={() => setQuizAnswers((prev) => ({ ...prev, [qIdx]: oIdx }))}
                         className={`rounded-xl border-2 p-3 text-sm font-bold transition ${
-                          quizAnswers[qIdx] === oIdx
+                          picked === oIdx
                             ? oIdx === q.correct
                               ? "bg-emerald-50 border-emerald-500 text-emerald-800"
                               : "bg-rose-50 border-rose-400 text-rose-700"
@@ -354,6 +356,13 @@ export function MathSymbols() {
                       </button>
                     ))}
                   </div>
+                  {isWrong && (
+                    <p className="text-xs font-extrabold text-rose-700">
+                      {isTa
+                        ? "சரியான பதில் இல்லை! மீண்டும் சரியான பதிலைத் தேர்ந்தெடுக்கவும்."
+                        : "Not quite! Tap another option to retry."}
+                    </p>
+                  )}
                 </div>
               );
             })}
