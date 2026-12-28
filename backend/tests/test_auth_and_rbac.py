@@ -182,14 +182,22 @@ def test_google_oauth_first_time_returning_and_no_auto_merge(client, db_session)
     assert cb_bad.status_code == 302
     assert "oauth_error=invalid_state" in cb_bad.headers["location"]
 
-    # Existing email/password account is NOT auto-merged
-    _register_and_verify(client, db_session, "localonly@example.com", "LocalPass123")
+    # Unverified email/password account is NOT auto-merged
+    client.post(
+        "/auth/register",
+        json={
+            "full_name": "Unverified Local",
+            "email": "unverified@example.com",
+            "password": "LocalPass123",
+            "confirm_password": "LocalPass123",
+        },
+    )
     fake_client.parse_id_token = AsyncMock(
         return_value={
-            "sub": "google-sub-9999",
-            "email": "localonly@example.com",
+            "sub": "google-sub-8888",
+            "email": "unverified@example.com",
             "email_verified": True,
-            "name": "Local Only",
+            "name": "Unverified Local",
         }
     )
     state3, _, signed_cookie3 = create_oauth_state_payload(mode="login")
@@ -198,6 +206,23 @@ def test_google_oauth_first_time_returning_and_no_auto_merge(client, db_session)
         cb3 = client.get(f"/auth/google/callback?state={state3}&code=xyz", follow_redirects=False)
         assert cb3.status_code == 302
         assert "account_exists_password" in cb3.headers["location"]
+
+    # Verified email/password account safely links with verified Google account
+    _register_and_verify(client, db_session, "verifiedlocal@example.com", "LocalPass123")
+    fake_client.parse_id_token = AsyncMock(
+        return_value={
+            "sub": "google-sub-9999",
+            "email": "verifiedlocal@example.com",
+            "email_verified": True,
+            "name": "Verified Local",
+        }
+    )
+    state4, _, signed_cookie4 = create_oauth_state_payload(mode="login")
+    with patch("app.routes.auth.get_google_client", return_value=fake_client):
+        client.cookies.set(OAUTH_STATE_COOKIE, signed_cookie4)
+        cb4 = client.get(f"/auth/google/callback?state={state4}&code=xyz", follow_redirects=False)
+        assert cb4.status_code == 302
+        assert "/dashboard" in cb4.headers["location"]
 
 
 def test_rbac_student_isolation_and_quiz_persistence(client, db_session):

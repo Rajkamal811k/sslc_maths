@@ -493,26 +493,35 @@ async def google_callback(request: Request, db: Session = Depends(get_db)):
     else:
         existing_email_user = db.query(User).filter(User.email == email).first()
         if existing_email_user:
-            return _error_redirect(
-                "account_exists_password",
-                "An account with this email already exists. Please sign in with your email and password, then link Google from your Profile page.",
+            if not existing_email_user.email_verified:
+                return _error_redirect(
+                    "account_exists_password",
+                    "An unverified account with this email already exists. Please verify your email and sign in with your password, then link Google from your Profile page.",
+                )
+            if not existing_email_user.is_active:
+                return _error_redirect("inactive", "Your account is inactive. Please contact support.")
+            # Both Google email and local account email are verified: safe to link
+            db.add(OAuthAccount(user_id=existing_email_user.id, provider="google", provider_subject=sub))
+            if not existing_email_user.profile_picture_url and picture:
+                existing_email_user.profile_picture_url = picture
+            db.commit()
+            user = existing_email_user
+        else:
+            user = User(
+                full_name=full_name,
+                email=email,
+                password_hash=None,
+                profile_picture_url=picture,
+                role="student",
+                class_level="10th Standard",
+                email_verified=True,
+                is_active=True,
             )
-
-        user = User(
-            full_name=full_name,
-            email=email,
-            password_hash=None,
-            profile_picture_url=picture,
-            role="student",
-            class_level="10th Standard",
-            email_verified=True,
-            is_active=True,
-        )
-        db.add(user)
-        db.flush()
-        db.add(OAuthAccount(user_id=user.id, provider="google", provider_subject=sub))
-        db.commit()
-        db.refresh(user)
+            db.add(user)
+            db.flush()
+            db.add(OAuthAccount(user_id=user.id, provider="google", provider_subject=sub))
+            db.commit()
+            db.refresh(user)
 
     raw_token, _, csrf_token = create_user_session(db, user, remember_me=True)
     target_path = "/admin" if user.role == "admin" else "/dashboard"

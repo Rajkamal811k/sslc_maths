@@ -25,11 +25,15 @@ def send_email(to_email: str, subject: str, html_body: str, text_body: str) -> N
     msg.set_content(text_body)
     msg.add_alternative(html_body, subtype="html")
 
-    with smtplib.SMTP(settings.SMTP_HOST, settings.SMTP_PORT, timeout=15) as server:
-        server.starttls()
-        if settings.SMTP_USERNAME and settings.SMTP_PASSWORD:
-            server.login(settings.SMTP_USERNAME, settings.SMTP_PASSWORD)
-        server.send_message(msg)
+    try:
+        with smtplib.SMTP(settings.SMTP_HOST, settings.SMTP_PORT, timeout=15) as server:
+            server.starttls()
+            if settings.SMTP_USERNAME and settings.SMTP_PASSWORD:
+                server.login(settings.SMTP_USERNAME, settings.SMTP_PASSWORD)
+            server.send_message(msg)
+    except Exception as exc:
+        logger.error("Failed to send email to %s via %s:%s: %s", to_email, settings.SMTP_HOST, settings.SMTP_PORT, exc)
+        raise
 
 
 def send_verification_email(to_email: str, full_name: str, token: str) -> None:
