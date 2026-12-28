@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://YOUR-BACKEND-VERCEL-URL.vercel.app/$1"
+      "destination": "https://sslc-maths-ulx9.vercel.app/$1"
     },
     {
       "source": "/(.*)",
