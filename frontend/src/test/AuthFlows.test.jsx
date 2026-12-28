@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { vi } from "vitest";
 import { LanguageProvider } from "../context/LanguageContext";
 import { Login } from "../pages/Login";
+import { MathSymbols } from "../pages/MathSymbols";
 import { Register } from "../pages/Register";
 
 vi.mock("../context/AuthContext", () => ({
@@ -64,5 +65,19 @@ describe("Magizh Maths Academy Auth UI", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Register/i }));
     expect(screen.getByRole("alert")).toHaveTextContent("Passwords do not match.");
+  });
+
+  it("switches Mathematical Symbols explanations between English and Tamil", () => {
+    render(
+      <LanguageProvider>
+        <MemoryRouter>
+          <MathSymbols />
+        </MemoryRouter>
+      </LanguageProvider>
+    );
+
+    expect(screen.getByText(/Both sides have the exact same value/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "தமிழ்" }));
+    expect(screen.getByText(/இரு பக்கங்களின் மதிப்பும் ஒரே அளவாக/i)).toBeInTheDocument();
   });
 });
