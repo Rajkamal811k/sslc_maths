@@ -138,7 +138,7 @@ export function LearningJourney() {
     Object.keys(matchedPairs).length === s4.match.pairs.length;
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#FFFDF5]">
       <Navbar />
       <main className="mx-auto max-w-5xl px-4 sm:px-6 py-8 space-y-6">
         {/* Top Breadcrumb + Chapter Title */}
@@ -146,24 +146,24 @@ export function LearningJourney() {
           <div>
             <Link
               to="/dashboard"
-              className="inline-flex items-center gap-1.5 text-xs font-extrabold text-purple-600 hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#C85A27] hover:underline"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to Dashboard
             </Link>
-            <h1 className="mt-1 text-2xl font-black text-slate-900">
+            <h1 className="font-display mt-1 text-2xl font-bold text-[#141D3D]">
               Chapter {journey.chapter_number}:{" "}
               {lang === "ta" ? journey.title_ta || journey.title_en : journey.title_en}
             </h1>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 px-4 py-1.5 text-xs font-extrabold text-purple-700 self-start">
-            <Sparkles className="h-4 w-4" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD66B] border border-[#F5C64F] px-4 py-1.5 text-xs font-extrabold text-[#141D3D] self-start">
+            <Sparkles className="h-4 w-4 text-[#C85A27]" />
             {completedStages.length} / 8 Stages Done
           </span>
         </div>
 
         {/* 8-Stage Guided Stepper */}
-        <div className="rounded-3xl bg-[#F5F3FF] border border-purple-200 p-4 overflow-x-auto">
+        <div className="rounded-2xl bg-[#141D3D] border-b-4 border-[#C85A27] p-4 overflow-x-auto">
           <div className="flex items-center gap-2 min-w-max">
             {STAGE_LABELS.map((st) => {
               const isDone = completedStages.includes(st.num);
@@ -175,14 +175,14 @@ export function LearningJourney() {
                   type="button"
                   disabled={!isUnlocked}
                   onClick={() => isUnlocked && setActiveStage(st.num)}
-                  className={`flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-extrabold transition ${
+                  className={`flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-extrabold transition ${
                     isActive
-                      ? "bg-purple-600 text-white shadow-sm"
+                      ? "bg-[#C85A27] text-white shadow-sm"
                       : isDone
-                      ? "bg-emerald-100 text-emerald-800 hover:bg-emerald-200"
+                      ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 hover:bg-emerald-500/30"
                       : isUnlocked
-                      ? "bg-white text-slate-700 border border-purple-200 hover:bg-purple-50"
-                      : "bg-white/50 text-slate-400 cursor-not-allowed"
+                      ? "bg-white/10 text-white hover:bg-white/20"
+                      : "bg-white/5 text-slate-400 cursor-not-allowed"
                   }`}
                 >
                   {isDone ? (
@@ -230,7 +230,7 @@ export function LearningJourney() {
             <button
               type="button"
               onClick={() => completeStage(1)}
-              className="inline-flex items-center gap-2 rounded-full bg-purple-600 hover:bg-purple-700 px-7 py-3 text-sm font-extrabold text-white shadow-md transition"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#C85A27] hover:bg-[#b24d1f] px-7 py-3 text-sm font-extrabold text-white shadow-md transition"
             >
               <span>Got it! Next: Symbols</span>
               <ArrowRight className="h-4 w-4" />
@@ -267,7 +267,7 @@ export function LearningJourney() {
             <button
               type="button"
               onClick={() => completeStage(2)}
-              className="inline-flex items-center gap-2 rounded-full bg-purple-600 hover:bg-purple-700 px-7 py-3 text-sm font-extrabold text-white shadow-md transition"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#C85A27] hover:bg-[#b24d1f] px-7 py-3 text-sm font-extrabold text-white shadow-md transition"
             >
               <span>I Know These Symbols! Next: Formula Mastery</span>
               <ArrowRight className="h-4 w-4" />
@@ -285,8 +285,8 @@ export function LearningJourney() {
               </span>
             </div>
 
-            <div className="rounded-2xl bg-purple-600 text-white p-6 text-center shadow-sm">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-purple-200">
+            <div className="rounded-2xl bg-[#141D3D] text-white p-6 text-center shadow-sm">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#FFD66B]">
                 {s3.formula_title}
               </p>
               <p className="mt-2 font-mono text-2xl sm:text-3xl font-black">{s3.formula}</p>
@@ -339,7 +339,7 @@ export function LearningJourney() {
               type="button"
               disabled={!formulaPassed && !completedStages.includes(3)}
               onClick={() => completeStage(3)}
-              className="inline-flex items-center gap-2 rounded-full bg-purple-600 hover:bg-purple-700 disabled:opacity-40 px-7 py-3 text-sm font-extrabold text-white shadow-md transition"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#C85A27] hover:bg-[#b24d1f] disabled:opacity-40 px-7 py-3 text-sm font-extrabold text-white shadow-md transition"
             >
               <span>Formula Mastered! Next: Warm-up</span>
               <ArrowRight className="h-4 w-4" />
@@ -478,7 +478,7 @@ export function LearningJourney() {
               type="button"
               disabled={!(mcqDone && allMatchDone && natDone) && !completedStages.includes(4)}
               onClick={() => completeStage(4)}
-              className="inline-flex items-center gap-2 rounded-full bg-purple-600 hover:bg-purple-700 disabled:opacity-40 px-7 py-3 text-sm font-extrabold text-white shadow-md transition"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#C85A27] hover:bg-[#b24d1f] disabled:opacity-40 px-7 py-3 text-sm font-extrabold text-white shadow-md transition"
             >
               <span>Warm-up Complete! Next: Example Sums</span>
               <ArrowRight className="h-4 w-4" />

@@ -80,26 +80,22 @@ export function MathSymbols() {
   const allMatchDone = Object.keys(matched).length === MATCH_ROUND.length;
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#FFFDF5]">
       {user ? (
         <Navbar />
       ) : (
-        <header className="border-b border-purple-100 bg-white/95 backdrop-blur">
+        <header className="border-b-2 border-[#F5C64F] bg-[#FFD66B]">
           <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
-            <Link to="/" className="flex items-center gap-2.5">
-              <div className="h-9 w-9 rounded-full bg-purple-600 text-white font-black flex items-center justify-center">
-                π
-              </div>
-              <span className="text-base font-black text-purple-700 uppercase">
-                {t.platformName}
-              </span>
+            <Link to="/" className="font-display text-2xl font-bold flex items-center gap-1">
+              <span className="text-[#C85A27]">Magizh</span>
+              <span className="text-[#141D3D]">Maths</span>
             </Link>
-            <nav className="flex items-center gap-5 text-xs sm:text-sm font-extrabold uppercase text-slate-600">
-              <Link to="/" className="hover:text-purple-700">Home</Link>
-              <Link to="/symbols" className="text-purple-700 border-b-2 border-purple-600 pb-0.5">
+            <nav className="flex items-center gap-5 text-xs sm:text-sm font-extrabold text-[#141D3D]">
+              <Link to="/" className="hover:text-[#C85A27]">Home</Link>
+              <Link to="/symbols" className="border-b-2 border-[#C85A27] pb-0.5">
                 Symbols
               </Link>
-              <Link to="/login" className="rounded-full bg-purple-600 text-white px-4 py-1.5 hover:bg-purple-700">
+              <Link to="/login" className="rounded-md bg-[#C85A27] text-white px-4 py-1.5 hover:bg-[#b24d1f]">
                 Login
               </Link>
             </nav>
@@ -109,20 +105,20 @@ export function MathSymbols() {
 
       <main className="mx-auto max-w-6xl px-4 sm:px-6 py-8 space-y-6">
         {/* Hero Header */}
-        <section className="rounded-3xl bg-[#F5F3FF] border border-purple-200 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <section className="rounded-2xl bg-[#141D3D] text-white border-b-4 border-[#C85A27] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-md">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-purple-200 px-3 py-1 text-xs font-extrabold text-purple-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD66B] px-3 py-1 text-xs font-extrabold text-[#141D3D]">
               <BookOpen className="h-3.5 w-3.5" />
               10th Standard Textbook Reference ({MATH_SYMBOLS.length} Symbols)
             </span>
-            <h1 className="mt-2 text-3xl font-black text-slate-900">Mathematical Symbols</h1>
-            <p className="mt-1 text-sm font-semibold text-slate-600 max-w-xl">
+            <h1 className="font-display mt-2.5 text-3xl font-bold text-white">Mathematical Symbols</h1>
+            <p className="mt-1 text-sm font-semibold text-slate-200 max-w-xl">
               Every symbol from your 10th Standard Maths textbook in one place—with meanings, simple explanations, examples, flashcards, and a quick quiz!
             </p>
           </div>
 
           {/* Mode Tabs */}
-          <div className="inline-flex rounded-full bg-white border border-purple-200 p-1 shadow-sm self-start">
+          <div className="inline-flex rounded-xl bg-[#1E2A54] border border-white/10 p-1 shadow-sm self-start">
             {[
               { id: "browse", label: "Browse All", icon: BookOpen },
               { id: "flashcards", label: "Flashcards", icon: Layers },
@@ -134,10 +130,10 @@ export function MathSymbols() {
                   key={tab.id}
                   type="button"
                   onClick={() => setMode(tab.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-extrabold transition ${
                     mode === tab.id
-                      ? "bg-purple-600 text-white shadow-sm"
-                      : "text-slate-600 hover:text-purple-700"
+                      ? "bg-[#C85A27] text-white shadow-sm"
+                      : "text-slate-200 hover:text-[#FFD66B]"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -161,7 +157,7 @@ export function MathSymbols() {
                   setCardIdx(0);
                 }}
                 placeholder="Search symbol or meaning..."
-                className="w-full rounded-full border border-purple-200 bg-white pl-10 pr-4 py-2 text-sm font-semibold focus:border-purple-600 focus:outline-none"
+                className="w-full rounded-xl border-2 border-[#E5DEC9] bg-white pl-10 pr-4 py-2 text-sm font-semibold focus:border-[#C85A27] focus:outline-none"
               />
             </div>
 
@@ -175,10 +171,10 @@ export function MathSymbols() {
                     setCardIdx(0);
                     setFlipped(false);
                   }}
-                  className={`rounded-full px-4 py-1.5 text-xs font-extrabold border transition ${
+                  className={`rounded-lg px-4 py-1.5 text-xs font-extrabold border-2 transition ${
                     category === cat
-                      ? "bg-purple-600 text-white border-purple-600"
-                      : "bg-white text-slate-600 border-purple-200 hover:bg-purple-50"
+                      ? "bg-[#C85A27] text-white border-[#C85A27]"
+                      : "bg-white text-[#141D3D] border-[#E5DEC9] hover:bg-[#FFE596]"
                   }`}
                 >
                   {cat}
@@ -194,18 +190,18 @@ export function MathSymbols() {
             {filtered.map((item, idx) => (
               <div
                 key={`${item.symbol}-${idx}`}
-                className="rounded-3xl bg-white border border-purple-100 p-5 shadow-sm hover:border-purple-300 transition flex flex-col justify-between gap-3"
+                className="rounded-2xl bg-white border-2 border-[#E5DEC9] p-5 shadow-sm hover:border-[#C85A27] transition flex flex-col justify-between gap-3"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex min-w-[3rem] h-11 px-3 rounded-2xl bg-[#F5F3FF] border border-purple-200 text-purple-700 font-mono text-xl font-black items-center justify-center">
+                    <span className="inline-flex min-w-[3rem] h-11 px-3 rounded-xl bg-[#FFD66B] border-2 border-[#F5C64F] text-[#141D3D] font-mono text-xl font-black items-center justify-center">
                       {item.symbol}
                     </span>
-                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-extrabold text-slate-600">
+                    <span className="rounded-full bg-[#141D3D]/5 px-2.5 py-1 text-[10px] font-extrabold text-[#141D3D]">
                       {item.category}
                     </span>
                   </div>
-                  <h2 className="mt-3 text-lg font-black text-slate-900 capitalize">
+                  <h2 className="mt-3 text-lg font-black text-[#141D3D] capitalize">
                     {item.meaning}
                   </h2>
                   <p className="mt-1 text-xs font-semibold text-slate-600 leading-relaxed">
@@ -213,9 +209,9 @@ export function MathSymbols() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl bg-amber-50/80 border border-amber-200 px-3.5 py-2 text-xs">
-                  <span className="font-extrabold text-amber-800">Example: </span>
-                  <span className="font-mono font-bold text-slate-900">{item.example}</span>
+                <div className="rounded-xl bg-[#FFE596]/50 border border-[#F5C64F] px-3.5 py-2 text-xs">
+                  <span className="font-extrabold text-[#C85A27]">Example: </span>
+                  <span className="font-mono font-bold text-[#141D3D]">{item.example}</span>
                 </div>
               </div>
             ))}

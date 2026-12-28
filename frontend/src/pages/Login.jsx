@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from "react-router-do
 import { Eye, EyeOff, AlertCircle, CheckCircle2 } from "lucide-react";
 import { BrandHeader } from "../components/BrandHeader";
 import { GoogleButton } from "../components/GoogleButton";
-import { HandDrawnHero } from "../components/HandDrawnHero";
+import { ZipperSpaceArt } from "../components/ZipperSpaceArt";
 import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
 import { apiRequest } from "../services/api";
@@ -72,27 +72,18 @@ export function Login() {
   };
 
   return (
-    <div className="relative min-h-screen bg-white flex items-center justify-center p-4 sm:p-6 lg:p-8 overflow-hidden">
-      {/* Pastel lavender corner wave */}
-      <svg
-        viewBox="0 0 400 220"
-        className="pointer-events-none fixed top-0 left-0 w-72 text-[#F3E8FF]"
-        aria-hidden="true"
-      >
-        <path fill="currentColor" d="M0,0 L340,0 C295,65 245,95 170,110 C95,125 45,165 0,210 Z" />
-      </svg>
-
-      <div className="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-        {/* Left side: Hand-drawn illustration */}
-        <div className="hidden lg:flex flex-col items-center text-center p-4">
-          <HandDrawnHero />
-          <p className="mt-2 text-sm font-bold text-purple-700">
+    <div className="relative min-h-screen bg-[#FFD66B] flex items-center justify-center p-4 sm:p-6 lg:p-8 overflow-hidden">
+      <div className="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        {/* Left side: Midnight navy starry space */}
+        <div className="hidden lg:flex flex-col items-center justify-center rounded-2xl bg-[#141D3D] p-6 text-center shadow-xl">
+          <ZipperSpaceArt />
+          <p className="mt-2 text-sm font-bold text-[#FFD66B]">
             {t.tagline}
           </p>
         </div>
 
         {/* Right side: Clean Login Card */}
-        <div className="flex flex-col justify-between rounded-3xl border border-purple-100 bg-white p-6 sm:p-10 shadow-xl shadow-purple-100/50">
+        <div className="flex flex-col justify-between rounded-2xl border-2 border-[#E5DEC9] bg-[#FFFDF5] p-6 sm:p-10 shadow-xl">
           <div>
             <BrandHeader />
 
@@ -205,7 +196,7 @@ export function Login() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full rounded-full bg-purple-600 hover:bg-purple-700 px-6 py-3 text-sm font-extrabold uppercase tracking-wider text-white shadow-md shadow-purple-200 disabled:opacity-60 transition"
+                className="w-full rounded-lg bg-[#C85A27] hover:bg-[#b24d1f] px-6 py-3 text-sm font-extrabold uppercase tracking-wider text-white shadow-md disabled:opacity-60 transition"
               >
                 {submitting ? "Signing in..." : t.loginButton}
               </button>

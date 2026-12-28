@@ -64,7 +64,7 @@ export function Practice() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDF7]">
+    <div className="min-h-screen bg-[#FFFDF5]">
       <Navbar />
       <main className="mx-auto max-w-5xl px-4 sm:px-6 py-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
