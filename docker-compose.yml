@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: magizh_maths_db
+    environment:
+      POSTGRES_USER: magizh_user
+      POSTGRES_PASSWORD: magizh_password
+      POSTGRES_DB: magizh_math
+    ports:
+      - "5432:5432"
+    volumes:
+      - magizh_pgdata:/var/lib/postgresql/data
+
+volumes:
+  magizh_pgdata:
