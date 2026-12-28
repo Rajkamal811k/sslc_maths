@@ -1,5 +1,6 @@
 from datetime import date, datetime, timedelta, timezone
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Response, status
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -107,15 +108,19 @@ def get_student_progress(
         if (corr / tot) < 0.6
     ]
 
+    # Single grouped query for question counts per chapter (avoids N+1 queries)
+    q_counts = dict(
+        db.query(Question.chapter_id, func.count(Question.id))
+        .filter(Question.is_published.is_(True))
+        .group_by(Question.chapter_id)
+        .all()
+    )
+
     chapter_summaries: list[ChapterProgressSummary] = []
     continue_chapter_id: str | None = progress_rows[0].chapter_id if progress_rows else None
 
     for ch in chapters:
-        total_q = (
-            db.query(Question)
-            .filter(Question.chapter_id == ch.id, Question.is_published.is_(True))
-            .count()
-        )
+        total_q = q_counts.get(ch.id, 0)
         ch_rows = [r for r in progress_rows if r.chapter_id == ch.id]
         ch_attempted = len(ch_rows)
         ch_correct_attempts = sum(1 for r in ch_rows if r.is_correct)
@@ -195,22 +200,25 @@ def get_student_results(
 
 @router.get("/chapters", response_model=list[ChapterResponse])
 def list_published_chapters(
+    response: Response,
     current_user: User = Depends(get_current_student),
     db: Session = Depends(get_db),
 ):
+    response.headers["Cache-Control"] = "private, max-age=120"
     chapters = (
         db.query(Chapter)
         .filter(Chapter.is_published.is_(True))
         .order_by(Chapter.number.asc())
         .all()
     )
+    q_counts = dict(
+        db.query(Question.chapter_id, func.count(Question.id))
+        .filter(Question.is_published.is_(True))
+        .group_by(Question.chapter_id)
+        .all()
+    )
     results = []
     for ch in chapters:
-        q_count = (
-            db.query(Question)
-            .filter(Question.chapter_id == ch.id, Question.is_published.is_(True))
-            .count()
-        )
         results.append(
             ChapterResponse(
                 id=ch.id,
@@ -221,7 +229,7 @@ def list_published_chapters(
                 description_ta=ch.description_ta,
                 formulas_json=ch.formulas_json,
                 is_published=ch.is_published,
-                question_count=q_count,
+                question_count=q_counts.get(ch.id, 0),
             )
         )
     return results
