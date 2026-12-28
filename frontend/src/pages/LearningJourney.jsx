@@ -17,19 +17,55 @@ import { useLanguage } from "../context/LanguageContext";
 import { apiRequest } from "../services/api";
 
 const STAGE_LABELS = [
-  { num: 1, title: "Concept" },
-  { num: 2, title: "Symbols" },
-  { num: 3, title: "Formula Mastery" },
-  { num: 4, title: "Warm-up" },
-  { num: 5, title: "Examples" },
-  { num: 6, title: "Exercises" },
-  { num: 7, title: "Sum Drill" },
-  { num: 8, title: "Reflection" },
+  { num: 1, title_en: "Concept", title_ta: "கருத்து" },
+  { num: 2, title_en: "Symbols", title_ta: "குறியீடுகள்" },
+  { num: 3, title_en: "Formula Mastery", title_ta: "சூத்திரத் தேர்ச்சி" },
+  { num: 4, title_en: "Warm-up", title_ta: "அடிப்படை பயிற்சி" },
+  { num: 5, title_en: "Examples", title_ta: "எடுத்துக்காட்டுகள்" },
+  { num: 6, title_en: "Exercises", title_ta: "பயிற்சிக் கணக்குகள்" },
+  { num: 7, title_en: "Sum Drill", title_ta: "தவறு திருத்தம்" },
+  { num: 8, title_en: "Reflection", title_ta: "சுய மதிப்பீடு" },
 ];
+
+const JOURNEY_TA_FALLBACKS = {
+  1: {
+    concept: "உறவுகள் என்பது இரு கணங்களில் உள்ள உறுப்புகளை இணைப்பதாகும். சார்பு (Function) என்பது ஒவ்வொரு உள்ளீட்டிற்கும் ஒரே ஒரு வெளியீட்டை மட்டும் தரும் சிறப்பு உறவாகும்.",
+    example: "உங்கள் வரிசை எண் (Roll No) → உங்கள் பெயர். ஒவ்வொரு எண்ணிற்கும் ஒரே ஒரு மாணவர் மட்டுமே இருப்பார்!",
+  },
+  2: {
+    concept: "தொடர்வரிசை என்பது ஒரு குறிப்பிட்ட விதியைப் பின்பற்றி வரும் எண்களின் வரிசையாகும். கூட்டுத் தொடர்வரிசையில் (A.P.) ஒரே எண்ணைக் கூட்டுவோம்; பெருக்குத் தொடர்வரிசையில் (G.P.) ஒரே எண்ணால் பெருக்குவோம்.",
+    example: "தினமும் ₹10, ₹20, ₹30 எனச் சேமிப்பது கூட்டுத் தொடர்வரிசை (d = 10) ஆகும்!",
+  },
+  3: {
+    concept: "இயற்கணிதத்தில் x, y போன்ற எழுத்துக்கள் தெரியாத எண்களைக் குறிக்கின்றன. இருபடிச் சமன்பாட்டின் (ax² + bx + c = 0) மிக உயர்ந்த அடுக்கு 2 ஆகும்; இதற்கு இரண்டு மூலங்கள் (Roots) உண்டு.",
+    example: "ஒரு பந்தை மேலே எறியும்போது அது செல்லும் வளைவுப் பாதை இருபடிச் சமன்பாட்டைப் போன்றது!",
+  },
+  4: {
+    concept: "ஒரே வடிவமும் சமமான கோணங்களும் கொண்ட முக்கோணங்கள் வடிவொத்த முக்கோணங்கள் எனப்படும். தொடுகோடு (Tangent) வட்டத்தை ஒரே ஒரு புள்ளியில் மட்டும் செங்குத்தாகத் தொடும்.",
+    example: "சிறிய புகைப்படமும் அதன் பெரிய போஸ்டரும் வடிவொத்தவை; சாலையைத் தொடும் சைக்கிள் சக்கரம் ஒரு தொடுகோடு!",
+  },
+  5: {
+    concept: "ஆயத்தொலை வடிவியல் (x, y) புள்ளிகளை வரைபடத்தில் குறிக்க உதவுகிறது. ஒரு நேர்க்கோட்டின் சாய்வு (m) அந்தக் கோடு எவ்வளவு செங்குத்தாக ஏறுகிறது அல்லது இறங்குகிறது என்பதைக் காட்டுகிறது.",
+    example: "GPS வரைபடம் உங்கள் இடத்தைக் காட்ட (x, y) ஆயத்தொலைவுகளைப் பயன்படுத்துகிறது!",
+  },
+  6: {
+    concept: "முக்கோணவியல் என்பது செங்கோண முக்கோணத்தின் பக்கங்களுக்கும் கோணங்களுக்கும் இடையேயான தொடர்பைக் கூறுகிறது. உயரமான மரம் அல்லது கட்டிடத்தின் உயரத்தை அளக்க இது உதவுகிறது.",
+    example: "கடற்கரையில் இருந்து கலங்கரை விளக்கத்தின் உச்சியைப் பார்ப்பது ஏற்றக்கோணம் ஆகும்!",
+  },
+  7: {
+    concept: "அளவியல் என்பது உருளை, கூம்பு, கோளம் போன்ற 3D வடிவங்களை அளப்பதாகும். புறப்பரப்பளவு வெளிப்புறத்தை மூடத் தேவையான அளவையும், கன அளவு உள்ளே பிடிக்கும் அளவையும் குறிக்கும்.",
+    example: "தண்ணீர்த் தொட்டிக்கு வண்ணம் பூசுவது புறப்பரப்பளவு; அதில் தண்ணீர் நிரப்புவது கன அளவு!",
+  },
+  8: {
+    concept: "புள்ளியியல் எண்களின் பரவலைப் புரிந்துகொள்ள உதவுகிறது. நிகழ்தகவு (Probability) ஒரு நிகழ்ச்சி நடப்பதற்கான வாய்ப்பை 0 (நடக்காது) முதல் 1 (நிச்சயம்) வரை அளவிடுகிறது.",
+    example: "ஒரு நாணயத்தைச் சுண்டும்போது தலை விழும் வாய்ப்பு 1/2 (50%) ஆகும்!",
+  },
+};
 
 export function LearningJourney() {
   const { chapterId } = useParams();
   const { lang } = useLanguage();
+  const isTa = lang === "ta";
 
   const [journey, setJourney] = useState(null);
   const [completedStages, setCompletedStages] = useState([]);
@@ -192,7 +228,7 @@ export function LearningJourney() {
                   ) : (
                     <span>{st.num}.</span>
                   )}
-                  <span>{st.title}</span>
+                  <span>{isTa ? st.title_ta : st.title_en}</span>
                 </button>
               );
             })}
@@ -201,21 +237,31 @@ export function LearningJourney() {
 
         {/* STAGE 1: Learn the Concept */}
         {activeStage === 1 && (
-          <section className="rounded-3xl border border-purple-100 bg-white p-6 sm:p-8 shadow-sm space-y-5">
-            <div className="flex items-center gap-2 text-purple-700">
+          <section className="rounded-3xl border border-[#E5DEC9] bg-white p-6 sm:p-8 shadow-sm space-y-5">
+            <div className="flex items-center gap-2 text-[#C85A27]">
               <BookOpen className="h-5 w-5" />
-              <h2 className="text-xl font-black">1. Learn the Concept</h2>
+              <h2 className="text-xl font-black">
+                {isTa ? "1. கருத்தைக் கற்றுக்கொள்ளுங்கள்" : "1. Learn the Concept"}
+              </h2>
             </div>
-            <h3 className="text-lg font-extrabold text-slate-900">{s1.title}</h3>
+            <h3 className="text-lg font-extrabold text-[#141D3D]">
+              {isTa ? journey.title_ta || s1.title : s1.title}
+            </h3>
             <p className="text-base leading-relaxed font-medium text-slate-700">
-              {s1.simple_english}
+              {isTa
+                ? JOURNEY_TA_FALLBACKS[journey.chapter_number]?.concept || s1.simple_english
+                : s1.simple_english}
             </p>
             {s1.real_life_example && (
-              <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 flex items-start gap-3">
-                <Lightbulb className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
-                <div className="text-sm font-bold text-amber-900">
-                  <span className="uppercase text-xs block text-amber-700">Real-Life Example</span>
-                  {s1.real_life_example}
+              <div className="rounded-2xl bg-[#FFE596]/60 border border-[#F5C64F] p-4 flex items-start gap-3">
+                <Lightbulb className="h-5 w-5 text-[#C85A27] shrink-0 mt-0.5" />
+                <div className="text-sm font-bold text-[#141D3D]">
+                  <span className="uppercase text-xs block text-[#C85A27]">
+                    {isTa ? "நிஜ வாழ்க்கை எடுத்துக்காட்டு" : "Real-Life Example"}
+                  </span>
+                  {isTa
+                    ? JOURNEY_TA_FALLBACKS[journey.chapter_number]?.example || s1.real_life_example
+                    : s1.real_life_example}
                 </div>
               </div>
             )}
@@ -232,7 +278,7 @@ export function LearningJourney() {
               onClick={() => completeStage(1)}
               className="inline-flex items-center gap-2 rounded-lg bg-[#C85A27] hover:bg-[#b24d1f] px-7 py-3 text-sm font-extrabold text-white shadow-md transition"
             >
-              <span>Got it! Next: Symbols</span>
+              <span>{isTa ? "புரிந்தது! அடுத்து: குறியீடுகள்" : "Got it! Next: Symbols"}</span>
               <ArrowRight className="h-4 w-4" />
             </button>
           </section>

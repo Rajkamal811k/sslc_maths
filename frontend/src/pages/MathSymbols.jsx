@@ -8,42 +8,50 @@ import { MATH_SYMBOLS, SYMBOL_CATEGORIES } from "../data/mathSymbols";
 
 const QUIZ_QUESTIONS = [
   {
-    prompt: "Which symbol means 'belongs to'?",
+    prompt_en: "Which symbol means 'belongs to'?",
+    prompt_ta: "'உறுப்பாகும் (Belongs to)' என்பதைக் குறிக்கும் குறியீடு எது?",
     options: ["∪", "∈", "∉", "⊂"],
     correct: 1,
   },
   {
-    prompt: "What does the symbol ⊥ mean in Geometry?",
-    options: ["parallel to", "triangle", "perpendicular to", "congruent"],
+    prompt_en: "What does the symbol ⊥ mean in Geometry?",
+    prompt_ta: "வடிவியலில் ⊥ என்ற குறியீடு எதைக் குறிக்கிறது?",
+    options_en: ["parallel to", "triangle", "perpendicular to", "congruent"],
+    options_ta: ["இணை (parallel)", "முக்கோணம் (triangle)", "செங்குத்து (perpendicular)", "சர்வசமம் (congruent)"],
     correct: 2,
   },
   {
-    prompt: "Which symbol represents the set of all Integers?",
+    prompt_en: "Which symbol represents the set of all Integers?",
+    prompt_ta: "முழுக்கள் (Integers) கணத்தைக் குறிக்கும் குறியீடு எது?",
     options: ["ℕ", "𝕎", "ℤ", "ℝ"],
     correct: 2,
   },
   {
-    prompt: "What does ∴ stand for in a mathematical proof?",
-    options: ["since (or) because", "implies", "therefore", "similarly"],
+    prompt_en: "What does ∴ stand for in a mathematical proof?",
+    prompt_ta: "கணித நிரூபணத்தில் ∴ என்ற குறியீடு எதைக் குறிக்கிறது?",
+    options_en: ["since (or) because", "implies", "therefore", "similarly"],
+    options_ta: ["ஏனெனில் (since)", "உணர்த்துகிறது (implies)", "ஆகவே / எனவே (therefore)", "இதேபோல் (similarly)"],
     correct: 2,
   },
   {
-    prompt: "Which symbol represents the empty set (null set)?",
+    prompt_en: "Which symbol represents the empty set (null set)?",
+    prompt_ta: "வெற்றுக் கணம் (Empty set) என்பதைக் குறிக்கும் குறியீடு எது?",
     options: ["𝕌", "∅ (or) { }", "P(A)", "Δ"],
     correct: 1,
   },
 ];
 
 const MATCH_ROUND = [
-  { symbol: "∪", meaning: "union" },
-  { symbol: "∩", meaning: "intersection" },
-  { symbol: "∥", meaning: "parallel to" },
-  { symbol: "∵", meaning: "since (or) because" },
+  { symbol: "∪", meaning_en: "union", meaning_ta: "சேர்ப்பு (Union)" },
+  { symbol: "∩", meaning_en: "intersection", meaning_ta: "வெட்டு (Intersection)" },
+  { symbol: "∥", meaning_en: "parallel to", meaning_ta: "இணை (Parallel)" },
+  { symbol: "∵", meaning_en: "since (or) because", meaning_ta: "ஏனெனில் (Because)" },
 ];
 
 export function MathSymbols() {
   const { user } = useAuth();
-  const { t } = useLanguage();
+  const { lang, setLang } = useLanguage();
+  const isTa = lang === "ta";
 
   const [mode, setMode] = useState("browse"); // browse | flashcards | quiz
   const [category, setCategory] = useState("All");
@@ -66,7 +74,9 @@ export function MathSymbols() {
         !q ||
         item.symbol.toLowerCase().includes(q) ||
         item.meaning.toLowerCase().includes(q) ||
-        item.explanation.toLowerCase().includes(q);
+        item.meaning_ta.toLowerCase().includes(q) ||
+        item.explanation.toLowerCase().includes(q) ||
+        item.explanation_ta.toLowerCase().includes(q);
       return catOk && qOk;
     });
   }, [category, query]);
@@ -79,6 +89,11 @@ export function MathSymbols() {
   );
   const allMatchDone = Object.keys(matched).length === MATCH_ROUND.length;
 
+  const catLabel = (catId) => {
+    const found = SYMBOL_CATEGORIES.find((c) => c.id === catId);
+    return found ? (isTa ? found.ta : found.en) : catId;
+  };
+
   return (
     <div className="min-h-screen bg-[#FFFDF5]">
       {user ? (
@@ -90,13 +105,20 @@ export function MathSymbols() {
               <span className="text-[#C85A27]">Magizh</span>
               <span className="text-[#141D3D]">Maths</span>
             </Link>
-            <nav className="flex items-center gap-5 text-xs sm:text-sm font-extrabold text-[#141D3D]">
+            <nav className="flex items-center gap-4 sm:gap-5 text-xs sm:text-sm font-extrabold text-[#141D3D]">
               <Link to="/" className="hover:text-[#C85A27]">Home</Link>
               <Link to="/symbols" className="border-b-2 border-[#C85A27] pb-0.5">
-                Symbols
+                {isTa ? "குறியீடுகள்" : "Symbols"}
               </Link>
+              <button
+                type="button"
+                onClick={() => setLang(isTa ? "en" : "ta")}
+                className="rounded-lg border-2 border-[#141D3D]/20 bg-[#FFE596] px-2.5 py-1 text-xs font-extrabold"
+              >
+                {isTa ? "EN" : "தமிழ்"}
+              </button>
               <Link to="/login" className="rounded-md bg-[#C85A27] text-white px-4 py-1.5 hover:bg-[#b24d1f]">
-                Login
+                {isTa ? "உள்நுழைக" : "Login"}
               </Link>
             </nav>
           </div>
@@ -109,20 +131,26 @@ export function MathSymbols() {
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD66B] px-3 py-1 text-xs font-extrabold text-[#141D3D]">
               <BookOpen className="h-3.5 w-3.5" />
-              10th Standard Textbook Reference ({MATH_SYMBOLS.length} Symbols)
+              {isTa
+                ? `10-ஆம் வகுப்பு பாடப்புத்தகக் குறியீடுகள் (${MATH_SYMBOLS.length} குறியீடுகள்)`
+                : `10th Standard Textbook Reference (${MATH_SYMBOLS.length} Symbols)`}
             </span>
-            <h1 className="font-display mt-2.5 text-3xl font-bold text-white">Mathematical Symbols</h1>
+            <h1 className="font-display mt-2.5 text-3xl font-bold text-white">
+              {isTa ? "கணிதக் குறியீடுகள் (Mathematical Symbols)" : "Mathematical Symbols"}
+            </h1>
             <p className="mt-1 text-sm font-semibold text-slate-200 max-w-xl">
-              Every symbol from your 10th Standard Maths textbook in one place—with meanings, simple explanations, examples, flashcards, and a quick quiz!
+              {isTa
+                ? "உங்கள் 10-ஆம் வகுப்பு கணிதப் பாடப்புத்தகத்தில் உள்ள அனைத்துக் குறியீடுகளும் ஒரே இடத்தில் — அர்த்தம், எளிய விளக்கம், எடுத்துக்காட்டுகள் மற்றும் பயிற்சி வினாக்களுடன்!"
+                : "Every symbol from your 10th Standard Maths textbook in one place—with meanings, simple explanations, examples, flashcards, and a quick quiz!"}
             </p>
           </div>
 
           {/* Mode Tabs */}
           <div className="inline-flex rounded-xl bg-[#1E2A54] border border-white/10 p-1 shadow-sm self-start">
             {[
-              { id: "browse", label: "Browse All", icon: BookOpen },
-              { id: "flashcards", label: "Flashcards", icon: Layers },
-              { id: "quiz", label: "Practice Quiz", icon: Trophy },
+              { id: "browse", label: isTa ? "அனைத்தும்" : "Browse All", icon: BookOpen },
+              { id: "flashcards", label: isTa ? "ஃபிளாஷ்கார்டு" : "Flashcards", icon: Layers },
+              { id: "quiz", label: isTa ? "பயிற்சி வினாடி வினா" : "Practice Quiz", icon: Trophy },
             ].map((tab) => {
               const Icon = tab.icon;
               return (
@@ -144,7 +172,7 @@ export function MathSymbols() {
           </div>
         </section>
 
-        {/* Search & Category Filter (for Browse & Flashcards) */}
+        {/* Search & Category Filter */}
         {mode !== "quiz" && (
           <section className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="relative w-full md:w-72">
@@ -156,7 +184,7 @@ export function MathSymbols() {
                   setQuery(e.target.value);
                   setCardIdx(0);
                 }}
-                placeholder="Search symbol or meaning..."
+                placeholder={isTa ? "குறியீடு அல்லது அர்த்தம் தேடுக..." : "Search symbol or meaning..."}
                 className="w-full rounded-xl border-2 border-[#E5DEC9] bg-white pl-10 pr-4 py-2 text-sm font-semibold focus:border-[#C85A27] focus:outline-none"
               />
             </div>
@@ -164,20 +192,20 @@ export function MathSymbols() {
             <div className="flex flex-wrap gap-2">
               {SYMBOL_CATEGORIES.map((cat) => (
                 <button
-                  key={cat}
+                  key={cat.id}
                   type="button"
                   onClick={() => {
-                    setCategory(cat);
+                    setCategory(cat.id);
                     setCardIdx(0);
                     setFlipped(false);
                   }}
                   className={`rounded-lg px-4 py-1.5 text-xs font-extrabold border-2 transition ${
-                    category === cat
+                    category === cat.id
                       ? "bg-[#C85A27] text-white border-[#C85A27]"
                       : "bg-white text-[#141D3D] border-[#E5DEC9] hover:bg-[#FFE596]"
                   }`}
                 >
-                  {cat}
+                  {isTa ? cat.ta : cat.en}
                 </button>
               ))}
             </div>
@@ -198,19 +226,21 @@ export function MathSymbols() {
                       {item.symbol}
                     </span>
                     <span className="rounded-full bg-[#141D3D]/5 px-2.5 py-1 text-[10px] font-extrabold text-[#141D3D]">
-                      {item.category}
+                      {catLabel(item.category)}
                     </span>
                   </div>
                   <h2 className="mt-3 text-lg font-black text-[#141D3D] capitalize">
-                    {item.meaning}
+                    {isTa ? item.meaning_ta : item.meaning}
                   </h2>
                   <p className="mt-1 text-xs font-semibold text-slate-600 leading-relaxed">
-                    {item.explanation}
+                    {isTa ? item.explanation_ta : item.explanation}
                   </p>
                 </div>
 
                 <div className="rounded-xl bg-[#FFE596]/50 border border-[#F5C64F] px-3.5 py-2 text-xs">
-                  <span className="font-extrabold text-[#C85A27]">Example: </span>
+                  <span className="font-extrabold text-[#C85A27]">
+                    {isTa ? "எடுத்துக்காட்டு: " : "Example: "}
+                  </span>
                   <span className="font-mono font-bold text-[#141D3D]">{item.example}</span>
                 </div>
               </div>
@@ -221,36 +251,38 @@ export function MathSymbols() {
         {/* MODE 2: FLASHCARDS */}
         {mode === "flashcards" && filtered.length > 0 && (
           <section className="max-w-xl mx-auto py-4 space-y-5 text-center">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-purple-600">
-              Card {(cardIdx % filtered.length) + 1} of {filtered.length} — Tap card to flip!
+            <p className="text-xs font-extrabold uppercase tracking-wider text-[#C85A27]">
+              {isTa
+                ? `அட்டை ${(cardIdx % filtered.length) + 1} / ${filtered.length} — திருப்பத் தட்டவும்!`
+                : `Card ${(cardIdx % filtered.length) + 1} of ${filtered.length} — Tap card to flip!`}
             </p>
             <button
               type="button"
               onClick={() => setFlipped((f) => !f)}
-              className="w-full min-h-[240px] rounded-3xl border-2 border-purple-200 bg-[#F5F3FF] p-8 shadow-md flex flex-col items-center justify-center gap-3 hover:border-purple-400 transition"
+              className="w-full min-h-[250px] rounded-2xl border-2 border-[#F5C64F] bg-[#FFE596]/60 p-8 shadow-md flex flex-col items-center justify-center gap-3 hover:border-[#C85A27] transition"
             >
               {!flipped ? (
                 <>
-                  <span className="font-mono text-6xl font-black text-purple-700">
+                  <span className="font-mono text-6xl font-black text-[#141D3D]">
                     {currentCard.symbol}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-500 mt-3">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#C85A27] mt-3">
                     <RotateCw className="h-3.5 w-3.5" />
-                    Tap to see meaning & example
+                    {isTa ? "அர்த்தம் & விளக்கத்தைப் பார்க்கத் தட்டவும்" : "Tap to see meaning & example"}
                   </span>
                 </>
               ) : (
                 <>
-                  <span className="text-xs font-extrabold uppercase text-purple-600">
+                  <span className="rounded-lg bg-[#141D3D] text-[#FFD66B] px-3 py-1 font-mono text-sm font-black">
                     {currentCard.symbol}
                   </span>
-                  <h3 className="text-2xl font-black text-slate-900 capitalize">
-                    {currentCard.meaning}
+                  <h3 className="text-2xl font-black text-[#141D3D] capitalize">
+                    {isTa ? currentCard.meaning_ta : currentCard.meaning}
                   </h3>
-                  <p className="text-sm font-semibold text-slate-600 max-w-md">
-                    {currentCard.explanation}
+                  <p className="text-sm font-semibold text-slate-700 max-w-md">
+                    {isTa ? currentCard.explanation_ta : currentCard.explanation}
                   </p>
-                  <p className="rounded-xl bg-white border border-purple-200 px-4 py-2 font-mono text-xs font-bold text-slate-900 mt-2">
+                  <p className="rounded-xl bg-white border border-[#E5DEC9] px-4 py-2 font-mono text-xs font-bold text-[#141D3D] mt-2">
                     {currentCard.example}
                   </p>
                 </>
@@ -264,9 +296,9 @@ export function MathSymbols() {
                   setFlipped(false);
                   setCardIdx((i) => (i - 1 + filtered.length) % filtered.length);
                 }}
-                className="rounded-full border border-purple-200 px-5 py-2 text-xs font-extrabold text-purple-700 hover:bg-purple-50"
+                className="rounded-lg border-2 border-[#E5DEC9] bg-white px-5 py-2 text-xs font-extrabold text-[#141D3D] hover:bg-[#FFE596]"
               >
-                ← Previous
+                {isTa ? "← முந்தையது" : "← Previous"}
               </button>
               <button
                 type="button"
@@ -274,9 +306,9 @@ export function MathSymbols() {
                   setFlipped(false);
                   setCardIdx((i) => (i + 1) % filtered.length);
                 }}
-                className="rounded-full bg-purple-600 px-6 py-2 text-xs font-extrabold text-white hover:bg-purple-700"
+                className="rounded-lg bg-[#C85A27] px-6 py-2 text-xs font-extrabold text-white hover:bg-[#b24d1f]"
               >
-                Next Card →
+                {isTa ? "அடுத்த அட்டை →" : "Next Card →"}
               </button>
             </div>
           </section>
@@ -285,51 +317,58 @@ export function MathSymbols() {
         {/* MODE 3: PRACTICE QUIZ */}
         {mode === "quiz" && (
           <section className="space-y-6 max-w-3xl mx-auto">
-            <div className="rounded-3xl bg-[#F5F3FF] border border-purple-200 p-6 flex items-center justify-between">
-              <div className="flex items-center gap-2 text-purple-700">
-                <Sparkles className="h-5 w-5" />
-                <h2 className="text-lg font-black">Symbol Challenge</h2>
+            <div className="rounded-2xl bg-[#FFD66B] border-2 border-[#F5C64F] p-6 flex items-center justify-between">
+              <div className="flex items-center gap-2 text-[#141D3D]">
+                <Sparkles className="h-5 w-5 text-[#C85A27]" />
+                <h2 className="font-display text-lg font-bold">
+                  {isTa ? "குறியீடுகள் சவால்" : "Symbol Challenge"}
+                </h2>
               </div>
-              <span className="rounded-full bg-white border border-purple-200 px-4 py-1 text-xs font-extrabold text-purple-700">
-                MCQ Score: {mcqScore} / {QUIZ_QUESTIONS.length}
+              <span className="rounded-full bg-[#141D3D] px-4 py-1 text-xs font-extrabold text-[#FFD66B]">
+                {isTa ? "மதிப்பெண்" : "MCQ Score"}: {mcqScore} / {QUIZ_QUESTIONS.length}
               </span>
             </div>
 
-            {QUIZ_QUESTIONS.map((q, qIdx) => (
-              <div key={qIdx} className="rounded-3xl bg-white border border-purple-100 p-5 shadow-sm space-y-3">
-                <p className="font-extrabold text-slate-900">
-                  {qIdx + 1}. {q.prompt}
-                </p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  {q.options.map((opt, oIdx) => (
-                    <button
-                      key={oIdx}
-                      type="button"
-                      onClick={() => setQuizAnswers((prev) => ({ ...prev, [qIdx]: oIdx }))}
-                      className={`rounded-xl border p-3 text-sm font-bold transition ${
-                        quizAnswers[qIdx] === oIdx
-                          ? oIdx === q.correct
-                            ? "bg-emerald-50 border-emerald-500 text-emerald-800"
-                            : "bg-rose-50 border-rose-400 text-rose-700"
-                          : "bg-white border-slate-200 hover:bg-purple-50"
-                      }`}
-                    >
-                      {opt}
-                    </button>
-                  ))}
+            {QUIZ_QUESTIONS.map((q, qIdx) => {
+              const opts = isTa && q.options_ta ? q.options_ta : q.options_en || q.options;
+              return (
+                <div key={qIdx} className="rounded-2xl bg-white border-2 border-[#E5DEC9] p-5 shadow-sm space-y-3">
+                  <p className="font-extrabold text-[#141D3D]">
+                    {qIdx + 1}. {isTa ? q.prompt_ta : q.prompt_en}
+                  </p>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    {opts.map((opt, oIdx) => (
+                      <button
+                        key={oIdx}
+                        type="button"
+                        onClick={() => setQuizAnswers((prev) => ({ ...prev, [qIdx]: oIdx }))}
+                        className={`rounded-xl border-2 p-3 text-sm font-bold transition ${
+                          quizAnswers[qIdx] === oIdx
+                            ? oIdx === q.correct
+                              ? "bg-emerald-50 border-emerald-500 text-emerald-800"
+                              : "bg-rose-50 border-rose-400 text-rose-700"
+                            : "bg-white border-[#E5DEC9] hover:bg-[#FFE596]/50"
+                        }`}
+                      >
+                        {opt}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
 
             {/* Match the Symbol */}
-            <div className="rounded-3xl bg-white border border-purple-100 p-6 shadow-sm space-y-4">
+            <div className="rounded-2xl bg-white border-2 border-[#E5DEC9] p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-black text-slate-900">
-                  Match the Symbol (Tap a symbol, then tap its meaning)
+                <h3 className="font-black text-[#141D3D]">
+                  {isTa
+                    ? "பொருத்துக (குறியீட்டைத் தொட்டு, அதன் அர்த்தத்தைத் தொடவும்)"
+                    : "Match the Symbol (Tap a symbol, then tap its meaning)"}
                 </h3>
                 {allMatchDone && (
                   <span className="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-700">
-                    <CheckCircle2 className="h-4 w-4" /> All Matched!
+                    <CheckCircle2 className="h-4 w-4" /> {isTa ? "அனைத்தும் சரி!" : "All Matched!"}
                   </span>
                 )}
               </div>
@@ -340,12 +379,12 @@ export function MathSymbols() {
                       key={m.symbol}
                       type="button"
                       onClick={() => setMatchLeft(m.symbol)}
-                      className={`w-full rounded-xl border p-3 font-mono text-base font-black ${
+                      className={`w-full rounded-xl border-2 p-3 font-mono text-base font-black ${
                         matched[m.symbol]
                           ? "bg-emerald-50 border-emerald-400 text-emerald-800"
                           : matchLeft === m.symbol
-                          ? "bg-purple-600 text-white border-purple-600"
-                          : "bg-white border-slate-200"
+                          ? "bg-[#C85A27] text-white border-[#C85A27]"
+                          : "bg-white border-[#E5DEC9]"
                       }`}
                     >
                       {m.symbol}
@@ -354,26 +393,27 @@ export function MathSymbols() {
                 </div>
                 <div className="space-y-2">
                   {[...MATCH_ROUND].reverse().map((m) => {
-                    const isDone = Object.values(matched).includes(m.meaning);
+                    const label = isTa ? m.meaning_ta : m.meaning_en;
+                    const isDone = Object.values(matched).includes(m.meaning_en);
                     return (
                       <button
-                        key={m.meaning}
+                        key={m.meaning_en}
                         type="button"
                         onClick={() => {
                           if (!matchLeft) return;
                           const target = MATCH_ROUND.find((x) => x.symbol === matchLeft);
-                          if (target?.meaning === m.meaning) {
-                            setMatched((prev) => ({ ...prev, [matchLeft]: m.meaning }));
+                          if (target?.meaning_en === m.meaning_en) {
+                            setMatched((prev) => ({ ...prev, [matchLeft]: m.meaning_en }));
                             setMatchLeft(null);
                           }
                         }}
-                        className={`w-full rounded-xl border p-3 text-sm font-bold text-left capitalize ${
+                        className={`w-full rounded-xl border-2 p-3 text-sm font-bold text-left capitalize ${
                           isDone
                             ? "bg-emerald-50 border-emerald-400 text-emerald-800"
-                            : "bg-white border-slate-200 hover:bg-purple-50"
+                            : "bg-white border-[#E5DEC9] hover:bg-[#FFE596]/50"
                         }`}
                       >
-                        {m.meaning}
+                        {label}
                       </button>
                     );
                   })}
