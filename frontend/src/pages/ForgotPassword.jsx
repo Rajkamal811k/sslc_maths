@@ -31,11 +31,11 @@ export function ForgotPassword() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+    <div className="min-h-screen bg-[#FFD66B] flex items-center justify-center p-4">
+      <div className="w-full max-w-md rounded-2xl border-2 border-[#E5DEC9] bg-[#FFFDF5] p-8 shadow-xl">
         <BrandHeader />
-        <h2 className="mt-6 text-2xl font-bold text-slate-900">{t.forgotTitle}</h2>
-        <p className="mt-1 text-sm text-slate-600">{t.forgotSubtitle}</p>
+        <h2 className="font-display mt-6 text-2xl font-bold text-[#141D3D]">{t.forgotTitle}</h2>
+        <p className="mt-1 text-sm font-semibold text-slate-600">{t.forgotSubtitle}</p>
 
         {error && (
           <div className="mt-4 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
@@ -68,14 +68,14 @@ export function ForgotPassword() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-3 text-sm font-semibold text-white hover:from-blue-700 hover:to-purple-700 disabled:opacity-60 transition"
+            className="w-full rounded-lg bg-[#C85A27] hover:bg-[#b24d1f] px-4 py-3 text-sm font-extrabold uppercase tracking-wider text-white disabled:opacity-60 transition"
           >
             {submitting ? "Sending..." : t.sendResetLink}
           </button>
         </form>
 
         <div className="mt-6 text-center text-xs">
-          <Link to="/login" className="text-blue-600 font-semibold hover:underline">
+          <Link to="/login" className="text-[#C85A27] font-extrabold hover:underline">
             ← {t.loginLink}
           </Link>
         </div>

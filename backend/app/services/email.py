@@ -70,3 +70,21 @@ def send_password_reset_email(to_email: str, full_name: str, token: str) -> None
         f"<p>This link expires in {settings.PASSWORD_RESET_EXPIRE_MINUTES} minutes and can only be used once.</p>"
     )
     send_email(to_email, subject, html_body, text_body)
+
+
+def send_google_signin_reminder_email(to_email: str, full_name: str) -> None:
+    settings = get_settings()
+    frontend_url = settings.allowed_origins[0]
+    login_url = f"{frontend_url}/login"
+    subject = "Sign in to Magizh Maths Academy with Google"
+    text_body = (
+        f"Hello {full_name},\n\n"
+        f"Your Magizh Maths Academy account was created using Google Sign-In and does not have a separate password.\n"
+        f"Please visit {login_url} and click 'Continue with Google' to access your account."
+    )
+    html_body = (
+        f"<p>Hello <strong>{full_name}</strong>,</p>"
+        f"<p>Your <strong>Magizh Maths Academy</strong> account uses <strong>Google Sign-In</strong> and does not have a separate password.</p>"
+        f'<p><a href="{login_url}">Click here</a> and choose <strong>Continue with Google</strong> to sign in.</p>'
+    )
+    send_email(to_email, subject, html_body, text_body)

@@ -29,7 +29,11 @@ from app.services.auth import (
     validate_password_strength,
     verify_password,
 )
-from app.services.email import send_password_reset_email, send_verification_email
+from app.services.email import (
+    send_google_signin_reminder_email,
+    send_password_reset_email,
+    send_verification_email,
+)
 from app.services.google_oauth import (
     OAUTH_STATE_COOKIE,
     create_oauth_state_payload,
@@ -269,8 +273,8 @@ def forgot_password(
 
     if user and user.is_active:
         if not user.password_hash:
-            # Google-only account: inform gently without leaking in generic response,
-            # or send an email directing them to Google sign-in.
+            # Google-only account: send a helpful reminder to use Google Sign-In
+            send_google_signin_reminder_email(user.email, user.full_name)
             return MessageResponse(
                 message="If an account exists for that email, password reset instructions have been sent."
             )
