@@ -8,6 +8,7 @@ import { ForgotPassword } from "./pages/ForgotPassword";
 import { Home } from "./pages/Home";
 import { LearningJourney } from "./pages/LearningJourney";
 import { Login } from "./pages/Login";
+import { MathSymbols } from "./pages/MathSymbols";
 import { Practice } from "./pages/Practice";
 import { PrivacyPolicy } from "./pages/PrivacyPolicy";
 import { Profile } from "./pages/Profile";
@@ -21,6 +22,7 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/symbols" element={<MathSymbols />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />

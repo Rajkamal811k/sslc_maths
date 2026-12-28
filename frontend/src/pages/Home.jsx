@@ -60,6 +60,9 @@ export function Home() {
           <Link to="/" className="text-purple-700 border-b-2 border-purple-600 pb-0.5">
             Home
           </Link>
+          <Link to="/symbols" className="hover:text-purple-700 transition">
+            Symbols
+          </Link>
           <Link to={user ? "/practice" : "/login"} className="hover:text-purple-700 transition">
             Chapters
           </Link>
