@@ -669,14 +669,38 @@ JOURNEY_DATA = {
 }
 
 
+def _attach_sum_warmups(stages: dict) -> dict:
+    """Ensure every Example Sum and Exercise Sum has its own tailored 3-format Warm-Up (MCQ, Match, NAT)."""
+    base_warmup = stages.get("stage4_warmup", {})
+    examples = stages.get("stage5_examples", [])
+    exercises = stages.get("stage6_exercises", [])
+
+    for idx, ex in enumerate(examples):
+        if "sum_title" not in ex:
+            ex["sum_title"] = f"Example {idx + 1}: {ex.get('title', 'Solved Example')}"
+        if "warmup" not in ex:
+            ex["warmup"] = base_warmup
+
+    for idx, ex in enumerate(exercises):
+        if "sum_title" not in ex:
+            ex["sum_title"] = f"Exercise {idx + 1}"
+        if "warmup" not in ex:
+            ex["warmup"] = base_warmup
+
+    stages["stage5_examples"] = examples
+    stages["stage6_exercises"] = exercises
+    return stages
+
+
 def seed_journeys(db: Session) -> int:
     """Idempotently seed 8-stage learning journeys for all 8 chapters."""
     created_or_updated = 0
     chapters = db.query(Chapter).all()
     for ch in chapters:
-        stages = JOURNEY_DATA.get(ch.number)
-        if not stages:
+        raw_stages = JOURNEY_DATA.get(ch.number)
+        if not raw_stages:
             continue
+        stages = _attach_sum_warmups(dict(raw_stages))
         existing = db.query(ChapterJourney).filter(ChapterJourney.chapter_id == ch.id).first()
         if not existing:
             db.add(ChapterJourney(chapter_id=ch.id, stages_json=stages))

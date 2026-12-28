@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { MathBuddy } from "../components/MathBuddy";
 import { Navbar } from "../components/Navbar";
+import { SumWarmUpQueue } from "../components/SumWarmUpQueue";
 import { useLanguage } from "../context/LanguageContext";
 import { apiRequest } from "../services/api";
 
@@ -69,8 +70,14 @@ export function LearningJourney() {
 
   const [journey, setJourney] = useState(null);
   const [completedStages, setCompletedStages] = useState([]);
+  const [completedSums, setCompletedSums] = useState([]);
   const [activeStage, setActiveStage] = useState(1);
   const [loading, setLoading] = useState(true);
+
+  // Sum-by-sum Example / Exercise state
+  const [sumTab, setSumTab] = useState("example"); // example | exercise
+  const [activeSumKey, setActiveSumKey] = useState(null); // e.g. "example-0"
+  const [unlockedSums, setUnlockedSums] = useState([]);
 
   // Stage 3: Formula Mastery state
   const [formulaAnswer, setFormulaAnswer] = useState(null);
@@ -110,6 +117,8 @@ export function LearningJourney() {
       .then((data) => {
         setJourney(data);
         setCompletedStages(data.completed_stages || []);
+        setCompletedSums(data.completed_sums || []);
+        setUnlockedSums(data.completed_sums || []);
         const maxDone = data.completed_stages?.length ? Math.max(...data.completed_stages) : 0;
         setActiveStage(Math.min(8, maxDone + 1));
         if (data.latest_reflection) {
@@ -131,8 +140,20 @@ export function LearningJourney() {
     });
     setCompletedStages(res.completed_stages || []);
     if (autoAdvance && stageNum < 8) {
-      setActiveStage(stageNum + 1);
+      const next = stageNum + 1;
+      setActiveStage(next);
+      if (next === 5) setSumTab("example");
+      if (next === 6) setSumTab("exercise");
+      setActiveSumKey(null);
     }
+  };
+
+  const markSumComplete = async (sumKey) => {
+    await apiRequest(`/students/chapters/${chapterId}/sums/${sumKey}/complete`, {
+      method: "POST",
+      body: JSON.stringify({ score: 100 }),
+    });
+    setCompletedSums((prev) => (prev.includes(sumKey) ? prev : [...prev, sumKey]));
   };
 
   const handleSaveReflection = async (e) => {
@@ -534,123 +555,247 @@ export function LearningJourney() {
           </section>
         )}
 
-        {/* STAGE 5: Example Sums */}
-        {activeStage === 5 && (
-          <section className="rounded-3xl border border-purple-100 bg-white p-6 sm:p-8 shadow-sm space-y-5">
-            <h2 className="text-xl font-black text-purple-700">5. Step-by-Step Example Sums</h2>
-            {s5.map((ex, idx) => (
-              <div key={idx} className="rounded-2xl bg-[#F5F3FF] border border-purple-200 p-5 space-y-4">
-                <h3 className="font-black text-slate-900">{ex.title}</h3>
-                <p className="text-sm font-bold text-slate-800">{ex.problem}</p>
-                <div className="space-y-2">
-                  {ex.steps.slice(0, revealedSteps).map((step, sIdx) => (
-                    <div key={sIdx} className="rounded-xl bg-white border border-purple-100 p-3 text-sm font-semibold text-slate-800">
-                      {step}
-                    </div>
-                  ))}
-                </div>
-                {revealedSteps < ex.steps.length ? (
-                  <button
-                    type="button"
-                    onClick={() => setRevealedSteps((n) => n + 1)}
-                    className="rounded-full bg-white border border-purple-300 px-4 py-2 text-xs font-extrabold text-purple-700 hover:bg-purple-50"
-                  >
-                    Reveal Next Step ({revealedSteps}/{ex.steps.length})
-                  </button>
-                ) : (
-                  <p className="text-sm font-black text-emerald-700">
-                    Final Answer: {ex.final_answer}
-                  </p>
-                )}
-              </div>
-            ))}
-            <button
-              type="button"
-              onClick={() => completeStage(5)}
-              className="inline-flex items-center gap-2 rounded-full bg-purple-600 hover:bg-purple-700 px-7 py-3 text-sm font-extrabold text-white shadow-md transition"
-            >
-              <span>Ready for Exercise Sums!</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </section>
-        )}
-
-        {/* STAGE 6: Exercise Sums */}
-        {activeStage === 6 && (
-          <section className="rounded-3xl border border-purple-100 bg-white p-6 sm:p-8 shadow-sm space-y-5">
-            <h2 className="text-xl font-black text-purple-700">6. Exercise Sums</h2>
-            {s6.map((ex, idx) => (
-              <div key={idx} className="rounded-2xl border border-slate-200 p-5 space-y-4">
-                <p className="font-extrabold text-slate-900">{ex.problem}</p>
+        {/* STAGES 5 & 6: Separated Example Sums & Exercise Sums Tabs with Mandatory Warm-Ups */}
+        {(activeStage === 5 || activeStage === 6) && (
+          <section className="rounded-3xl border-2 border-[#E5DEC9] bg-white p-6 sm:p-8 shadow-sm space-y-6">
+            {/* Two Clear, Distinct Tabs */}
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-[#E5DEC9] pb-4">
+              <div className="inline-flex rounded-xl bg-[#FFFDF5] border-2 border-[#E5DEC9] p-1">
                 <button
                   type="button"
-                  onClick={() => setShowHint((p) => !p)}
-                  className="text-xs font-extrabold text-amber-700 underline"
+                  onClick={() => {
+                    setSumTab("example");
+                    setActiveSumKey(null);
+                  }}
+                  className={`rounded-lg px-5 py-2 text-xs sm:text-sm font-extrabold transition ${
+                    sumTab === "example"
+                      ? "bg-[#C85A27] text-white shadow-sm"
+                      : "text-[#141D3D] hover:bg-[#FFE596]"
+                  }`}
                 >
-                  {showHint ? "Hide Hint" : "Need a Hint?"}
+                  {isTa ? "எடுத்துக்காட்டு கணக்குகள் (Example Sums)" : "Example Sums (Guided)"}
                 </button>
-                {showHint && (
-                  <p className="rounded-xl bg-amber-50 p-3 text-xs font-bold text-amber-900">
-                    {ex.hint}
-                  </p>
-                )}
-                <div className="grid grid-cols-2 gap-2.5">
-                  {ex.options.map((opt, oIdx) => (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSumTab("exercise");
+                    setActiveSumKey(null);
+                  }}
+                  className={`rounded-lg px-5 py-2 text-xs sm:text-sm font-extrabold transition ${
+                    sumTab === "exercise"
+                      ? "bg-[#141D3D] text-white shadow-sm"
+                      : "text-[#141D3D] hover:bg-[#FFE596]"
+                  }`}
+                >
+                  {isTa ? "பயிற்சிக் கணக்குகள் (Exercise Sums)" : "Exercise Sums (Practice)"}
+                </button>
+              </div>
+              <span className="text-xs font-extrabold text-slate-500">
+                Complete each sum&apos;s Warm-Up to unlock it!
+              </span>
+            </div>
+
+            {/* Sum Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {(sumTab === "example" ? s5 : s6).map((item, idx) => {
+                const sumKey = `${sumTab}-${idx}`;
+                const isDone = completedSums.includes(sumKey);
+                const isUnlocked = unlockedSums.includes(sumKey);
+                const title =
+                  item.sum_title ||
+                  (sumTab === "example" ? `Example ${idx + 1}: ${item.title}` : `Exercise ${idx + 1}`);
+                return (
+                  <div
+                    key={sumKey}
+                    className={`rounded-2xl border-2 p-5 flex items-center justify-between gap-4 transition ${
+                      isDone
+                        ? "bg-emerald-50/70 border-emerald-300"
+                        : "bg-[#FFFDF5] border-[#E5DEC9]"
+                    }`}
+                  >
+                    <div>
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${
+                          isDone
+                            ? "bg-emerald-600 text-white"
+                            : isUnlocked
+                            ? "bg-[#FFD66B] text-[#141D3D]"
+                            : "bg-slate-200 text-slate-700"
+                        }`}
+                      >
+                        {isDone ? "Mastered ✓" : isUnlocked ? "Unlocked" : "Warm-Up Needed"}
+                      </span>
+                      <h3 className="mt-2 font-black text-[#141D3D] text-sm sm:text-base">
+                        {title}
+                      </h3>
+                    </div>
                     <button
-                      key={oIdx}
                       type="button"
                       onClick={() => {
-                        setExChoice(oIdx);
-                        if (oIdx === ex.correct) {
-                          setExCorrect(true);
-                          setExShowSolution(true);
-                        } else {
-                          setExAttempts((n) => n + 1);
-                          setShowHint(true);
-                        }
+                        setActiveSumKey(sumKey);
+                        setRevealedSteps(1);
+                        setExChoice(null);
+                        setExCorrect(false);
+                        setExAttempts(0);
+                        setExShowSolution(false);
+                        setShowHint(false);
                       }}
-                      className={`rounded-xl border p-3 text-sm font-bold ${
-                        exChoice === oIdx
-                          ? oIdx === ex.correct
-                            ? "bg-emerald-50 border-emerald-500 text-emerald-800"
-                            : "bg-rose-50 border-rose-400 text-rose-700"
-                          : "bg-white border-slate-200 hover:bg-[#FFE596]/50"
-                      }`}
+                      className="rounded-lg bg-[#C85A27] hover:bg-[#b24d1f] px-4 py-2 text-xs font-extrabold text-white shrink-0"
                     >
-                      {opt}
+                      {isDone ? "Review" : "Start"}
                     </button>
-                  ))}
-                </div>
-                {exChoice !== null && !exCorrect && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs font-bold text-rose-800">
-                    <span>Not quite! Try another option (Attempt #{exAttempts}).</span>
-                    {exAttempts >= 2 && !exShowSolution && (
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Active Sum: Mandatory Warm-Up OR Unlocked Main Sum */}
+            {activeSumKey && activeSumKey.startsWith(sumTab) && (() => {
+              const idx = Number(activeSumKey.split("-")[1]);
+              const item = (sumTab === "example" ? s5 : s6)[idx];
+              if (!item) return null;
+              const isUnlocked = unlockedSums.includes(activeSumKey);
+              const title =
+                item.sum_title ||
+                (sumTab === "example" ? `Example ${idx + 1}: ${item.title}` : `Exercise ${idx + 1}`);
+
+              if (!isUnlocked) {
+                return (
+                  <SumWarmUpQueue
+                    key={activeSumKey}
+                    warmup={item.warmup || s4}
+                    sumTitle={title}
+                    onUnlock={() => setUnlockedSums((prev) => [...prev, activeSumKey])}
+                  />
+                );
+              }
+
+              if (sumTab === "example") {
+                return (
+                  <div className="rounded-2xl bg-[#FFE596]/40 border-2 border-[#F5C64F] p-6 space-y-4">
+                    <h3 className="font-black text-[#141D3D] text-lg">{title}</h3>
+                    <p className="text-sm font-bold text-slate-800">{item.problem}</p>
+                    <div className="space-y-2">
+                      {item.steps.slice(0, revealedSteps).map((step, sIdx) => (
+                        <div key={sIdx} className="rounded-xl bg-white border border-[#E5DEC9] p-3 text-sm font-semibold text-[#141D3D]">
+                          {step}
+                        </div>
+                      ))}
+                    </div>
+                    {revealedSteps < item.steps.length ? (
                       <button
                         type="button"
-                        onClick={() => setExShowSolution(true)}
-                        className="underline font-extrabold text-[#141D3D]"
+                        onClick={() => setRevealedSteps((n) => n + 1)}
+                        className="rounded-lg bg-[#141D3D] px-4 py-2 text-xs font-extrabold text-white"
                       >
-                        Show Solution
+                        Reveal Next Step ({revealedSteps}/{item.steps.length})
                       </button>
+                    ) : (
+                      <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <p className="text-sm font-black text-emerald-700">
+                          Final Answer: {item.final_answer}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => markSumComplete(activeSumKey)}
+                          className="rounded-lg bg-emerald-600 hover:bg-emerald-700 px-5 py-2 text-xs font-extrabold text-white"
+                        >
+                          Mark Example Complete ✓
+                        </button>
+                      </div>
                     )}
                   </div>
-                )}
-                {(exCorrect || exShowSolution) && (
-                  <p className="text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
-                    Solution: {ex.solution}
-                  </p>
-                )}
-              </div>
-            ))}
-            <button
-              type="button"
-              disabled={!exCorrect && !completedStages.includes(6)}
-              onClick={() => completeStage(6)}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#C85A27] hover:bg-[#b24d1f] disabled:opacity-40 px-7 py-3 text-sm font-extrabold text-white shadow-md transition"
-            >
-              <span>Next: Sum Drill (Spot the Mistake!)</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
+                );
+              }
+
+              return (
+                <div className="rounded-2xl border-2 border-[#E5DEC9] bg-[#FFFDF5] p-6 space-y-4">
+                  <h3 className="font-black text-[#141D3D] text-lg">{title}</h3>
+                  <p className="font-extrabold text-[#141D3D]">{item.problem}</p>
+                  <button
+                    type="button"
+                    onClick={() => setShowHint((p) => !p)}
+                    className="text-xs font-extrabold text-[#C85A27] underline"
+                  >
+                    {showHint ? "Hide Hint" : "Need a Hint?"}
+                  </button>
+                  {showHint && (
+                    <p className="rounded-xl bg-[#FFE596]/70 p-3 text-xs font-bold text-[#141D3D]">
+                      {item.hint}
+                    </p>
+                  )}
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {item.options.map((opt, oIdx) => (
+                      <button
+                        key={oIdx}
+                        type="button"
+                        onClick={() => {
+                          setExChoice(oIdx);
+                          if (oIdx === item.correct) {
+                            setExCorrect(true);
+                            setExShowSolution(true);
+                            markSumComplete(activeSumKey);
+                          } else {
+                            setExAttempts((n) => n + 1);
+                            setShowHint(true);
+                          }
+                        }}
+                        className={`rounded-xl border-2 p-3 text-sm font-bold ${
+                          exChoice === oIdx
+                            ? oIdx === item.correct
+                              ? "bg-emerald-50 border-emerald-500 text-emerald-800"
+                              : "bg-rose-50 border-rose-400 text-rose-700"
+                            : "bg-white border-[#E5DEC9] hover:bg-[#FFE596]/50"
+                        }`}
+                      >
+                        {opt}
+                      </button>
+                    ))}
+                  </div>
+                  {exChoice !== null && !exCorrect && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs font-bold text-rose-800">
+                      <span>Not quite! Try another option (Attempt #{exAttempts}).</span>
+                      {exAttempts >= 2 && !exShowSolution && (
+                        <button
+                          type="button"
+                          onClick={() => setExShowSolution(true)}
+                          className="underline font-extrabold text-[#141D3D]"
+                        >
+                          Show Solution
+                        </button>
+                      )}
+                    </div>
+                  )}
+                  {(exCorrect || exShowSolution) && (
+                    <p className="text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
+                      Solution: {item.solution}
+                    </p>
+                  )}
+                </div>
+              );
+            })()}
+
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E5DEC9]">
+              {activeStage === 5 ? (
+                <button
+                  type="button"
+                  onClick={() => completeStage(5)}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#141D3D] hover:bg-[#1e2a54] px-7 py-3 text-sm font-extrabold text-white shadow transition"
+                >
+                  <span>Continue to Exercise Sums</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => completeStage(6)}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#C85A27] hover:bg-[#b24d1f] px-7 py-3 text-sm font-extrabold text-white shadow transition"
+                >
+                  <span>Next: Sum Drill (Spot the Mistake!)</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              )}
+            </div>
           </section>
         )}
 

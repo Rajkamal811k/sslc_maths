@@ -449,7 +449,13 @@ def get_chapter_journey(
         )
         .all()
     )
-    completed_stages = sorted({r.stage_number for r in completed_rows})
+    completed_stages = sorted({r.stage_number for r in completed_rows if 1 <= r.stage_number <= 8})
+    completed_sums: list[str] = []
+    for r in completed_rows:
+        if 100 <= r.stage_number < 200:
+            completed_sums.append(f"example-{r.stage_number - 100}")
+        elif 200 <= r.stage_number < 300:
+            completed_sums.append(f"exercise-{r.stage_number - 200}")
 
     latest_ref = (
         db.query(SumReflection)
@@ -480,8 +486,62 @@ def get_chapter_journey(
         title_ta=chapter.title_ta,
         stages=stages,
         completed_stages=completed_stages,
+        completed_sums=sorted(set(completed_sums)),
         latest_reflection=latest_reflection,
     )
+
+
+def _sum_key_to_code(sum_key: str) -> int | None:
+    parts = sum_key.split("-")
+    if len(parts) != 2 or not parts[1].isdigit():
+        return None
+    idx = int(parts[1])
+    if parts[0] == "example" and 0 <= idx < 100:
+        return 100 + idx
+    if parts[0] == "exercise" and 0 <= idx < 100:
+        return 200 + idx
+    return None
+
+
+@router.post("/chapters/{chapter_id}/sums/{sum_key}/complete")
+def complete_chapter_sum(
+    chapter_id: str,
+    sum_key: str,
+    payload: StageCompleteRequest,
+    current_user: User = Depends(get_current_student),
+    db: Session = Depends(get_db),
+    _: None = Depends(require_csrf),
+):
+    code = _sum_key_to_code(sum_key)
+    if code is None:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid sum key.")
+
+    chapter = db.query(Chapter).filter(Chapter.id == chapter_id).first()
+    if not chapter:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Chapter not found.")
+
+    existing = (
+        db.query(StudentStageProgress)
+        .filter(
+            StudentStageProgress.user_id == current_user.id,
+            StudentStageProgress.chapter_id == chapter_id,
+            StudentStageProgress.stage_number == code,
+        )
+        .first()
+    )
+    if existing:
+        existing.score = payload.score
+    else:
+        db.add(
+            StudentStageProgress(
+                user_id=current_user.id,
+                chapter_id=chapter_id,
+                stage_number=code,
+                score=payload.score,
+            )
+        )
+    db.commit()
+    return {"sum_key": sum_key, "completed": True}
 
 
 @router.post("/chapters/{chapter_id}/stages/{stage_number}/complete")
@@ -528,6 +588,7 @@ def complete_journey_stage(
         .filter(
             StudentStageProgress.user_id == current_user.id,
             StudentStageProgress.chapter_id == chapter_id,
+            StudentStageProgress.stage_number <= 8,
         )
         .all()
     })

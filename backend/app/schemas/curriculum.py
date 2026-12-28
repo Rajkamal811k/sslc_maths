@@ -152,6 +152,7 @@ class ChapterJourneyResponse(BaseModel):
     title_ta: str
     stages: dict
     completed_stages: list[int]
+    completed_sums: list[str] = Field(default_factory=list)
     latest_reflection: ReflectionSummaryItem | None = None
 
 
