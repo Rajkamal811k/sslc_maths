@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
 from app.journey_seed import seed_journeys
 from app.models.curriculum import Chapter, Question
+from app.pdf_questions_seed import PDF_MCQS
 
 SEED_CHAPTERS = [
     {
@@ -232,23 +233,39 @@ def seed_curriculum(db: Session) -> dict[str, int]:
             db.flush()
             chapters_created += 1
 
-        existing_texts = {
-            q.question_text_en
-            for q in db.query(Question).filter(Question.chapter_id == chapter.id).all()
+        # Sync exact PDF MCQs for this chapter (replace old sample/mock questions)
+        pdf_list = PDF_MCQS.get(item["number"], [])
+        pdf_texts = {q_text for _, q_text, _, _, _ in pdf_list}
+        existing_qs = db.query(Question).filter(Question.chapter_id == chapter.id).all()
+        for eq in existing_qs:
+            if eq.question_text_en not in pdf_texts:
+                db.delete(eq)
+
+        existing_map = {
+            eq.question_text_en: eq
+            for eq in existing_qs
+            if eq.question_text_en in pdf_texts
         }
-        for q_data in item["questions"]:
-            if q_data["question_text_en"] not in existing_texts:
+        for _, q_text, opts, corr, topic in pdf_list:
+            if q_text in existing_map:
+                eq = existing_map[q_text]
+                eq.options_json = opts
+                eq.correct_option = corr
+                eq.topic = topic
+                eq.is_verified = True
+                eq.is_published = True
+            else:
                 db.add(
                     Question(
                         chapter_id=chapter.id,
-                        question_text_en=q_data["question_text_en"],
-                        question_text_ta=q_data["question_text_ta"],
-                        options_json=q_data["options_json"],
-                        correct_option=q_data["correct_option"],
-                        solution_en=q_data["solution_en"],
-                        solution_ta=q_data["solution_ta"],
-                        topic=q_data["topic"],
-                        difficulty=q_data["difficulty"],
+                        question_text_en=q_text,
+                        question_text_ta="",
+                        options_json=opts,
+                        correct_option=corr,
+                        solution_en=f"Official textbook answer: {opts[corr]}",
+                        solution_ta="",
+                        topic=topic,
+                        difficulty="medium",
                         is_verified=True,
                         is_published=True,
                     )

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, RotateCcw, Sparkles, Trophy, XCircle } from "lucide-react";
+import { MathText } from "../components/MathText";
 import { Navbar } from "../components/Navbar";
 import { useLanguage } from "../context/LanguageContext";
 import { apiRequest } from "../services/api";
@@ -308,7 +309,13 @@ export function MasteryQuiz() {
             </div>
 
             <h2 className="text-lg sm:text-xl font-black text-[#141D3D] leading-snug">
-              {isTa ? current.question_text_ta || current.question_text_en : current.question_text_en}
+              <MathText
+                text={
+                  isTa
+                    ? current.question_text_ta || current.question_text_en
+                    : current.question_text_en
+                }
+              />
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -332,7 +339,7 @@ export function MasteryQuiz() {
                     onClick={() => setSelectedShuffledIdx(sIdx)}
                     className={`rounded-xl border-2 p-4 text-left text-sm font-bold transition ${style}`}
                   >
-                    {opt.text}
+                    <MathText text={opt.text} />
                   </button>
                 );
               })}
@@ -363,16 +370,26 @@ export function MasteryQuiz() {
                   )}
                   <div className="space-y-1 text-sm">
                     <p className="font-black">
-                      {feedback.isCorrect
-                        ? isTa
-                          ? "சரியான பதில்! தேர்ச்சி பெற்றீர்கள்!"
-                          : "Correct! Question mastered!"
-                        : isTa
-                        ? `தவறான பதில் — சரியான விடை: ${feedback.correctText}. இந்தக் கேள்வி சற்றுப் பிறகு மீண்டும் வரும்!`
-                        : `Not quite — Correct answer: ${feedback.correctText}. We'll bring this back in a few questions!`}
+                      {feedback.isCorrect ? (
+                        isTa ? (
+                          "சரியான பதில்! தேர்ச்சி பெற்றீர்கள்!"
+                        ) : (
+                          "Correct! Question mastered!"
+                        )
+                      ) : (
+                        <>
+                          {isTa ? "தவறான பதில் — சரியான விடை: " : "Not quite — Correct answer: "}
+                          <MathText text={feedback.correctText} />
+                          {isTa
+                            ? ". இந்தக் கேள்வி சற்றுப் பிறகு மீண்டும் வரும்!"
+                            : ". We'll bring this back in a few questions!"}
+                        </>
+                      )}
                     </p>
                     {feedback.solution && (
-                      <p className="text-xs font-semibold">{feedback.solution}</p>
+                      <p className="text-xs font-semibold">
+                        <MathText text={feedback.solution} />
+                      </p>
                     )}
                   </div>
                 </div>

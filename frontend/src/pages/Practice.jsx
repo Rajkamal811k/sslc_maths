@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { CheckCircle2, RotateCcw, Sparkles, Star, XCircle } from "lucide-react";
+import { MathText } from "../components/MathText";
 import { Navbar } from "../components/Navbar";
 import { useLanguage } from "../context/LanguageContext";
 import { apiRequest } from "../services/api";
@@ -180,7 +181,13 @@ export function Practice() {
                 </div>
                 <p className="mt-3 text-base font-extrabold text-[#141D3D]">
                   Q{index + 1}.{" "}
-                  {lang === "ta" ? q.question_text_ta || q.question_text_en : q.question_text_en}
+                  <MathText
+                    text={
+                      lang === "ta"
+                        ? q.question_text_ta || q.question_text_en
+                        : q.question_text_en
+                    }
+                  />
                 </p>
 
                 <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -198,9 +205,9 @@ export function Practice() {
                         name={`q-${q.id}`}
                         checked={answers[q.id] === optIdx}
                         onChange={() => setAnswers((prev) => ({ ...prev, [q.id]: optIdx }))}
-                        className="h-4 w-4 text-[#C85A27]"
+                        className="h-4 w-4 text-[#C85A27] shrink-0"
                       />
-                      <span>{opt}</span>
+                      <MathText text={opt} />
                     </label>
                   ))}
                 </div>
@@ -247,10 +254,14 @@ export function Practice() {
                         <div className="mt-1.5 text-xs font-semibold space-y-1">
                           {!fb.is_correct && (
                             <p className="font-extrabold">
-                              Correct option: {q.options_json[fb.correct_option]}
+                              Correct option: <MathText text={q.options_json[fb.correct_option]} />
                             </p>
                           )}
-                          <p>{lang === "ta" ? fb.solution_ta || fb.solution_en : fb.solution_en}</p>
+                          <p>
+                            <MathText
+                              text={lang === "ta" ? fb.solution_ta || fb.solution_en : fb.solution_en}
+                            />
+                          </p>
                         </div>
                       )}
                     </div>
