@@ -26,7 +26,7 @@ export function Login() {
   const [submitting, setSubmitting] = useState(false);
   const [needsVerification, setNeedsVerification] = useState(false);
 
-  const intendedPath = location.state?.from?.pathname || "/dashboard";
+  const intendedPath = location.state?.from?.pathname || "/";
 
   const handleSubmit = async (e) => {
     e.preventDefault();

@@ -32,6 +32,8 @@ export function SumWarmUpQueue({ warmup, sumTitle, onUnlock }) {
 
   // Per-question input states
   const [mcqChoice, setMcqChoice] = useState(null);
+  const [mcqWrongIndices, setMcqWrongIndices] = useState([]);
+  const [mcqShakeIdx, setMcqShakeIdx] = useState(null);
   const [matchLeft, setMatchLeft] = useState(null);
   const [matchedPairs, setMatchedPairs] = useState({});
   const [natInput, setNatInput] = useState("");
@@ -57,9 +59,10 @@ export function SumWarmUpQueue({ warmup, sumTitle, onUnlock }) {
     setFeedback({ isCorrect, hintText, correctAnswerText });
   };
 
-  const handleCheckMcq = () => {
-    if (mcqChoice === null || feedback) return;
-    const chosen = current.shuffled[mcqChoice];
+  const handleTapMcq = (idx) => {
+    if (feedback?.isCorrect || mcqWrongIndices.includes(idx)) return;
+    setMcqChoice(idx);
+    const chosen = current.shuffled[idx];
     const isCorrect = chosen.originalIndex === current.data.correct;
     recordOutcome(
       current.id,
@@ -67,6 +70,11 @@ export function SumWarmUpQueue({ warmup, sumTitle, onUnlock }) {
       current.data.hint,
       current.data.options[current.data.correct]
     );
+    if (!isCorrect) {
+      setMcqWrongIndices((prev) => (prev.includes(idx) ? prev : [...prev, idx]));
+      setMcqShakeIdx(idx);
+      setTimeout(() => setMcqShakeIdx(null), 450);
+    }
   };
 
   const handleCheckMatch = () => {
@@ -111,6 +119,8 @@ export function SumWarmUpQueue({ warmup, sumTitle, onUnlock }) {
     }
 
     setMcqChoice(null);
+    setMcqWrongIndices([]);
+    setMcqShakeIdx(null);
     setMatchLeft(null);
     setMatchedPairs({});
     setNatInput("");
@@ -188,38 +198,29 @@ export function SumWarmUpQueue({ warmup, sumTitle, onUnlock }) {
             <div className="space-y-3">
               <p className="font-extrabold text-[#141D3D]">{current.data.question}</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {current.shuffled.map((opt, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    disabled={Boolean(feedback)}
-                    onClick={() => setMcqChoice(idx)}
-                    className={`rounded-xl border-2 p-3 text-left text-sm font-bold transition ${
-                      feedback
-                        ? opt.originalIndex === current.data.correct
+                {current.shuffled.map((opt, idx) => {
+                  const isWrong = mcqWrongIndices.includes(idx);
+                  const isCorrectOpt =
+                    feedback?.isCorrect && opt.originalIndex === current.data.correct;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      disabled={Boolean(feedback?.isCorrect) || isWrong}
+                      onClick={() => handleTapMcq(idx)}
+                      className={`rounded-xl border-2 p-3 text-left text-sm font-bold transition ${
+                        isCorrectOpt
                           ? "bg-emerald-50 border-emerald-500 text-emerald-900"
-                          : mcqChoice === idx
-                          ? "bg-rose-50 border-rose-500 text-rose-900"
-                          : "bg-white border-[#E5DEC9]"
-                        : mcqChoice === idx
-                        ? "bg-[#FFE596]/60 border-[#C85A27] text-[#141D3D]"
-                        : "bg-white border-[#E5DEC9] hover:bg-[#FFFDF5]"
-                    }`}
-                  >
-                    {opt.text}
-                  </button>
-                ))}
+                          : isWrong
+                          ? "bg-rose-50 border-rose-500 text-rose-900 opacity-80"
+                          : "bg-white border-[#E5DEC9] hover:bg-[#FFFDF5]"
+                      } ${mcqShakeIdx === idx ? "animate-shake" : ""}`}
+                    >
+                      {opt.text}
+                    </button>
+                  );
+                })}
               </div>
-              {!feedback && (
-                <button
-                  type="button"
-                  disabled={mcqChoice === null}
-                  onClick={handleCheckMcq}
-                  className="rounded-lg bg-[#C85A27] disabled:opacity-40 px-5 py-2 text-xs font-extrabold text-white"
-                >
-                  Check Answer
-                </button>
-              )}
             </div>
           )}
 
@@ -334,18 +335,24 @@ export function SumWarmUpQueue({ warmup, sumTitle, onUnlock }) {
                 <div>
                   <p>
                     {feedback.isCorrect
-                      ? "Great job! Question mastered!"
+                      ? current.type === "mcq" && feedback.hintText
+                        ? `Great job! ${feedback.hintText}`
+                        : "Great job! Question mastered!"
+                      : current.type === "mcq"
+                      ? "Oops! Not quite right—try again!"
                       : `Not quite — Answer: ${feedback.correctAnswerText}. Hint: ${feedback.hintText} (We'll ask this again shortly!)`}
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={handleNext}
-                className="rounded-lg bg-[#141D3D] px-5 py-2 text-xs font-extrabold text-white hover:bg-[#1e2a54]"
-              >
-                {feedback.isCorrect && queue.length === 1 ? "See Warm-Up Summary →" : "Next →"}
-              </button>
+              {(feedback.isCorrect || current.type !== "mcq") && (
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  className="rounded-lg bg-[#141D3D] px-5 py-2 text-xs font-extrabold text-white hover:bg-[#1e2a54]"
+                >
+                  {feedback.isCorrect && queue.length === 1 ? "See Warm-Up Summary →" : "Next →"}
+                </button>
+              )}
             </div>
           )}
         </div>

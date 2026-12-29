@@ -524,7 +524,7 @@ async def google_callback(request: Request, db: Session = Depends(get_db)):
             db.refresh(user)
 
     raw_token, _, csrf_token = create_user_session(db, user, remember_me=True)
-    target_path = "/admin" if user.role == "admin" else "/dashboard"
+    target_path = "/admin" if user.role == "admin" else "/"
     resp = RedirectResponse(url=f"{frontend_url}{target_path}", status_code=302)
     resp.delete_cookie(key=OAUTH_STATE_COOKIE, path="/")
     set_session_cookies(resp, raw_token, csrf_token, remember_me=True)

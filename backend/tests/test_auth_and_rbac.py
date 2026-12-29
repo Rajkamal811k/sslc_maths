@@ -164,7 +164,7 @@ def test_google_oauth_first_time_returning_and_no_auto_merge(client, db_session)
         client.cookies.set(OAUTH_STATE_COOKIE, signed_cookie)
         cb1 = client.get(f"/auth/google/callback?state={state}&code=abc", follow_redirects=False)
         assert cb1.status_code == 302
-        assert "/dashboard" in cb1.headers["location"]
+        assert cb1.headers["location"].endswith("/")
 
     assert db_session.query(User).filter(User.email == "gstudent@example.com").count() == 1
     assert db_session.query(OAuthAccount).filter(OAuthAccount.provider_subject == "google-sub-1001").count() == 1
@@ -222,7 +222,7 @@ def test_google_oauth_first_time_returning_and_no_auto_merge(client, db_session)
         client.cookies.set(OAUTH_STATE_COOKIE, signed_cookie4)
         cb4 = client.get(f"/auth/google/callback?state={state4}&code=xyz", follow_redirects=False)
         assert cb4.status_code == 302
-        assert "/dashboard" in cb4.headers["location"]
+        assert cb4.headers["location"].endswith("/")
 
 
 def test_rbac_student_isolation_and_quiz_persistence(client, db_session):

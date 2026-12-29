@@ -43,6 +43,8 @@ export function MasteryQuiz() {
   const [totalAttempts, setTotalAttempts] = useState(0);
 
   const [selectedShuffledIdx, setSelectedShuffledIdx] = useState(null);
+  const [wrongIndices, setWrongIndices] = useState([]);
+  const [shakeIdx, setShakeIdx] = useState(null);
   const [feedback, setFeedback] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [quizFinished, setQuizFinished] = useState(false);
@@ -62,6 +64,8 @@ export function MasteryQuiz() {
     setAttemptedIds([]);
     setTotalAttempts(0);
     setSelectedShuffledIdx(null);
+    setWrongIndices([]);
+    setShakeIdx(null);
     setFeedback(null);
     setQuizFinished(false);
     setStartedAt(Date.now());
@@ -85,9 +89,10 @@ export function MasteryQuiz() {
   const current = queue[0];
   const progressPct = totalUnique > 0 ? Math.round((masteredIds.length / totalUnique) * 100) : 0;
 
-  const handleSubmitChoice = async () => {
-    if (!current || selectedShuffledIdx === null || submitting || feedback) return;
-    const chosen = current.shuffled[selectedShuffledIdx];
+  const handleTapOption = async (sIdx) => {
+    if (!current || submitting || feedback?.isCorrect || wrongIndices.includes(sIdx)) return;
+    const chosen = current.shuffled[sIdx];
+    setSelectedShuffledIdx(sIdx);
     setSubmitting(true);
     try {
       const res = await apiRequest("/students/practice", {
@@ -109,69 +114,67 @@ export function MasteryQuiz() {
 
       if (res.is_correct) {
         setMasteredIds((prev) => (prev.includes(current.id) ? prev : [...prev, current.id]));
+        setFeedback({
+          isCorrect: true,
+          correctOriginalIndex: res.correct_option,
+          solution: isTa ? res.solution_ta || res.solution_en : res.solution_en,
+        });
       } else {
         setMissCounts((prev) => ({ ...prev, [current.id]: (prev[current.id] || 0) + 1 }));
+        setWrongIndices((prev) => (prev.includes(sIdx) ? prev : [...prev, sIdx]));
+        setShakeIdx(sIdx);
+        setTimeout(() => setShakeIdx(null), 450);
+        setFeedback({ isCorrect: false });
       }
-
-      setFeedback({
-        isCorrect: res.is_correct,
-        correctOriginalIndex: res.correct_option,
-        correctText: current.options_json[res.correct_option],
-        solution: isTa ? res.solution_ta || res.solution_en : res.solution_en,
-      });
     } finally {
       setSubmitting(false);
     }
   };
 
   const handleAdvance = async () => {
-    if (!current || !feedback) return;
+    if (!current || !feedback?.isCorrect) return;
     const rest = queue.slice(1);
 
-    if (feedback.isCorrect) {
-      if (rest.length === 0) {
-        // Every unique question has been mastered!
-        setQueue([]);
-        setQuizFinished(true);
-        const timeTaken = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
-        const finalAnswers = rawQuestions.map((q) => ({
-          question_id: q.id,
-          selected_answer: 0, // recorded via mastery; save quiz summary
-        }));
-        if (finalAnswers.length > 0) {
-          const firstTryAcc =
-            totalUnique > 0
-              ? Math.round((firstTryCorrectIds.length / totalUnique) * 100)
-              : 100;
-          await apiRequest("/students/quizzes/submit", {
-            method: "POST",
-            body: JSON.stringify({
-              quiz_id:
-                selectedChapter === "all"
-                  ? `Mastery Quiz (${firstTryAcc}% 1st-try)`
-                  : `Chapter Mastery Quiz (${firstTryAcc}% 1st-try)`,
-              chapter_id: selectedChapter === "all" ? null : selectedChapter,
-              time_taken: timeTaken,
-              answers: rawQuestions.map((q) => ({
-                question_id: q.id,
-                selected_answer:
-                  q.id === current.id
-                    ? feedback.correctOriginalIndex
-                    : current.shuffled[0]?.originalIndex ?? 0,
-              })),
-            }),
-          }).catch(() => {});
-        }
-      } else {
-        setQueue(rest);
+    if (rest.length === 0) {
+      // Every unique question has been mastered!
+      setQueue([]);
+      setQuizFinished(true);
+      const timeTaken = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
+      const finalAnswers = rawQuestions.map((q) => ({
+        question_id: q.id,
+        selected_answer: 0, // recorded via mastery; save quiz summary
+      }));
+      if (finalAnswers.length > 0) {
+        const firstTryAcc =
+          totalUnique > 0
+            ? Math.round((firstTryCorrectIds.length / totalUnique) * 100)
+            : 100;
+        await apiRequest("/students/quizzes/submit", {
+          method: "POST",
+          body: JSON.stringify({
+            quiz_id:
+              selectedChapter === "all"
+                ? `Mastery Quiz (${firstTryAcc}% 1st-try)`
+                : `Chapter Mastery Quiz (${firstTryAcc}% 1st-try)`,
+            chapter_id: selectedChapter === "all" ? null : selectedChapter,
+            time_taken: timeTaken,
+            answers: rawQuestions.map((q) => ({
+              question_id: q.id,
+              selected_answer:
+                q.id === current.id
+                  ? feedback.correctOriginalIndex
+                  : current.shuffled[0]?.originalIndex ?? 0,
+            })),
+          }),
+        }).catch(() => {});
       }
     } else {
-      // Re-insert 2-3 questions later (or at the end if fewer remain) with shuffled options
-      const delay = Math.random() < 0.5 ? 2 : 3;
-      setQueue(reinsertQuestion(rest, current, delay));
+      setQueue(rest);
     }
 
     setSelectedShuffledIdx(null);
+    setWrongIndices([]);
+    setShakeIdx(null);
     setFeedback(null);
   };
 
@@ -320,14 +323,15 @@ export function MasteryQuiz() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {current.shuffled.map((opt, sIdx) => {
+                const isWrong = wrongIndices.includes(sIdx);
+                const isCorrectOpt =
+                  feedback?.isCorrect && opt.originalIndex === feedback.correctOriginalIndex;
                 let style = "border-[#E5DEC9] bg-white hover:bg-[#FFFDF5]";
-                if (feedback) {
-                  if (opt.originalIndex === feedback.correctOriginalIndex) {
-                    style = "border-emerald-500 bg-emerald-50 text-emerald-900";
-                  } else if (sIdx === selectedShuffledIdx && !feedback.isCorrect) {
-                    style = "border-rose-500 bg-rose-50 text-rose-900";
-                  }
-                } else if (selectedShuffledIdx === sIdx) {
+                if (isCorrectOpt) {
+                  style = "border-emerald-500 bg-emerald-50 text-emerald-900";
+                } else if (isWrong) {
+                  style = "border-rose-500 bg-rose-50 text-rose-900 opacity-80";
+                } else if (selectedShuffledIdx === sIdx && submitting) {
                   style = "border-[#C85A27] bg-[#FFE596]/40 text-[#141D3D]";
                 }
 
@@ -335,9 +339,11 @@ export function MasteryQuiz() {
                   <button
                     key={`${current.id}-${opt.originalIndex}`}
                     type="button"
-                    disabled={Boolean(feedback)}
-                    onClick={() => setSelectedShuffledIdx(sIdx)}
-                    className={`rounded-xl border-2 p-4 text-left text-sm font-bold transition ${style}`}
+                    disabled={Boolean(feedback?.isCorrect) || isWrong || submitting}
+                    onClick={() => handleTapOption(sIdx)}
+                    className={`rounded-xl border-2 p-4 text-left text-sm font-bold transition ${style} ${
+                      shakeIdx === sIdx ? "animate-shake" : ""
+                    }`}
                   >
                     <MathText text={opt.text} />
                   </button>
@@ -345,16 +351,7 @@ export function MasteryQuiz() {
               })}
             </div>
 
-            {!feedback ? (
-              <button
-                type="button"
-                disabled={selectedShuffledIdx === null || submitting}
-                onClick={handleSubmitChoice}
-                className="rounded-lg bg-[#C85A27] hover:bg-[#b24d1f] disabled:opacity-40 px-7 py-3 text-sm font-extrabold text-white shadow transition"
-              >
-                {submitting ? "Checking..." : isTa ? "சரிபார்" : "Check Answer"}
-              </button>
-            ) : (
+            {feedback && (
               <div className="space-y-4">
                 <div
                   className={`rounded-2xl border-2 p-4 flex items-start gap-3 ${
@@ -370,23 +367,15 @@ export function MasteryQuiz() {
                   )}
                   <div className="space-y-1 text-sm">
                     <p className="font-black">
-                      {feedback.isCorrect ? (
-                        isTa ? (
-                          "சரியான பதில்! தேர்ச்சி பெற்றீர்கள்!"
-                        ) : (
-                          "Correct! Question mastered!"
-                        )
-                      ) : (
-                        <>
-                          {isTa ? "தவறான பதில் — சரியான விடை: " : "Not quite — Correct answer: "}
-                          <MathText text={feedback.correctText} />
-                          {isTa
-                            ? ". இந்தக் கேள்வி சற்றுப் பிறகு மீண்டும் வரும்!"
-                            : ". We'll bring this back in a few questions!"}
-                        </>
-                      )}
+                      {feedback.isCorrect
+                        ? isTa
+                          ? "சரியான பதில்! அருமை!"
+                          : "Awesome! That's the right answer!"
+                        : isTa
+                        ? "அடடா! சரியான பதில் இல்லை — மீண்டும் முயற்சி செய்யுங்கள்!"
+                        : "Oops! Not quite right—try again!"}
                     </p>
-                    {feedback.solution && (
+                    {feedback.isCorrect && feedback.solution && (
                       <p className="text-xs font-semibold">
                         <MathText text={feedback.solution} />
                       </p>
@@ -394,22 +383,24 @@ export function MasteryQuiz() {
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleAdvance}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#141D3D] hover:bg-[#1e2a54] px-7 py-3 text-sm font-extrabold text-white shadow transition"
-                >
-                  <span>
-                    {feedback.isCorrect && queue.length === 1
-                      ? isTa
-                        ? "முடிவைப் பார்"
-                        : "Finish & See Summary"
-                      : isTa
-                      ? "அடுத்த கேள்வி"
-                      : "Next Question"}
-                  </span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
+                {feedback.isCorrect && (
+                  <button
+                    type="button"
+                    onClick={handleAdvance}
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#141D3D] hover:bg-[#1e2a54] px-7 py-3 text-sm font-extrabold text-white shadow transition"
+                  >
+                    <span>
+                      {queue.length === 1
+                        ? isTa
+                          ? "முடிவைப் பார்"
+                          : "Finish & See Summary"
+                        : isTa
+                        ? "அடுத்த கேள்வி"
+                        : "Next Question"}
+                    </span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                )}
               </div>
             )}
           </section>

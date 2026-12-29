@@ -1,4 +1,5 @@
 from sqlalchemy.orm import Session
+from app.chapter1_examples import CHAPTER_1_EXAMPLES
 from app.models.curriculum import Chapter, ChapterJourney
 
 JOURNEY_DATA = {
@@ -57,18 +58,7 @@ JOURNEY_DATA = {
                 "hint": "Multiply n(A) and n(B).",
             },
         },
-        "stage5_examples": [
-            {
-                "title": "Solved Example: Composition f ∘ g(x)",
-                "problem": "Let f(x) = 2x + 1 and g(x) = x². Find f ∘ g(3).",
-                "steps": [
-                    "Step 1: Write the meaning of composition: f ∘ g(3) = f(g(3)).",
-                    "Step 2: Find the inner value g(3) = 3² = 9.",
-                    "Step 3: Put 9 into f(x): f(9) = 2(9) + 1 = 18 + 1 = 19.",
-                ],
-                "final_answer": "19",
-            }
-        ],
+        "stage5_examples": CHAPTER_1_EXAMPLES,
         "stage6_exercises": [
             {
                 "problem": "If f(x) = x² - 1 and g(x) = x + 2, find g(f(2)).",
@@ -670,22 +660,47 @@ JOURNEY_DATA = {
 
 
 def _attach_sum_warmups(stages: dict) -> dict:
-    """Ensure every Example Sum and Exercise Sum has its own tailored 3-format Warm-Up (MCQ, Match, NAT)."""
+    """Ensure every Example Sum and Exercise Sum has all 8 per-problem learning topics."""
+    base_concept = stages.get("stage1_concept", {})
+    base_symbols = stages.get("stage2_symbols", [])
+    base_formula = stages.get("stage3_formula_mastery", {})
     base_warmup = stages.get("stage4_warmup", {})
+    base_drill = stages.get("stage7_sum_drill", {})
+
     examples = stages.get("stage5_examples", [])
     exercises = stages.get("stage6_exercises", [])
 
     for idx, ex in enumerate(examples):
         if "sum_title" not in ex:
             ex["sum_title"] = f"Example {idx + 1}: {ex.get('title', 'Solved Example')}"
-        if "warmup" not in ex:
-            ex["warmup"] = base_warmup
+        ex.setdefault("concept", base_concept)
+        ex.setdefault("symbols", base_symbols)
+        ex.setdefault("formula_mastery", base_formula)
+        ex.setdefault("warmup", base_warmup)
+        ex.setdefault("sum_drill", base_drill)
+        ex.setdefault(
+            "reflection",
+            {
+                "prompt": f"What was the key step in {ex['sum_title']}?",
+                "key_lesson": ex.get("final_answer", "Review the step-by-step method above."),
+            },
+        )
 
     for idx, ex in enumerate(exercises):
         if "sum_title" not in ex:
             ex["sum_title"] = f"Exercise {idx + 1}"
-        if "warmup" not in ex:
-            ex["warmup"] = base_warmup
+        ex.setdefault("concept", base_concept)
+        ex.setdefault("symbols", base_symbols)
+        ex.setdefault("formula_mastery", base_formula)
+        ex.setdefault("warmup", base_warmup)
+        ex.setdefault("sum_drill", base_drill)
+        ex.setdefault(
+            "reflection",
+            {
+                "prompt": f"How did you solve {ex['sum_title']}?",
+                "key_lesson": ex.get("solution") or ex.get("hint") or "Practice makes permanent!",
+            },
+        )
 
     stages["stage5_examples"] = examples
     stages["stage6_exercises"] = exercises
