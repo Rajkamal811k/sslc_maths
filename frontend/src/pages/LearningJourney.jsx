@@ -80,6 +80,7 @@ export function LearningJourney() {
   const [unlockedSums, setUnlockedSums] = useState([]);
 
   // Stage 3: Formula Mastery state
+  const [formulaFlipped, setFormulaFlipped] = useState(false);
   const [formulaAnswer, setFormulaAnswer] = useState(null);
   const [formulaPassed, setFormulaPassed] = useState(false);
 
@@ -354,12 +355,18 @@ export function LearningJourney() {
               </span>
             </div>
 
-            <div className="rounded-2xl bg-[#141D3D] text-white p-6 text-center shadow-sm">
+            <button
+              type="button"
+              onClick={() => setFormulaFlipped((f) => !f)}
+              className="w-full rounded-2xl bg-[#141D3D] text-white p-6 text-center shadow-sm hover:bg-[#1e2a54] transition"
+            >
               <p className="text-xs font-extrabold uppercase tracking-wider text-[#FFD66B]">
-                {s3.formula_title}
+                {s3.formula_title} — {formulaFlipped ? "Formula Revealed" : "Tap to Flip & Recall!"}
               </p>
-              <p className="mt-2 font-mono text-2xl sm:text-3xl font-black">{s3.formula}</p>
-            </div>
+              <p className="mt-2 font-mono text-2xl sm:text-3xl font-black">
+                {formulaFlipped ? s3.formula : "? = ? (Tap to Flip)"}
+              </p>
+            </button>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {s3.variables?.map((v, idx) => (
@@ -625,6 +632,11 @@ export function LearningJourney() {
                       >
                         {isDone ? "Mastered ✓" : isUnlocked ? "Unlocked" : "Warm-Up Needed"}
                       </span>
+                      {sumTab === "exercise" && (
+                        <span className="ml-2 inline-flex rounded-full bg-[#141D3D] text-[#FFD66B] px-2 py-0.5 text-[10px] font-black">
+                          {item.marks || (idx % 2 === 0 ? "2M" : "5M")}
+                        </span>
+                      )}
                       <h3 className="mt-2 font-black text-[#141D3D] text-sm sm:text-base">
                         {title}
                       </h3>

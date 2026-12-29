@@ -58,6 +58,14 @@ export function Navbar() {
                 <Pi className="h-4 w-4" />
                 <span className="hidden md:inline">Symbols</span>
               </Link>
+              <Link to="/memory-tricks" className={navLinkClass("/memory-tricks")}>
+                <span className="hidden lg:inline">Tricks</span>
+                <span className="lg:hidden">Hex</span>
+              </Link>
+              <Link to="/graph-geometry-lab" className={navLinkClass("/graph-geometry-lab")}>
+                <span className="hidden lg:inline">Lab</span>
+                <span className="lg:hidden">8M</span>
+              </Link>
             </>
           )}
           <Link to="/profile" className={navLinkClass("/profile")}>

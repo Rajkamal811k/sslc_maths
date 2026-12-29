@@ -10,9 +10,11 @@ import { Register } from "./pages/Register";
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard").then((m) => ({ default: m.AdminDashboard })));
 const AdminLogin = lazy(() => import("./pages/AdminLogin").then((m) => ({ default: m.AdminLogin })));
 const ForgotPassword = lazy(() => import("./pages/ForgotPassword").then((m) => ({ default: m.ForgotPassword })));
+const GraphGeometryLab = lazy(() => import("./pages/GraphGeometryLab").then((m) => ({ default: m.GraphGeometryLab })));
 const LearningJourney = lazy(() => import("./pages/LearningJourney").then((m) => ({ default: m.LearningJourney })));
 const MasteryQuiz = lazy(() => import("./pages/MasteryQuiz").then((m) => ({ default: m.MasteryQuiz })));
 const MathSymbols = lazy(() => import("./pages/MathSymbols").then((m) => ({ default: m.MathSymbols })));
+const MemoryTricks = lazy(() => import("./pages/MemoryTricks").then((m) => ({ default: m.MemoryTricks })));
 const Practice = lazy(() => import("./pages/Practice").then((m) => ({ default: m.Practice })));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy").then((m) => ({ default: m.PrivacyPolicy })));
 const Profile = lazy(() => import("./pages/Profile").then((m) => ({ default: m.Profile })));
@@ -35,6 +37,8 @@ export function AppRoutes() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/symbols" element={<MathSymbols />} />
+        <Route path="/memory-tricks" element={<MemoryTricks />} />
+        <Route path="/graph-geometry-lab" element={<GraphGeometryLab />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />

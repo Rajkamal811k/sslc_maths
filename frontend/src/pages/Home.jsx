@@ -31,7 +31,7 @@ export function Home() {
             <span className="text-[#141D3D]">Maths</span>
           </Link>
 
-          <nav className="flex items-center gap-5 sm:gap-8 text-sm font-bold text-[#141D3D]">
+          <nav className="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm font-bold text-[#141D3D]">
             <Link
               to="/"
               className="border-b-2 border-[#C85A27] pb-0.5 text-[#141D3D]"
@@ -41,8 +41,11 @@ export function Home() {
             <Link to="/symbols" className="hover:text-[#C85A27] transition">
               Symbols
             </Link>
-            <Link to={ctaTarget} className="hover:text-[#C85A27] transition">
-              Courses
+            <Link to="/memory-tricks" className="hover:text-[#C85A27] transition">
+              Tricks
+            </Link>
+            <Link to="/graph-geometry-lab" className="hidden md:inline hover:text-[#C85A27] transition">
+              Lab
             </Link>
             <Link
               to={ctaTarget}
