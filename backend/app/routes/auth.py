@@ -493,13 +493,12 @@ async def google_callback(request: Request, db: Session = Depends(get_db)):
     else:
         existing_email_user = db.query(User).filter(User.email == email).first()
         if existing_email_user:
-            if not existing_email_user.email_verified:
-                return _error_redirect(
-                    "account_exists_password",
-                    "An unverified account with this email already exists. Please verify your email and sign in with your password, then link Google from your Profile page.",
-                )
             if not existing_email_user.is_active:
                 return _error_redirect("inactive", "Your account is inactive. Please contact support.")
+            if not existing_email_user.email_verified:
+                # Google verified this email; wipe any unverified pre-registered password to prevent hijacking
+                existing_email_user.password_hash = None
+                existing_email_user.email_verified = True
             # Both Google email and local account email are verified: safe to link
             db.add(OAuthAccount(user_id=existing_email_user.id, provider="google", provider_subject=sub))
             if not existing_email_user.profile_picture_url and picture:

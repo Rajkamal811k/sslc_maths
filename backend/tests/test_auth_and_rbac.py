@@ -182,7 +182,7 @@ def test_google_oauth_first_time_returning_and_no_auto_merge(client, db_session)
     assert cb_bad.status_code == 302
     assert "oauth_error=invalid_state" in cb_bad.headers["location"]
 
-    # Unverified email/password account is NOT auto-merged
+    # Unverified email/password account is safely taken over by verified Google login (unverified password wiped)
     client.post(
         "/auth/register",
         json={
@@ -205,7 +205,10 @@ def test_google_oauth_first_time_returning_and_no_auto_merge(client, db_session)
         client.cookies.set(OAUTH_STATE_COOKIE, signed_cookie3)
         cb3 = client.get(f"/auth/google/callback?state={state3}&code=xyz", follow_redirects=False)
         assert cb3.status_code == 302
-        assert "account_exists_password" in cb3.headers["location"]
+        assert cb3.headers["location"].endswith("/")
+    taken_user = db_session.query(User).filter(User.email == "unverified@example.com").first()
+    assert taken_user.email_verified is True
+    assert taken_user.password_hash is None
 
     # Verified email/password account safely links with verified Google account
     _register_and_verify(client, db_session, "verifiedlocal@example.com", "LocalPass123")
