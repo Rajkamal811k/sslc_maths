@@ -566,7 +566,39 @@ def _attach_sum_warmups(stages: dict, chapter_num: int = 1) -> dict:
 
     for idx, ex in enumerate(examples):
         if "sum_title" not in ex:
-            ex["sum_title"] = f"Example {idx + 1}: {ex.get('title', 'Solved Example')}"
+            ex["sum_title"] = f"Example {chapter_num}.{idx + 1}: {ex.get('title', 'Solved Example')}"
+        title = ex["sum_title"]
+        prob = ex.get("problem", "")
+        steps = ex.get("steps", [])
+        ans = ex.get("final_answer", "")
+
+        # Keep Chapter 1's hand-crafted per-example data; customize Chapters 2-8 so no two examples repeat identical text
+        if chapter_num != 1:
+            topic_concept = ex.get("concept") or base_concept
+            ex["concept"] = {
+                "title": title,
+                "simple_english": prob,
+                "real_life_example": (
+                    f"{topic_concept.get('title', 'Key Idea')}: {steps[0]}"
+                    if steps
+                    else topic_concept.get("real_life_example", "")
+                ),
+                "key_takeaways": [
+                    *(topic_concept.get("key_takeaways", [])[:2]),
+                    f"Result: {ans}" if ans else f"Focus: {title}",
+                ],
+            }
+            base_fm = dict(ex.get("formula_mastery") or base_formula)
+            base_fm["formula_title"] = f"{base_fm.get('formula_title', 'Formula')} — {title}"
+            ex["formula_mastery"] = base_fm
+
+            topic_drill = dict(ex.get("sum_drill") or base_drill)
+            topic_drill["title"] = f"Spot the Mistake — {title}"
+            topic_drill["problem"] = f"Reviewing {title}: {prob}"
+            if steps:
+                topic_drill["correct_step"] = f"Key Step: {steps[-1]}"
+            ex["sum_drill"] = topic_drill
+
         ex.setdefault("concept", base_concept)
         ex.setdefault("symbols", base_symbols)
         ex.setdefault("formula_mastery", base_formula)
@@ -576,26 +608,66 @@ def _attach_sum_warmups(stages: dict, chapter_num: int = 1) -> dict:
             "reflection",
             {
                 "prompt": f"What was the key step in {ex['sum_title']}?",
-                "key_lesson": ex.get("final_answer", "Review the step-by-step method above."),
+                "key_lesson": ans or "Review the step-by-step method above.",
             },
         )
         _enrich_ta(ex)
 
     for idx, ex in enumerate(exercises):
         if "sum_title" not in ex:
-            ex["sum_title"] = f"Exercise {idx + 1}"
-        ex.setdefault("concept", base_concept)
+            ex["sum_title"] = f"Exercise {chapter_num}.{idx + 1}"
+        title = ex["sum_title"]
+        prob = ex.get("problem", "")
+        hint = ex.get("hint", "Break the problem into small steps.")
+        sol = ex.get("solution", "")
+        opts = ex.get("options", [])
+        corr = ex.get("correct", 0)
+
+        # Always give each exercise its own unique Concept based on its actual problem & hint
+        topic_concept = ex.get("concept") or base_concept
+        ex["concept"] = {
+            "title": title,
+            "simple_english": prob,
+            "real_life_example": f"Solving Tip: {hint}",
+            "key_takeaways": [
+                *(topic_concept.get("key_takeaways", [])[:2]),
+                f"Expected Outcome: {sol}" if sol else f"Focus: {title}",
+            ],
+        }
         ex.setdefault("symbols", base_symbols)
-        ex.setdefault("formula_mastery", base_formula)
-        ex.setdefault("warmup", base_warmup)
-        ex.setdefault("sum_drill", base_drill)
-        ex.setdefault(
-            "reflection",
-            {
-                "prompt": f"How did you solve {ex['sum_title']}?",
-                "key_lesson": ex.get("solution") or ex.get("hint") or "Practice makes permanent!",
-            },
-        )
+
+        # Tailor Formula Mastery check to this specific exercise when options exist
+        base_fm = dict(ex.get("formula_mastery") or base_formula)
+        if opts and len(opts) >= 2:
+            base_fm["formula_title"] = f"Key Formula / Method — {title}"
+            base_fm["check_question"] = prob
+            base_fm["check_options"] = opts
+            base_fm["check_correct"] = corr
+        ex["formula_mastery"] = base_fm
+
+        # Tailor Warm-Up MCQ to this specific exercise so it's never identical across exercises
+        base_w = dict(ex.get("warmup") or base_warmup)
+        if opts and len(opts) >= 2:
+            base_w["mcq"] = {
+                "question": f"Warm-Up Check ({title}): {prob}",
+                "options": opts,
+                "correct": corr,
+                "hint": hint,
+            }
+        ex["warmup"] = base_w
+
+        # Tailor Sum Drill to this specific exercise
+        topic_drill = dict(ex.get("sum_drill") or base_drill)
+        topic_drill["title"] = f"Spot the Mistake — {title}"
+        topic_drill["problem"] = f"Reviewing: {prob}"
+        if sol:
+            topic_drill["correct_step"] = f"Correct Method: {sol}"
+        ex["sum_drill"] = topic_drill
+
+        ex["reflection"] = {
+            "prompt": f"How did you solve {title}?",
+            "key_lesson": sol or hint or "Practice makes permanent!",
+        }
         _enrich_ta(ex)
 
     stages["stage5_examples"] = examples

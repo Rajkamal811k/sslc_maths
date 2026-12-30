@@ -326,9 +326,14 @@ export function LearningJourney() {
                       const key = `exercise-${i}`;
                       const isActive = selectedKey === key;
                       const isDone = completedSums.includes(key);
-                      const shortLabel = isTa
+                      const shortLabel = ex.sum_title
+                        ? ex.sum_title.split(":")[0]
+                        : isTa
                         ? `பயிற்சி ${journey.chapter_number}.${i + 1}`
                         : `Exercise ${journey.chapter_number}.${i + 1}`;
+                      const restTitle = ex.sum_title?.includes(":")
+                        ? ex.sum_title.split(":").slice(1).join(":").trim()
+                        : "";
                       return (
                         <li key={key}>
                           <button
@@ -342,9 +347,7 @@ export function LearningJourney() {
                           >
                             <span className="truncate">
                               <span className="font-black">{shortLabel}</span>
-                              {!isTa && ex.sum_title && !ex.sum_title.startsWith("Exercise")
-                                ? ` — ${ex.sum_title}`
-                                : ""}
+                              {!isTa && restTitle ? ` — ${restTitle}` : ""}
                             </span>
                             {isDone && (
                               <CheckCircle2
