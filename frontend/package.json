@@ -10,6 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@bugdrop-js/react": "^0.3.0",
     "katex": "^0.19.4",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",

@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BugDrop } from "@bugdrop-js/react";
 import { AuthProvider } from "./context/AuthContext";
 import { LanguageProvider } from "./context/LanguageContext";
 import { ProtectedRoute } from "./routes/ProtectedRoute";
@@ -104,11 +105,31 @@ export function AppRoutes() {
 }
 
 export default function App() {
+  const bugdropEndpoint =
+    import.meta.env.VITE_BUGDROP_ENDPOINT || "https://bugdrop-server.vercel.app";
+  const bugdropProjectKey = import.meta.env.VITE_BUGDROP_PROJECT_KEY || "";
+
   return (
     <LanguageProvider>
       <AuthProvider>
         <BrowserRouter>
           <AppRoutes />
+          <BugDrop
+            endpoint={bugdropEndpoint}
+            projectKey={bugdropProjectKey}
+            enabled={Boolean(bugdropProjectKey)}
+            position="bottom-right"
+            theme="light"
+            accentColor="#C85A27"
+            excludePaths={[
+              "/login",
+              "/register",
+              "/forgot-password",
+              "/reset-password",
+              "/verify-email",
+              "/admin/login",
+            ]}
+          />
         </BrowserRouter>
       </AuthProvider>
     </LanguageProvider>
