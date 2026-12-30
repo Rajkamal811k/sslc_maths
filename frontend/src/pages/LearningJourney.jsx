@@ -165,9 +165,33 @@ export function LearningJourney() {
         : `Exercise ${journey.chapter_number}.${idx + 1}`)
     : "";
 
-  const concept = currentItem?.concept || s.stage1_concept || {};
-  const symbols = currentItem?.symbols || s.stage2_symbols || [];
-  const formula = currentItem?.formula_mastery || s.stage3_formula_mastery || {};
+  const baseConcept = currentItem?.concept || s.stage1_concept || {};
+  const conceptTa = currentItem?.concept_ta || {};
+  const concept = isTa
+    ? {
+        ...baseConcept,
+        title: conceptTa.title || baseConcept.title,
+        simple_english: conceptTa.simple_english || baseConcept.simple_english,
+        real_life_example: conceptTa.real_life_example || baseConcept.real_life_example,
+        key_takeaways: conceptTa.key_takeaways || baseConcept.key_takeaways,
+      }
+    : baseConcept;
+
+  const symbols =
+    isTa && currentItem?.symbols_ta?.length
+      ? currentItem.symbols_ta
+      : currentItem?.symbols || s.stage2_symbols || [];
+
+  const baseFormula = currentItem?.formula_mastery || s.stage3_formula_mastery || {};
+  const formulaTa = currentItem?.formula_ta || {};
+  const formula = isTa
+    ? {
+        ...baseFormula,
+        formula_title: formulaTa.formula_title || baseFormula.formula_title,
+        check_question: formulaTa.check_question || baseFormula.check_question,
+      }
+    : baseFormula;
+
   const warmup = currentItem?.warmup || s.stage4_warmup || {};
   const drill = currentItem?.sum_drill || s.stage7_sum_drill || {};
   const reflection = currentItem?.reflection || null;
@@ -190,16 +214,16 @@ export function LearningJourney() {
               className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#C85A27] hover:underline"
             >
               <ArrowLeft className="h-4 w-4" />
-              Back to Dashboard
+              {isTa ? "முகப்புக்குத் திரும்பு" : "Back to Dashboard"}
             </Link>
             <h1 className="font-display mt-1 text-2xl font-bold text-[#141D3D]">
-              Chapter {journey.chapter_number}:{" "}
+              {isTa ? "அத்தியாயம்" : "Chapter"} {journey.chapter_number}:{" "}
               {isTa ? journey.title_ta || journey.title_en : journey.title_en}
             </h1>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD66B] border border-[#F5C64F] px-4 py-1.5 text-xs font-extrabold text-[#141D3D] self-start">
             <Sparkles className="h-4 w-4 text-[#C85A27]" />
-            {completedSums.length} / {totalProblems} Mastered
+            {completedSums.length} / {totalProblems} {isTa ? "தேர்ச்சி" : "Mastered"}
           </span>
         </div>
 
@@ -209,7 +233,7 @@ export function LearningJourney() {
           <aside className="lg:col-span-4 xl:col-span-3 rounded-2xl border-2 border-[#E5DEC9] bg-white shadow-sm overflow-hidden">
             <div className="bg-[#141D3D] text-white px-4 py-3.5 border-b-4 border-[#C85A27]">
               <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#FFD66B]">
-                Chapter {journey.chapter_number}
+                {isTa ? "அத்தியாயம்" : "Chapter"} {journey.chapter_number}
               </p>
               <p className="text-sm font-black truncate">
                 {isTa ? journey.title_ta || journey.title_en : journey.title_en}
@@ -243,7 +267,9 @@ export function LearningJourney() {
                       const key = `example-${i}`;
                       const isActive = selectedKey === key;
                       const isDone = completedSums.includes(key);
-                      const shortLabel = `Example ${journey.chapter_number}.${i + 1}`;
+                      const shortLabel = isTa
+                        ? `எடுத்துக்காட்டு ${journey.chapter_number}.${i + 1}`
+                        : `Example ${journey.chapter_number}.${i + 1}`;
                       return (
                         <li key={key}>
                           <button
@@ -257,7 +283,7 @@ export function LearningJourney() {
                           >
                             <span className="truncate">
                               <span className="font-black">{shortLabel}</span>
-                              {ex.title ? ` — ${ex.title}` : ""}
+                              {!isTa && ex.title ? ` — ${ex.title}` : ""}
                             </span>
                             {isDone && (
                               <CheckCircle2
@@ -300,7 +326,9 @@ export function LearningJourney() {
                       const key = `exercise-${i}`;
                       const isActive = selectedKey === key;
                       const isDone = completedSums.includes(key);
-                      const shortLabel = `Exercise ${journey.chapter_number}.${i + 1}`;
+                      const shortLabel = isTa
+                        ? `பயிற்சி ${journey.chapter_number}.${i + 1}`
+                        : `Exercise ${journey.chapter_number}.${i + 1}`;
                       return (
                         <li key={key}>
                           <button
@@ -314,7 +342,7 @@ export function LearningJourney() {
                           >
                             <span className="truncate">
                               <span className="font-black">{shortLabel}</span>
-                              {ex.sum_title && !ex.sum_title.startsWith("Exercise")
+                              {!isTa && ex.sum_title && !ex.sum_title.startsWith("Exercise")
                                 ? ` — ${ex.sum_title}`
                                 : ""}
                             </span>
@@ -344,16 +372,24 @@ export function LearningJourney() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <span className="inline-block rounded-full bg-[#FFD66B] px-3 py-0.5 text-[11px] font-black uppercase text-[#141D3D]">
-                        {isExample ? "Example Sum" : "Exercise Sum"}
+                        {isExample
+                          ? isTa
+                            ? "எடுத்துக்காட்டுக் கணக்கு"
+                            : "Example Sum"
+                          : isTa
+                          ? "பயிற்சிக் கணக்கு"
+                          : "Exercise Sum"}
                       </span>
                       <h2 className="mt-1.5 font-display text-xl font-bold text-white">
-                        {problemTitle}
+                        {isTa
+                          ? `${isExample ? "எடுத்துக்காட்டு" : "பயிற்சி"} ${journey.chapter_number}.${idx + 1}`
+                          : problemTitle}
                       </h2>
                     </div>
                     {completedSums.includes(selectedKey) && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-3 py-1 text-xs font-extrabold text-white">
                         <CheckCircle2 className="h-4 w-4" />
-                        Mastered
+                        {isTa ? "தேர்ச்சி" : "Mastered"}
                       </span>
                     )}
                   </div>
@@ -386,7 +422,7 @@ export function LearningJourney() {
                     <div className="flex items-center gap-2 text-[#C85A27]">
                       <BookOpen className="h-5 w-5" />
                       <span className="text-xs font-extrabold uppercase tracking-wider">
-                        1. Learn the Concept
+                        {isTa ? "1. கருத்தைப் புரிந்துகொள்" : "1. Learn the Concept"}
                       </span>
                     </div>
                     <h3 className="font-display text-xl font-bold text-[#141D3D]">
@@ -400,7 +436,7 @@ export function LearningJourney() {
                         <Lightbulb className="h-5 w-5 text-[#C85A27] shrink-0 mt-0.5" />
                         <div>
                           <p className="text-xs font-extrabold uppercase text-[#C85A27]">
-                            Real-Life Tip
+                            {isTa ? "நடைமுறை உதாரணம்" : "Real-Life Tip"}
                           </p>
                           <p className="text-sm font-bold text-[#141D3D] mt-0.5">
                             {concept.real_life_example}
@@ -429,13 +465,13 @@ export function LearningJourney() {
                   <div className="rounded-3xl border-2 border-[#E5DEC9] bg-white p-6 sm:p-8 shadow-sm space-y-5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-extrabold uppercase tracking-wider text-[#C85A27]">
-                        2. Mathematical Symbols Used Here
+                        {isTa ? "2. கணிதக் குறியீடுகள்" : "2. Mathematical Symbols Used Here"}
                       </span>
                       <Link
                         to="/symbols"
                         className="text-xs font-extrabold text-[#141D3D] underline hover:text-[#C85A27]"
                       >
-                        Full Textbook Symbols Hub →
+                        {isTa ? "அனைத்துக் குறியீடுகள் →" : "Full Textbook Symbols Hub →"}
                       </Link>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -451,7 +487,7 @@ export function LearningJourney() {
                             <div>
                               <h4 className="font-black text-[#141D3D]">{sym.name}</h4>
                               <p className="text-xs font-bold text-[#C85A27]">
-                                Read as: “{sym.read_as}”
+                                {isTa ? "வாசிக்கும் முறை" : "Read as"}: “{sym.read_as}”
                               </p>
                             </div>
                           </div>
@@ -468,7 +504,7 @@ export function LearningJourney() {
                 {activeTopic === "formula" && (
                   <div className="rounded-3xl border-2 border-[#E5DEC9] bg-white p-6 sm:p-8 shadow-sm space-y-5">
                     <span className="text-xs font-extrabold uppercase tracking-wider text-[#C85A27]">
-                      3. Formula Mastery
+                      {isTa ? "3. சூத்திரத் தேர்ச்சி" : "3. Formula Mastery"}
                     </span>
                     <div className="rounded-2xl bg-[#141D3D] text-white p-6 text-center space-y-2 border-b-4 border-[#C85A27]">
                       <p className="text-xs font-extrabold uppercase text-[#FFD66B]">
@@ -494,7 +530,7 @@ export function LearningJourney() {
                     {formula.check_question && (
                       <div className="rounded-2xl bg-[#FFE596]/40 border-2 border-[#F5C64F] p-5 space-y-3">
                         <p className="font-extrabold text-[#141D3D] text-sm">
-                          Quick Check: {formula.check_question}
+                          {isTa ? "விரைவுச் சோதனை:" : "Quick Check:"} {formula.check_question}
                         </p>
                         <div className="grid grid-cols-2 gap-3">
                           {formula.check_options?.map((opt, oIdx) => {
@@ -520,7 +556,9 @@ export function LearningJourney() {
                         </div>
                         {formulaAnswer !== null && formulaAnswer !== formula.check_correct && (
                           <p className="text-xs font-bold text-rose-700">
-                            Oops! Not quite right—try again!
+                            {isTa
+                              ? "அடடா! சரியான பதில் இல்லை — மீண்டும் முயற்சி செய்யுங்கள்!"
+                              : "Oops! Not quite right—try again!"}
                           </p>
                         )}
                       </div>
@@ -533,7 +571,11 @@ export function LearningJourney() {
                   <SumWarmUpQueue
                     key={`${selectedKey}-warmup`}
                     warmup={warmup}
-                    sumTitle={problemTitle}
+                    sumTitle={
+                      isTa
+                        ? `${isExample ? "எடுத்துக்காட்டு" : "பயிற்சி"} ${journey.chapter_number}.${idx + 1}`
+                        : problemTitle
+                    }
                     onUnlock={() => setActiveTopic(isExample ? "examples" : "exercises")}
                   />
                 )}
@@ -542,7 +584,7 @@ export function LearningJourney() {
                 {activeTopic === "examples" && (
                   <div className="rounded-3xl border-2 border-[#F5C64F] bg-[#FFE596]/35 p-6 sm:p-8 shadow-sm space-y-5">
                     <span className="text-xs font-extrabold uppercase tracking-wider text-[#C85A27]">
-                      5. Guided Solution
+                      {isTa ? "5. வழிகாட்டப்பட்ட தீர்வு" : "5. Guided Solution"}
                     </span>
                     <h3 className="font-display text-lg font-bold text-[#141D3D]">
                       {problemTitle}
@@ -569,19 +611,20 @@ export function LearningJourney() {
                             onClick={() => setRevealedSteps((n) => n + 1)}
                             className="rounded-lg bg-[#141D3D] hover:bg-[#1e2a54] px-5 py-2.5 text-xs font-extrabold text-white"
                           >
-                            Reveal Next Step ({revealedSteps}/{currentItem.steps.length})
+                            {isTa ? "அடுத்த படி காட்டு" : "Reveal Next Step"} ({revealedSteps}/
+                            {currentItem.steps.length})
                           </button>
                         ) : (
                           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                             <p className="text-sm font-black text-emerald-700">
-                              Final Answer: {currentItem.final_answer}
+                              {isTa ? "இறுதி விடை" : "Final Answer"}: {currentItem.final_answer}
                             </p>
                             <button
                               type="button"
                               onClick={() => markSumComplete(selectedKey)}
                               className="rounded-lg bg-emerald-600 hover:bg-emerald-700 px-5 py-2.5 text-xs font-extrabold text-white"
                             >
-                              Mark Example Complete ✓
+                              {isTa ? "எடுத்துக்காட்டு முடிந்தது ✓" : "Mark Example Complete ✓"}
                             </button>
                           </div>
                         )}
@@ -602,7 +645,7 @@ export function LearningJourney() {
                   <div className="rounded-3xl border-2 border-[#E5DEC9] bg-white p-6 sm:p-8 shadow-sm space-y-5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-extrabold uppercase tracking-wider text-[#C85A27]">
-                        6. Practice Exercise
+                        {isTa ? "6. பயிற்சிக் கணக்கு" : "6. Practice Exercise"}
                       </span>
                       {exerciseData.hint && (
                         <button
@@ -610,7 +653,13 @@ export function LearningJourney() {
                           onClick={() => setShowHint((h) => !h)}
                           className="text-xs font-extrabold text-[#141D3D] underline"
                         >
-                          {showHint ? "Hide Hint" : "Need a Hint?"}
+                          {showHint
+                            ? isTa
+                              ? "குறிப்பை மறை"
+                              : "Hide Hint"
+                            : isTa
+                            ? "குறிப்பு வேண்டுமா?"
+                            : "Need a Hint?"}
                         </button>
                       )}
                     </div>
@@ -661,13 +710,15 @@ export function LearningJourney() {
 
                     {exWrongIndices.length > 0 && !exDone && (
                       <p className="text-xs font-bold text-rose-700">
-                        Oops! Not quite right—try again!
+                        {isTa
+                          ? "அடடா! சரியான பதில் இல்லை — மீண்டும் முயற்சி செய்யுங்கள்!"
+                          : "Oops! Not quite right—try again!"}
                       </p>
                     )}
 
                     {exDone && (
                       <div className="rounded-2xl bg-emerald-50 border border-emerald-300 p-4 text-sm font-bold text-emerald-900">
-                        Awesome! {exerciseData.solution}
+                        {isTa ? "அருமை!" : "Awesome!"} {exerciseData.solution}
                       </div>
                     )}
                   </div>
@@ -679,7 +730,7 @@ export function LearningJourney() {
                     <div className="flex items-center gap-2 text-[#C85A27]">
                       <AlertTriangle className="h-5 w-5" />
                       <span className="text-xs font-extrabold uppercase tracking-wider">
-                        7. Sum Drill — Spot the Mistake!
+                        {isTa ? "7. தவறு திருத்தம் — பிழையைக் கண்டறிக!" : "7. Sum Drill — Spot the Mistake!"}
                       </span>
                     </div>
                     <h3 className="font-display text-lg font-bold text-[#141D3D]">{drill.title}</h3>
@@ -724,7 +775,7 @@ export function LearningJourney() {
                     className="rounded-3xl border-2 border-[#E5DEC9] bg-white p-6 sm:p-8 shadow-sm space-y-5"
                   >
                     <span className="text-xs font-extrabold uppercase tracking-wider text-[#C85A27]">
-                      8. Sum Reflection
+                      {isTa ? "8. சுய மதிப்பீடு" : "8. Sum Reflection"}
                     </span>
                     {reflection && (
                       <div className="rounded-2xl bg-[#FFE596]/45 border border-[#F5C64F] p-4 space-y-1.5">
@@ -732,14 +783,16 @@ export function LearningJourney() {
                           {reflection.prompt}
                         </p>
                         <p className="text-sm font-black text-[#C85A27]">
-                          Key Takeaway: {reflection.key_lesson}
+                          {isTa ? "முக்கியப் பாடம்" : "Key Takeaway"}: {reflection.key_lesson}
                         </p>
                       </div>
                     )}
 
                     <div>
                       <label className="block text-sm font-extrabold text-[#141D3D] mb-2">
-                        How confident do you feel about {problemTitle}?
+                        {isTa
+                          ? "இந்தக் கணக்கில் உங்கள் நம்பிக்கை நிலை?"
+                          : `How confident do you feel about ${problemTitle}?`}
                       </label>
                       <div className="flex flex-wrap gap-2">
                         {["Confused", "Getting There", "Pretty Good", "Mastered It!"].map(
@@ -795,12 +848,14 @@ export function LearningJourney() {
                       type="submit"
                       className="rounded-lg bg-[#C85A27] hover:bg-[#b24d1f] px-6 py-3 text-sm font-extrabold text-white shadow"
                     >
-                      Save Reflection
+                      {isTa ? "சுய மதிப்பீட்டைச் சேமி" : "Save Reflection"}
                     </button>
 
                     {reflectionSaved && (
                       <div className="rounded-xl bg-emerald-50 border border-emerald-300 p-3 text-sm font-bold text-emerald-900">
-                        Reflection saved! Great job thinking about how you learn.
+                        {isTa
+                          ? "சுய மதிப்பீடு சேமிக்கப்பட்டது! நன்றாகப் படிக்கிறீர்கள்."
+                          : "Reflection saved! Great job thinking about how you learn."}
                       </div>
                     )}
                   </form>

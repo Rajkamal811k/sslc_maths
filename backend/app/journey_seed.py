@@ -1,5 +1,16 @@
 from sqlalchemy.orm import Session
 from app.chapter1_examples import CHAPTER_1_EXAMPLES
+from app.chapter1_exercises import CHAPTER_1_EXERCISES
+from app.chapter2_data import CHAPTER_2_EXAMPLES, CHAPTER_2_EXERCISES
+from app.chapter1_exercises import CHAPTER_1_EXERCISES
+from app.chapter2_data import CHAPTER_2_EXAMPLES, CHAPTER_2_EXERCISES
+from app.chapter3_data import CHAPTER_3_EXAMPLES, CHAPTER_3_EXERCISES
+from app.chapter4_data import CHAPTER_4_EXAMPLES, CHAPTER_4_EXERCISES
+from app.chapter5_data import CHAPTER_5_EXAMPLES, CHAPTER_5_EXERCISES
+from app.chapter6_data import CHAPTER_6_EXAMPLES, CHAPTER_6_EXERCISES
+from app.chapter7_data import CHAPTER_7_EXAMPLES, CHAPTER_7_EXERCISES
+from app.chapter8_data import CHAPTER_8_EXAMPLES, CHAPTER_8_EXERCISES
+from app.tamil_packs import CHAPTER_TA_PACKS
 from app.models.curriculum import Chapter, ChapterJourney
 
 JOURNEY_DATA = {
@@ -59,15 +70,7 @@ JOURNEY_DATA = {
             },
         },
         "stage5_examples": CHAPTER_1_EXAMPLES,
-        "stage6_exercises": [
-            {
-                "problem": "If f(x) = x² - 1 and g(x) = x + 2, find g(f(2)).",
-                "hint": "First calculate f(2), then put that number into g(x).",
-                "options": ["3", "5", "6", "15"],
-                "correct": 1,
-                "solution": "f(2) = 2² - 1 = 3. Then g(3) = 3 + 2 = 5.",
-            }
-        ],
+        "stage6_exercises": CHAPTER_1_EXERCISES,
         "stage7_sum_drill": {
             "title": "Spot the Mistake in Composition!",
             "problem": "A student tried to find f ∘ g(2) where f(x) = 3x and g(x) = x + 4. Find the wrong step!",
@@ -130,27 +133,8 @@ JOURNEY_DATA = {
                 "hint": "Use a = 2, d = 3, n = 6 in t_n = a + (n - 1)d.",
             },
         },
-        "stage5_examples": [
-            {
-                "title": "Solved Example: Finding the 10th Term",
-                "problem": "Find the 10th term of the A.P. 3, 8, 13, 18, ...",
-                "steps": [
-                    "Step 1: Identify a = 3 and d = 8 - 3 = 5.",
-                    "Step 2: Use t_n = a + (n - 1)d with n = 10.",
-                    "Step 3: t_10 = 3 + (10 - 1) × 5 = 3 + 45 = 48.",
-                ],
-                "final_answer": "48",
-            }
-        ],
-        "stage6_exercises": [
-            {
-                "problem": "In a G.P., the first term is 2 and the common ratio is 3. Find the 4th term.",
-                "hint": "Use t_n = a · r^(n - 1) with a = 2, r = 3, n = 4.",
-                "options": ["18", "24", "54", "162"],
-                "correct": 2,
-                "solution": "t_4 = 2 × 3^(4 - 1) = 2 × 27 = 54.",
-            }
-        ],
+        "stage5_examples": CHAPTER_2_EXAMPLES,
+        "stage6_exercises": CHAPTER_2_EXERCISES,
         "stage7_sum_drill": {
             "title": "Spot the Mistake in A.P.!",
             "problem": "A student tried to find the 5th term of 10, 7, 4, 1, ... Spot the mistake!",
@@ -212,27 +196,8 @@ JOURNEY_DATA = {
                 "hint": "Use -b/a where a = 1 and b = -7.",
             },
         },
-        "stage5_examples": [
-            {
-                "title": "Solved Example: Factoring x² - 5x + 6 = 0",
-                "problem": "Solve x² - 5x + 6 = 0.",
-                "steps": [
-                    "Step 1: Find two numbers that multiply to 6 and add to -5: (-2) and (-3).",
-                    "Step 2: Rewrite as (x - 2)(x - 3) = 0.",
-                    "Step 3: Set each factor to 0: x = 2 or x = 3.",
-                ],
-                "final_answer": "2, 3",
-            }
-        ],
-        "stage6_exercises": [
-            {
-                "problem": "Find the product of the roots of 2x² + 5x - 8 = 0.",
-                "hint": "Product of roots = c / a.",
-                "options": ["4", "-4", "-2.5", "2.5"],
-                "correct": 1,
-                "solution": "Product = c/a = -8 / 2 = -4.",
-            }
-        ],
+        "stage5_examples": CHAPTER_3_EXAMPLES,
+        "stage6_exercises": CHAPTER_3_EXERCISES,
         "stage7_sum_drill": {
             "title": "Spot the Sign Mistake!",
             "problem": "A student found the sum of roots of x² + 6x + 5 = 0. Spot the mistake!",
@@ -293,27 +258,8 @@ JOURNEY_DATA = {
                 "hint": "√(6² + 8²) = √(36 + 64).",
             },
         },
-        "stage5_examples": [
-            {
-                "title": "Solved Example: Thales Theorem",
-                "problem": "In ΔABC, DE ∥ BC. If AD = 2, DB = 4, AE = 3, find EC.",
-                "steps": [
-                    "Step 1: By Thales Theorem, AD / DB = AE / EC.",
-                    "Step 2: 2 / 4 = 3 / EC.",
-                    "Step 3: 1 / 2 = 3 / EC ⇒ EC = 6.",
-                ],
-                "final_answer": "6",
-            }
-        ],
-        "stage6_exercises": [
-            {
-                "problem": "Two tangents PA and PB are drawn from an external point P to a circle. If PA = 9 cm, what is PB?",
-                "hint": "Tangents from the same external point are always equal in length.",
-                "options": ["4.5 cm", "9 cm", "18 cm", "3 cm"],
-                "correct": 1,
-                "solution": "Length of tangents from an external point are equal: PB = PA = 9 cm.",
-            }
-        ],
+        "stage5_examples": CHAPTER_4_EXAMPLES,
+        "stage6_exercises": CHAPTER_4_EXERCISES,
         "stage7_sum_drill": {
             "title": "Spot the Pythagoras Mistake!",
             "problem": "A student tried to find the missing leg b when hypotenuse c = 13 and leg a = 5. Spot the mistake!",
@@ -375,27 +321,8 @@ JOURNEY_DATA = {
                 "hint": "Compare with y = mx + c.",
             },
         },
-        "stage5_examples": [
-            {
-                "title": "Solved Example: Slope Between Points",
-                "problem": "Find the slope of the line joining (2, 5) and (6, 13).",
-                "steps": [
-                    "Step 1: (x₁, y₁) = (2, 5) and (x₂, y₂) = (6, 13).",
-                    "Step 2: m = (13 - 5) / (6 - 2) = 8 / 4.",
-                    "Step 3: m = 2.",
-                ],
-                "final_answer": "2",
-            }
-        ],
-        "stage6_exercises": [
-            {
-                "problem": "What is the y-intercept of the line 2y = 6x + 10?",
-                "hint": "Divide the whole equation by 2 first to get y = mx + c.",
-                "options": ["10", "5", "3", "2"],
-                "correct": 1,
-                "solution": "Dividing by 2 gives y = 3x + 5, so c = 5.",
-            }
-        ],
+        "stage5_examples": CHAPTER_5_EXAMPLES,
+        "stage6_exercises": CHAPTER_5_EXERCISES,
         "stage7_sum_drill": {
             "title": "Spot the Slope Mistake!",
             "problem": "A student calculated the slope between (1, 4) and (3, 10). Spot the mistake!",
@@ -458,27 +385,8 @@ JOURNEY_DATA = {
                 "hint": "Factor out 5: 5(sin²30° + cos²30°).",
             },
         },
-        "stage5_examples": [
-            {
-                "title": "Solved Example: Height of a Tower",
-                "problem": "From a point 20 m away from a tower, the angle of elevation of the top is 45°. Find the height of the tower.",
-                "steps": [
-                    "Step 1: tan 45° = Height / Distance = h / 20.",
-                    "Step 2: Since tan 45° = 1, we get 1 = h / 20.",
-                    "Step 3: h = 20 m.",
-                ],
-                "final_answer": "20 m",
-            }
-        ],
-        "stage6_exercises": [
-            {
-                "problem": "What is the value of sec²θ - tan²θ?",
-                "hint": "Rearrange 1 + tan²θ = sec²θ.",
-                "options": ["0", "1", "-1", "2"],
-                "correct": 1,
-                "solution": "1 + tan²θ = sec²θ ⇒ sec²θ - tan²θ = 1.",
-            }
-        ],
+        "stage5_examples": CHAPTER_6_EXAMPLES,
+        "stage6_exercises": CHAPTER_6_EXERCISES,
         "stage7_sum_drill": {
             "title": "Spot the Identity Mistake!",
             "problem": "A student simplified sin²θ + 1 / sec²θ. Spot the mistake!",
@@ -541,27 +449,8 @@ JOURNEY_DATA = {
                 "hint": "l = √(6² + 8²).",
             },
         },
-        "stage5_examples": [
-            {
-                "title": "Solved Example: CSA of a Cone",
-                "problem": "Find the curved surface area of a cone with r = 7 cm and slant height l = 10 cm (use π = 22/7).",
-                "steps": [
-                    "Step 1: Formula for CSA of cone = πrl.",
-                    "Step 2: CSA = (22/7) × 7 × 10.",
-                    "Step 3: 7 cancels 7 ⇒ CSA = 22 × 10 = 220 cm².",
-                ],
-                "final_answer": "220 cm²",
-            }
-        ],
-        "stage6_exercises": [
-            {
-                "problem": "Find the volume of a cylinder with radius 7 cm and height 10 cm (π = 22/7).",
-                "hint": "Use V = πr²h.",
-                "options": ["154 cm³", "1540 cm³", "440 cm³", "770 cm³"],
-                "correct": 1,
-                "solution": "V = (22/7) × 7 × 7 × 10 = 22 × 70 = 1540 cm³.",
-            }
-        ],
+        "stage5_examples": CHAPTER_7_EXAMPLES,
+        "stage6_exercises": CHAPTER_7_EXERCISES,
         "stage7_sum_drill": {
             "title": "Spot the Cone Formula Mistake!",
             "problem": "A student calculated the volume of a cone with r = 3, h = 7 (leave answer in terms of π). Spot the mistake!",
@@ -623,27 +512,8 @@ JOURNEY_DATA = {
                 "hint": "Use P(not A) = 1 - P(A).",
             },
         },
-        "stage5_examples": [
-            {
-                "title": "Solved Example: Rolling a Die",
-                "problem": "Find the probability of getting an even number when rolling a fair 6-sided die.",
-                "steps": [
-                    "Step 1: Sample space S = {1, 2, 3, 4, 5, 6} ⇒ n(S) = 6.",
-                    "Step 2: Even numbers A = {2, 4, 6} ⇒ n(A) = 3.",
-                    "Step 3: P(A) = n(A) / n(S) = 3 / 6 = 1/2.",
-                ],
-                "final_answer": "1/2",
-            }
-        ],
-        "stage6_exercises": [
-            {
-                "problem": "Find the range of the data: 12, 5, 29, 8, 17.",
-                "hint": "Range = Largest value - Smallest value.",
-                "options": ["17", "21", "24", "5"],
-                "correct": 2,
-                "solution": "Largest = 29, Smallest = 5 ⇒ Range = 29 - 5 = 24.",
-            }
-        ],
+        "stage5_examples": CHAPTER_8_EXAMPLES,
+        "stage6_exercises": CHAPTER_8_EXERCISES,
         "stage7_sum_drill": {
             "title": "Spot the Probability Mistake!",
             "problem": "A student found the probability of getting a head when tossing two coins. Spot the mistake!",
@@ -659,16 +529,40 @@ JOURNEY_DATA = {
 }
 
 
-def _attach_sum_warmups(stages: dict) -> dict:
-    """Ensure every Example Sum and Exercise Sum has all 8 per-problem learning topics."""
+def _attach_sum_warmups(stages: dict, chapter_num: int = 1) -> dict:
+    """Ensure every Example Sum and Exercise Sum has all 8 per-problem learning topics + Tamil fields."""
     base_concept = stages.get("stage1_concept", {})
     base_symbols = stages.get("stage2_symbols", [])
     base_formula = stages.get("stage3_formula_mastery", {})
     base_warmup = stages.get("stage4_warmup", {})
     base_drill = stages.get("stage7_sum_drill", {})
+    ta_pack = CHAPTER_TA_PACKS.get(chapter_num, {})
 
     examples = stages.get("stage5_examples", [])
     exercises = stages.get("stage6_exercises", [])
+
+    def _enrich_ta(item: dict):
+        if ta_pack.get("concept_ta"):
+            item["concept_ta"] = ta_pack["concept_ta"]
+        if ta_pack.get("symbols_ta"):
+            item["symbols_ta"] = ta_pack["symbols_ta"]
+        if ta_pack.get("formula_ta"):
+            item["formula_ta"] = ta_pack["formula_ta"]
+        if ta_pack.get("warmup_ta") and isinstance(item.get("warmup"), dict):
+            w = dict(item["warmup"])
+            wt = ta_pack["warmup_ta"]
+            if isinstance(w.get("mcq"), dict):
+                w["mcq"] = {
+                    **w["mcq"],
+                    "question_ta": w["mcq"].get("question_ta") or wt.get("mcq_question"),
+                    "options_ta": w["mcq"].get("options_ta") or wt.get("mcq_options"),
+                }
+            if isinstance(w.get("nat"), dict):
+                w["nat"] = {
+                    **w["nat"],
+                    "question_ta": w["nat"].get("question_ta") or wt.get("nat_question"),
+                }
+            item["warmup"] = w
 
     for idx, ex in enumerate(examples):
         if "sum_title" not in ex:
@@ -685,6 +579,7 @@ def _attach_sum_warmups(stages: dict) -> dict:
                 "key_lesson": ex.get("final_answer", "Review the step-by-step method above."),
             },
         )
+        _enrich_ta(ex)
 
     for idx, ex in enumerate(exercises):
         if "sum_title" not in ex:
@@ -701,6 +596,7 @@ def _attach_sum_warmups(stages: dict) -> dict:
                 "key_lesson": ex.get("solution") or ex.get("hint") or "Practice makes permanent!",
             },
         )
+        _enrich_ta(ex)
 
     stages["stage5_examples"] = examples
     stages["stage6_exercises"] = exercises
@@ -715,7 +611,7 @@ def seed_journeys(db: Session) -> int:
         raw_stages = JOURNEY_DATA.get(ch.number)
         if not raw_stages:
             continue
-        stages = _attach_sum_warmups(dict(raw_stages))
+        stages = _attach_sum_warmups(dict(raw_stages), ch.number)
         existing = db.query(ChapterJourney).filter(ChapterJourney.chapter_id == ch.id).first()
         if not existing:
             db.add(ChapterJourney(chapter_id=ch.id, stages_json=stages))

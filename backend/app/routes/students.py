@@ -456,6 +456,10 @@ def get_chapter_journey(
             completed_sums.append(f"example-{r.stage_number - 100}")
         elif 200 <= r.stage_number < 300:
             completed_sums.append(f"exercise-{r.stage_number - 200}")
+        elif 1000 <= r.stage_number < 2000:
+            completed_sums.append(f"example-{r.stage_number - 1000}")
+        elif 2000 <= r.stage_number < 3000:
+            completed_sums.append(f"exercise-{r.stage_number - 2000}")
 
     latest_ref = (
         db.query(SumReflection)
@@ -496,10 +500,16 @@ def _sum_key_to_code(sum_key: str) -> int | None:
     if len(parts) != 2 or not parts[1].isdigit():
         return None
     idx = int(parts[1])
-    if parts[0] == "example" and 0 <= idx < 100:
-        return 100 + idx
-    if parts[0] == "exercise" and 0 <= idx < 100:
-        return 200 + idx
+    if parts[0] == "example":
+        if 0 <= idx < 100:
+            return 100 + idx
+        if 100 <= idx < 1000:
+            return 1000 + idx
+    if parts[0] == "exercise":
+        if 0 <= idx < 100:
+            return 200 + idx
+        if 100 <= idx < 1000:
+            return 2000 + idx
     return None
 
 

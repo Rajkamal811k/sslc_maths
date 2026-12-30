@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { ArrowRight, CheckCircle2, Lock, Sparkles, Trophy, XCircle } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 import { shuffleOptions } from "../pages/MasteryQuiz";
 
 export function SumWarmUpQueue({ warmup, sumTitle, onUnlock }) {
+  const { lang } = useLanguage();
+  const isTa = lang === "ta";
   const [queue, setQueue] = useState(() => {
     const items = [];
     if (warmup?.mcq) {
@@ -134,14 +137,14 @@ export function SumWarmUpQueue({ warmup, sumTitle, onUnlock }) {
       <div className="rounded-2xl border-2 border-[#F5C64F] bg-[#FFFDF5] p-6 text-center space-y-4">
         <Trophy className="mx-auto h-10 w-10 text-[#C85A27]" />
         <h3 className="font-display text-xl font-bold text-[#141D3D]">
-          Warm-Up Mastered for {sumTitle}!
+          {isTa ? `அடிப்படை பயிற்சி முடிந்தது: ${sumTitle}!` : `Warm-Up Mastered for ${sumTitle}!`}
         </h3>
         <div className="flex flex-wrap justify-center gap-4 text-xs font-extrabold">
           <span className="rounded-full bg-[#FFD66B] px-4 py-1.5 text-[#141D3D]">
-            First-Try Accuracy: {firstTryAcc}%
+            {isTa ? `முதல் முயற்சி துல்லியம்: ${firstTryAcc}%` : `First-Try Accuracy: ${firstTryAcc}%`}
           </span>
           <span className="rounded-full bg-[#141D3D] px-4 py-1.5 text-white">
-            Total Attempts: {totalAttempts}
+            {isTa ? `மொத்த முயற்சிகள்: ${totalAttempts}` : `Total Attempts: ${totalAttempts}`}
           </span>
         </div>
         <button
@@ -149,7 +152,7 @@ export function SumWarmUpQueue({ warmup, sumTitle, onUnlock }) {
           onClick={onUnlock}
           className="inline-flex items-center gap-2 rounded-lg bg-[#C85A27] hover:bg-[#b24d1f] px-6 py-3 text-sm font-extrabold text-white shadow transition"
         >
-          <span>Unlock Main Sum</span>
+          <span>{isTa ? "முக்கிய கணக்கிற்குச் செல்" : "Unlock Main Sum"}</span>
           <ArrowRight className="h-4 w-4" />
         </button>
       </div>
@@ -161,10 +164,10 @@ export function SumWarmUpQueue({ warmup, sumTitle, onUnlock }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs font-extrabold text-[#141D3D]">
           <Lock className="h-4 w-4 text-[#C85A27]" />
-          <span>Mandatory Warm-Up: {sumTitle}</span>
+          <span>{isTa ? `அடிப்படை பயிற்சி: ${sumTitle}` : `Mandatory Warm-Up: ${sumTitle}`}</span>
         </div>
         <span className="text-xs font-extrabold text-[#C85A27]">
-          Mastered: {mastered.length} / {totalUnique}
+          {isTa ? "தேர்ச்சி" : "Mastered"}: {mastered.length} / {totalUnique}
         </span>
       </div>
 
@@ -180,15 +183,23 @@ export function SumWarmUpQueue({ warmup, sumTitle, onUnlock }) {
           <div className="flex items-center justify-between">
             <span className="rounded-full bg-[#FFD66B] px-3 py-0.5 text-[11px] font-black uppercase text-[#141D3D]">
               {current.type === "mcq"
-                ? "MCQ"
+                ? isTa
+                  ? "சரியான விடையைத் தேர்ந்தெடு (MCQ)"
+                  : "MCQ"
                 : current.type === "match"
-                ? "Match the Following"
+                ? isTa
+                  ? "பொருத்துக"
+                  : "Match the Following"
+                : isTa
+                ? "எண் விடை (NAT)"
                 : "Numerical Answer (NAT)"}
             </span>
             {current.isRepeat && (
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 border border-amber-300 px-3 py-0.5 text-[11px] font-extrabold text-amber-900">
                 <Sparkles className="h-3 w-3 text-[#C85A27]" />
-                Review Again (Missed {missCounts[current.id] || 1}×)
+                {isTa
+                  ? `மீண்டும் பயிற்சி (${missCounts[current.id] || 1}× தவறியது)`
+                  : `Review Again (Missed ${missCounts[current.id] || 1}×)`}
               </span>
             )}
           </div>
@@ -196,12 +207,18 @@ export function SumWarmUpQueue({ warmup, sumTitle, onUnlock }) {
           {/* MCQ */}
           {current.type === "mcq" && (
             <div className="space-y-3">
-              <p className="font-extrabold text-[#141D3D]">{current.data.question}</p>
+              <p className="font-extrabold text-[#141D3D]">
+                {isTa ? current.data.question_ta || current.data.question : current.data.question}
+              </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {current.shuffled.map((opt, idx) => {
                   const isWrong = mcqWrongIndices.includes(idx);
                   const isCorrectOpt =
                     feedback?.isCorrect && opt.originalIndex === current.data.correct;
+                  const optLabel =
+                    isTa && current.data.options_ta?.[opt.originalIndex]
+                      ? current.data.options_ta[opt.originalIndex]
+                      : opt.text;
                   return (
                     <button
                       key={idx}
@@ -216,7 +233,7 @@ export function SumWarmUpQueue({ warmup, sumTitle, onUnlock }) {
                           : "bg-white border-[#E5DEC9] hover:bg-[#FFFDF5]"
                       } ${mcqShakeIdx === idx ? "animate-shake" : ""}`}
                     >
-                      {opt.text}
+                      {optLabel}
                     </button>
                   );
                 })}
@@ -228,7 +245,9 @@ export function SumWarmUpQueue({ warmup, sumTitle, onUnlock }) {
           {current.type === "match" && (
             <div className="space-y-3">
               <p className="text-xs font-bold text-slate-600">
-                Tap a left item, then tap its matching right item:
+                {isTa
+                  ? "இடதுபுறம் உள்ளதைத் தட்டி, வலதுபுறத்தில் பொருத்தமானதைத் தட்டவும்:"
+                  : "Tap a left item, then tap its matching right item:"}
               </p>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
@@ -282,7 +301,7 @@ export function SumWarmUpQueue({ warmup, sumTitle, onUnlock }) {
                   onClick={handleCheckMatch}
                   className="rounded-lg bg-[#C85A27] disabled:opacity-40 px-5 py-2 text-xs font-extrabold text-white"
                 >
-                  Check Pairs
+                  {isTa ? "இணைகளைச் சரிபார்" : "Check Pairs"}
                 </button>
               )}
             </div>
@@ -291,14 +310,16 @@ export function SumWarmUpQueue({ warmup, sumTitle, onUnlock }) {
           {/* NAT */}
           {current.type === "nat" && (
             <div className="space-y-3">
-              <p className="font-extrabold text-[#141D3D]">{current.data.question}</p>
+              <p className="font-extrabold text-[#141D3D]">
+                {isTa ? current.data.question_ta || current.data.question : current.data.question}
+              </p>
               <div className="flex items-center gap-2">
                 <input
                   type="text"
                   disabled={Boolean(feedback)}
                   value={natInput}
                   onChange={(e) => setNatInput(e.target.value)}
-                  placeholder="Type exact number..."
+                  placeholder={isTa ? "சரியான எண்ணை உள்ளிடவும்..." : "Type exact number..."}
                   className="rounded-xl border-2 border-[#E5DEC9] px-3.5 py-2 text-sm font-bold w-44"
                 />
                 {current.data.unit && (
@@ -312,7 +333,7 @@ export function SumWarmUpQueue({ warmup, sumTitle, onUnlock }) {
                   onClick={handleCheckNat}
                   className="rounded-lg bg-[#C85A27] disabled:opacity-40 px-5 py-2 text-xs font-extrabold text-white"
                 >
-                  Check Number
+                  {isTa ? "எண்ணைச் சரிபார்" : "Check Number"}
                 </button>
               )}
             </div>
@@ -335,11 +356,17 @@ export function SumWarmUpQueue({ warmup, sumTitle, onUnlock }) {
                 <div>
                   <p>
                     {feedback.isCorrect
-                      ? current.type === "mcq" && feedback.hintText
+                      ? isTa
+                        ? "அருமை! சரியான பதில்!"
+                        : current.type === "mcq" && feedback.hintText
                         ? `Great job! ${feedback.hintText}`
                         : "Great job! Question mastered!"
                       : current.type === "mcq"
-                      ? "Oops! Not quite right—try again!"
+                      ? isTa
+                        ? "அடடா! சரியான பதில் இல்லை — மீண்டும் முயற்சி செய்யுங்கள்!"
+                        : "Oops! Not quite right—try again!"
+                      : isTa
+                      ? `தவறான பதில் — சரியான விடை: ${feedback.correctAnswerText}. (சற்றுப் பிறகு மீண்டும் வரும்!)`
                       : `Not quite — Answer: ${feedback.correctAnswerText}. Hint: ${feedback.hintText} (We'll ask this again shortly!)`}
                   </p>
                 </div>
@@ -350,7 +377,13 @@ export function SumWarmUpQueue({ warmup, sumTitle, onUnlock }) {
                   onClick={handleNext}
                   className="rounded-lg bg-[#141D3D] px-5 py-2 text-xs font-extrabold text-white hover:bg-[#1e2a54]"
                 >
-                  {feedback.isCorrect && queue.length === 1 ? "See Warm-Up Summary →" : "Next →"}
+                  {feedback.isCorrect && queue.length === 1
+                    ? isTa
+                      ? "சுருக்கத்தைப் பார் →"
+                      : "See Warm-Up Summary →"
+                    : isTa
+                    ? "அடுத்தது →"
+                    : "Next →"}
                 </button>
               )}
             </div>
