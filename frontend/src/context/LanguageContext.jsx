@@ -7,7 +7,8 @@ export function LanguageProvider({ children }) {
   const [lang, setLang] = useState(() => localStorage.getItem("magizh_lang") || "en");
 
   const toggleLanguage = (nextLang) => {
-    const target = nextLang || (lang === "en" ? "ta" : "en");
+    const order = ["en", "ta", "tg"];
+    const target = nextLang || order[(order.indexOf(lang) + 1) % order.length];
     setLang(target);
     localStorage.setItem("magizh_lang", target);
   };

@@ -10,6 +10,8 @@ import {
   Lightbulb,
   Sparkles,
 } from "lucide-react";
+import { Chapter1SimpleFlow } from "../components/Chapter1SimpleFlow";
+import { FormulaPlayground } from "../components/FormulaPlayground";
 import { Navbar } from "../components/Navbar";
 import { SumWarmUpQueue } from "../components/SumWarmUpQueue";
 import { useLanguage } from "../context/LanguageContext";
@@ -30,6 +32,7 @@ export function LearningJourney() {
   const { chapterId } = useParams();
   const { lang } = useLanguage();
   const isTa = lang === "ta";
+  const isTg = lang === "tg";
 
   const [journey, setJourney] = useState(null);
   const [completedSums, setCompletedSums] = useState([]);
@@ -167,6 +170,7 @@ export function LearningJourney() {
 
   const baseConcept = currentItem?.concept || s.stage1_concept || {};
   const conceptTa = currentItem?.concept_ta || {};
+  const conceptTg = currentItem?.concept_tg || {};
   const concept = isTa
     ? {
         ...baseConcept,
@@ -174,6 +178,14 @@ export function LearningJourney() {
         simple_english: conceptTa.simple_english || baseConcept.simple_english,
         real_life_example: conceptTa.real_life_example || baseConcept.real_life_example,
         key_takeaways: conceptTa.key_takeaways || baseConcept.key_takeaways,
+      }
+    : isTg
+    ? {
+        ...baseConcept,
+        title: conceptTg.title || baseConcept.title,
+        simple_english: conceptTg.simple_english || baseConcept.simple_english,
+        real_life_example: conceptTg.real_life_example || baseConcept.real_life_example,
+        key_takeaways: conceptTg.key_takeaways || baseConcept.key_takeaways,
       }
     : baseConcept;
 
@@ -201,6 +213,23 @@ export function LearningJourney() {
   const exerciseData = isExample ? currentItem?.exercise : currentItem;
 
   const totalProblems = examples.length + exercises.length;
+
+  if (journey.chapter_number === 1) {
+    return (
+      <div className="min-h-screen bg-[#FFFDF5]">
+        <Navbar />
+        <Chapter1SimpleFlow
+          journey={journey}
+          examples={examples}
+          exercises={exercises}
+          completedSums={completedSums}
+          onMarkComplete={markSumComplete}
+          isTa={isTa}
+          lang={lang}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#FFFDF5]">
@@ -517,6 +546,12 @@ export function LearningJourney() {
                         {formula.formula}
                       </p>
                     </div>
+                    <FormulaPlayground
+                      key={`${selectedKey}-playground`}
+                      chapterNumber={journey.chapter_number}
+                      formulaText={formula.formula || ""}
+                      isTa={isTa}
+                    />
                     {formula.variables?.length > 0 && (
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {formula.variables.map((v, i) => (

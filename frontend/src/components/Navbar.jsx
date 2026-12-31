@@ -75,13 +75,28 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => setLang(lang === "en" ? "ta" : "en")}
-            className="rounded-lg border-2 border-[#141D3D]/20 bg-[#FFE596] px-3 py-1.5 text-xs font-extrabold text-[#141D3D] hover:bg-white/80 transition"
+          <div
+            role="group"
+            aria-label="Language"
+            className="inline-flex rounded-lg border-2 border-[#141D3D]/20 bg-[#FFE596] p-0.5 text-[11px] font-extrabold text-[#141D3D]"
           >
-            {lang === "en" ? "தமிழ்" : "EN"}
-          </button>
+            {[
+              { id: "en", label: "EN" },
+              { id: "ta", label: "தமிழ்" },
+              { id: "tg", label: "Tanglish" },
+            ].map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setLang(opt.id)}
+                className={`rounded-md px-2 py-1 transition ${
+                  lang === opt.id ? "bg-[#141D3D] text-[#FFD66B]" : "hover:bg-white/60"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
           <Link to="/profile" className="hidden sm:block">
             <Avatar src={user?.profile_picture_url} name={user?.full_name} size="sm" />
           </Link>

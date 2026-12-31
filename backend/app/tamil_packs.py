@@ -208,3 +208,102 @@ CHAPTER_TA_PACKS = {
         },
     },
 }
+
+
+CHAPTER_TG_PACKS = {
+    1: {
+        "concept_tg": {
+            "title": "Relations & Functions-na Enna? (Tanglish)",
+            "simple_english": "Relation-na rendu group-la irukura items-a pair panradhu. Function-na oru special rule: ovvoru input-kum OREY oru output mattum thaan irukkanum — vending machine button press panna oru snack varum la, adhe mathiri!",
+            "real_life_example": "Unga Roll Number → Unga Peru. Oru roll number oru student-ku mattum thaan irukkum, so idhu oru Function!",
+            "key_takeaways": [
+                "A × B-na Set A-la ulla ellame Set B-la ulla ellame kooda pair aagum.",
+                "Relation R-na A × B-oda oru chinna part (subset).",
+                "Function-na oru input-ku OREY oru output mattum thaan!",
+            ],
+        },
+    },
+    2: {
+        "concept_tg": {
+            "title": "Numbers & Sequences (Tanglish)",
+            "simple_english": "Euclid Lemma (a = bq + r) divide pannumbodhu kidaikira remainder r-a sollum (r eppovume 0 ≤ r < b). A.P.-la same number-a add pannite povom (d); G.P.-la same number-ala multiply pannite povom (r)!",
+            "real_life_example": "Daily ₹10, ₹20, ₹30-nu save panradhu A.P. (d = 10); 2, 4, 8, 16-nu double aagradhu G.P. (r = 2)!",
+            "key_takeaways": [
+                "a = bq + r, remainder r eppovume positive & < |b|.",
+                "A.P. nth term: tₙ = a + (n - 1)d.",
+                "G.P. nth term: tₙ = a · rⁿ⁻¹.",
+            ],
+        },
+    },
+    3: {
+        "concept_tg": {
+            "title": "Algebra & Quadratic Equations (Tanglish)",
+            "simple_english": "x, y-na unknown numbers! Quadratic equation ax² + bx + c = 0-ku 2 answers (roots) irukkum. Δ = b² - 4ac check panna, roots real-aa, equal-aa, illa no real roots-aa nu easy-aa therinjidum!",
+            "real_life_example": "Ball-a mela thookki potta adhu pogura U-shape path thaan Parabola!",
+            "key_takeaways": [
+                "f(x) × g(x) = LCM × GCD.",
+                "Roots sum α + β = -b/a; product αβ = c/a.",
+                "Matrix-la Rows × Columns order romba mukkiyam!",
+            ],
+        },
+    },
+    4: {
+        "concept_tg": {
+            "title": "Geometry: Similar Triangles & Tangents (Tanglish)",
+            "simple_english": "Similar triangles-na shape same-aa irukkum (angles equal), size mattum chinna/perusa irukkum! Circle-a oru point-la mattum thodura line thaan Tangent — adhu radius-ku eppovume 90° perpendicular-aa irukkum!",
+            "real_life_example": "Road-a thodura cycle wheel oru Tangent; chinnadha irukura photo-vum adhooda big poster-um Similar!",
+            "key_takeaways": [
+                "Thales (BPT): DE ∥ BC na AD/DB = AE/EC.",
+                "Pythagoras: Hypotenuse² = Side₁² + Side₂².",
+                "Veli point P-la irundhu varayira 2 tangents PA = PB equal!",
+            ],
+        },
+    },
+    5: {
+        "concept_tg": {
+            "title": "Coordinate Geometry (Tanglish)",
+            "simple_english": "Graph-la (x, y) points vechu triangle area, line-oda steepness (Slope m), and straight line equation ellame easy-aa kandupudikalam! Area = 0 vandha 3 points-um ore straight line-la (collinear) irukku nu artham!",
+            "real_life_example": "45° ramp-oda slope m = tan 45° = 1!",
+            "key_takeaways": [
+                "Collinear points ⇒ Triangle Area = 0.",
+                "Parallel lines: m₁ = m₂ | Perpendicular lines: m₁ · m₂ = -1.",
+                "Line forms: y = mx + c, x/a + y/b = 1.",
+            ],
+        },
+    },
+    6: {
+        "concept_tg": {
+            "title": "Trigonometry (Tanglish)",
+            "simple_english": "sin²θ + cos²θ = 1 thaan base identity! Proof sum-la stuck aana, ellathaiyum sin θ & cos θ-ku mathunga. Mela paartha Angle of Elevation, keela paartha Angle of Depression!",
+            "real_life_example": "Lighthouse mela irundhu sea-la irukura ship-a paartha adhu Angle of Depression!",
+            "key_takeaways": [
+                "sin²θ + cos²θ = 1 | 1 + tan²θ = sec²θ | 1 + cot²θ = cosec²θ.",
+                "Height & distance-ku mostly tan θ = Opp / Adj use pannuvom.",
+            ],
+        },
+    },
+    7: {
+        "concept_tg": {
+            "title": "Mensuration: Surface Area & Volume (Tanglish)",
+            "simple_english": "C.S.A.-na pakkathu wrapper area mattum (tin label mathiri). T.S.A.-na top & bottom circle-aiyum add pannanum! Oru solid-a melt panni vera shape-aa maathinaalum Volume eppovume maaradhu!",
+            "real_life_example": "1 cubic meter (1 m³) = 1000 litres!",
+            "key_takeaways": [
+                "Cylinder: CSA = 2πrh, Vol = πr²h.",
+                "Cone: CSA = πrl, Vol = ⅓πr²h (3 cones = 1 cylinder).",
+                "Sphere: Area = 4πr², Vol = ⁴⁄₃πr³.",
+            ],
+        },
+    },
+    8: {
+        "concept_tg": {
+            "title": "Statistics & Probability (Tanglish)",
+            "simple_english": "Standard Deviation (σ) data evlo spread aayirukku-nu kaattum. C.V. kammi-aa irundha adhu romba consistent! Probability P(E) eppovume 0 to 1 kulla thaan irukkum!",
+            "real_life_example": "Leap year-la 53 Saturdays vara chance = 2/7!",
+            "key_takeaways": [
+                "Range = L - S; C.V. = (σ / x̄) × 100%.",
+                "Ella value-koodavum constant add panna σ maaradhu!",
+                "P(A ∪ B) = P(A) + P(B) - P(A ∩ B).",
+            ],
+        },
+    },
+}

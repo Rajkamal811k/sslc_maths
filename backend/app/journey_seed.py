@@ -10,7 +10,8 @@ from app.chapter5_data import CHAPTER_5_EXAMPLES, CHAPTER_5_EXERCISES
 from app.chapter6_data import CHAPTER_6_EXAMPLES, CHAPTER_6_EXERCISES
 from app.chapter7_data import CHAPTER_7_EXAMPLES, CHAPTER_7_EXERCISES
 from app.chapter8_data import CHAPTER_8_EXAMPLES, CHAPTER_8_EXERCISES
-from app.tamil_packs import CHAPTER_TA_PACKS
+from app.chapter1_ta import enrich_chapter1_ta
+from app.tamil_packs import CHAPTER_TA_PACKS, CHAPTER_TG_PACKS
 from app.models.curriculum import Chapter, ChapterJourney
 
 JOURNEY_DATA = {
@@ -537,6 +538,7 @@ def _attach_sum_warmups(stages: dict, chapter_num: int = 1) -> dict:
     base_warmup = stages.get("stage4_warmup", {})
     base_drill = stages.get("stage7_sum_drill", {})
     ta_pack = CHAPTER_TA_PACKS.get(chapter_num, {})
+    tg_pack = CHAPTER_TG_PACKS.get(chapter_num, {})
 
     examples = stages.get("stage5_examples", [])
     exercises = stages.get("stage6_exercises", [])
@@ -544,6 +546,8 @@ def _attach_sum_warmups(stages: dict, chapter_num: int = 1) -> dict:
     def _enrich_ta(item: dict):
         if ta_pack.get("concept_ta"):
             item["concept_ta"] = ta_pack["concept_ta"]
+        if tg_pack.get("concept_tg"):
+            item["concept_tg"] = tg_pack["concept_tg"]
         if ta_pack.get("symbols_ta"):
             item["symbols_ta"] = ta_pack["symbols_ta"]
         if ta_pack.get("formula_ta"):
@@ -672,6 +676,8 @@ def _attach_sum_warmups(stages: dict, chapter_num: int = 1) -> dict:
 
     stages["stage5_examples"] = examples
     stages["stage6_exercises"] = exercises
+    if chapter_num == 1:
+        enrich_chapter1_ta(examples, exercises)
     return stages
 
 
