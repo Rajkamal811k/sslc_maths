@@ -10,48 +10,56 @@ const QUIZ_QUESTIONS = [
   {
     prompt_en: "Which symbol means 'belongs to'?",
     prompt_ta: "'உறுப்பாகும் (Belongs to)' என்பதைக் குறிக்கும் குறியீடு எது?",
+    prompt_tg: "'Belongs to (Ulla irukku)' nu kaattura symbol edhu?",
     options: ["∪", "∈", "∉", "⊂"],
     correct: 1,
   },
   {
     prompt_en: "What does the symbol ⊥ mean in Geometry?",
     prompt_ta: "வடிவியலில் ⊥ என்ற குறியீடு எதைக் குறிக்கிறது?",
+    prompt_tg: "Geometry-la ⊥ symbol-ku enna artham?",
     options_en: ["parallel to", "triangle", "perpendicular to", "congruent"],
     options_ta: ["இணை (parallel)", "முக்கோணம் (triangle)", "செங்குத்து (perpendicular)", "சர்வசமம் (congruent)"],
+    options_tg: ["Parallel (Railway track)", "Triangle (Mukkona)", "Perpendicular (90° straight)", "Congruent (Same size)"],
     correct: 2,
   },
   {
     prompt_en: "Which symbol represents the set of all Integers?",
     prompt_ta: "முழுக்கள் (Integers) கணத்தைக் குறிக்கும் குறியீடு எது?",
+    prompt_tg: "Integers (+, -, 0) set-a kaattura symbol edhu?",
     options: ["ℕ", "𝕎", "ℤ", "ℝ"],
     correct: 2,
   },
   {
     prompt_en: "What does ∴ stand for in a mathematical proof?",
     prompt_ta: "கணித நிரூபணத்தில் ∴ என்ற குறியீடு எதைக் குறிக்கிறது?",
+    prompt_tg: "Maths proof-la ∴ symbol-ku enna artham?",
     options_en: ["since (or) because", "implies", "therefore", "similarly"],
     options_ta: ["ஏனெனில் (since)", "உணர்த்துகிறது (implies)", "ஆகவே / எனவே (therefore)", "இதேபோல் (similarly)"],
+    options_tg: ["Since / Because (Yenna)", "Implies", "Therefore (Adhanaala)", "Similarly"],
     correct: 2,
   },
   {
     prompt_en: "Which symbol represents the empty set (null set)?",
     prompt_ta: "வெற்றுக் கணம் (Empty set) என்பதைக் குறிக்கும் குறியீடு எது?",
+    prompt_tg: "Empty set (onnume illa) kaattura symbol edhu?",
     options: ["𝕌", "∅ (or) { }", "P(A)", "Δ"],
     correct: 1,
   },
 ];
 
 const MATCH_ROUND = [
-  { symbol: "∪", meaning_en: "union", meaning_ta: "சேர்ப்பு (Union)" },
-  { symbol: "∩", meaning_en: "intersection", meaning_ta: "வெட்டு (Intersection)" },
-  { symbol: "∥", meaning_en: "parallel to", meaning_ta: "இணை (Parallel)" },
-  { symbol: "∵", meaning_en: "since (or) because", meaning_ta: "ஏனெனில் (Because)" },
+  { symbol: "∪", meaning_en: "union", meaning_ta: "சேர்ப்பு (Union)", meaning_tg: "Union (Ellaam Serthu)" },
+  { symbol: "∩", meaning_en: "intersection", meaning_ta: "வெட்டு (Intersection)", meaning_tg: "Intersection (Common Mattum)" },
+  { symbol: "∥", meaning_en: "parallel to", meaning_ta: "இணை (Parallel)", meaning_tg: "Parallel (Railway Track)" },
+  { symbol: "∵", meaning_en: "since (or) because", meaning_ta: "ஏனெனில் (Because)", meaning_tg: "Because (Yenna)" },
 ];
 
 export function MathSymbols() {
   const { user } = useAuth();
   const { lang, setLang } = useLanguage();
   const isTa = lang === "ta";
+  const isTg = lang === "tg";
 
   const [mode, setMode] = useState("browse"); // browse | flashcards | quiz
   const [category, setCategory] = useState("All");
@@ -75,8 +83,10 @@ export function MathSymbols() {
         item.symbol.toLowerCase().includes(q) ||
         item.meaning.toLowerCase().includes(q) ||
         item.meaning_ta.toLowerCase().includes(q) ||
+        (item.meaning_tg || "").toLowerCase().includes(q) ||
         item.explanation.toLowerCase().includes(q) ||
-        item.explanation_ta.toLowerCase().includes(q);
+        item.explanation_ta.toLowerCase().includes(q) ||
+        (item.explanation_tg || "").toLowerCase().includes(q);
       return catOk && qOk;
     });
   }, [category, query]);
@@ -91,7 +101,7 @@ export function MathSymbols() {
 
   const catLabel = (catId) => {
     const found = SYMBOL_CATEGORIES.find((c) => c.id === catId);
-    return found ? (isTa ? found.ta : found.en) : catId;
+    return found ? (isTa ? found.ta : isTg ? found.tg || found.en : found.en) : catId;
   };
 
   return (
@@ -110,13 +120,24 @@ export function MathSymbols() {
               <Link to="/symbols" className="border-b-2 border-[#C85A27] pb-0.5">
                 {isTa ? "குறியீடுகள்" : "Symbols"}
               </Link>
-              <button
-                type="button"
-                onClick={() => setLang(isTa ? "en" : "ta")}
-                className="rounded-lg border-2 border-[#141D3D]/20 bg-[#FFE596] px-2.5 py-1 text-xs font-extrabold"
-              >
-                {isTa ? "EN" : "தமிழ்"}
-              </button>
+              <div className="inline-flex rounded-lg border-2 border-[#141D3D]/20 bg-[#FFE596] p-0.5 text-xs font-extrabold">
+                {[
+                  { id: "en", label: "EN" },
+                  { id: "ta", label: "தமிழ்" },
+                  { id: "tg", label: "Tanglish" },
+                ].map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setLang(opt.id)}
+                    className={`rounded-md px-2 py-0.5 transition ${
+                      lang === opt.id ? "bg-[#141D3D] text-white" : "text-[#141D3D]"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
               <Link to="/login" className="rounded-md bg-[#C85A27] text-white px-4 py-1.5 hover:bg-[#b24d1f]">
                 {isTa ? "உள்நுழைக" : "Login"}
               </Link>
@@ -136,11 +157,17 @@ export function MathSymbols() {
                 : `10th Standard Textbook Reference (${MATH_SYMBOLS.length} Symbols)`}
             </span>
             <h1 className="font-display mt-2.5 text-3xl font-bold text-white">
-              {isTa ? "கணிதக் குறியீடுகள் (Mathematical Symbols)" : "Mathematical Symbols"}
+              {isTa
+                ? "கணிதக் குறியீடுகள் (Mathematical Symbols)"
+                : isTg
+                ? "Mathematical Symbols (Tanglish Explanation)"
+                : "Mathematical Symbols"}
             </h1>
             <p className="mt-1 text-sm font-semibold text-slate-200 max-w-xl">
               {isTa
                 ? "உங்கள் 10-ஆம் வகுப்பு கணிதப் பாடப்புத்தகத்தில் உள்ள அனைத்துக் குறியீடுகளும் ஒரே இடத்தில் — அர்த்தம், எளிய விளக்கம், எடுத்துக்காட்டுகள் மற்றும் பயிற்சி வினாக்களுடன்!"
+                : isTg
+                ? "Unga 10th Maths textbook-la irukura ellam symbols-um ore edathula — simple Tanglish explanation, examples, flashcards & quiz-oda!"
                 : "Every symbol from your 10th Standard Maths textbook in one place—with meanings, simple explanations, examples, flashcards, and a quick quiz!"}
             </p>
           </div>
@@ -205,7 +232,7 @@ export function MathSymbols() {
                       : "bg-white text-[#141D3D] border-[#E5DEC9] hover:bg-[#FFE596]"
                   }`}
                 >
-                  {isTa ? cat.ta : cat.en}
+                  {isTa ? cat.ta : isTg ? cat.tg || cat.en : cat.en}
                 </button>
               ))}
             </div>
@@ -230,10 +257,14 @@ export function MathSymbols() {
                     </span>
                   </div>
                   <h2 className="mt-3 text-lg font-black text-[#141D3D] capitalize">
-                    {isTa ? item.meaning_ta : item.meaning}
+                    {isTa ? item.meaning_ta : isTg ? item.meaning_tg || item.meaning : item.meaning}
                   </h2>
                   <p className="mt-1 text-xs font-semibold text-slate-600 leading-relaxed">
-                    {isTa ? item.explanation_ta : item.explanation}
+                    {isTa
+                      ? item.explanation_ta
+                      : isTg
+                      ? item.explanation_tg || item.explanation
+                      : item.explanation}
                   </p>
                 </div>
 
@@ -277,10 +308,18 @@ export function MathSymbols() {
                     {currentCard.symbol}
                   </span>
                   <h3 className="text-2xl font-black text-[#141D3D] capitalize">
-                    {isTa ? currentCard.meaning_ta : currentCard.meaning}
+                    {isTa
+                      ? currentCard.meaning_ta
+                      : isTg
+                      ? currentCard.meaning_tg || currentCard.meaning
+                      : currentCard.meaning}
                   </h3>
                   <p className="text-sm font-semibold text-slate-700 max-w-md">
-                    {isTa ? currentCard.explanation_ta : currentCard.explanation}
+                    {isTa
+                      ? currentCard.explanation_ta
+                      : isTg
+                      ? currentCard.explanation_tg || currentCard.explanation
+                      : currentCard.explanation}
                   </p>
                   <p className="rounded-xl bg-white border border-[#E5DEC9] px-4 py-2 font-mono text-xs font-bold text-[#141D3D] mt-2">
                     {currentCard.example}
@@ -330,13 +369,19 @@ export function MathSymbols() {
             </div>
 
             {QUIZ_QUESTIONS.map((q, qIdx) => {
-              const opts = isTa && q.options_ta ? q.options_ta : q.options_en || q.options;
+              const opts =
+                isTa && q.options_ta
+                  ? q.options_ta
+                  : isTg && q.options_tg
+                  ? q.options_tg
+                  : q.options_en || q.options;
               const picked = quizAnswers[qIdx];
               const isWrong = picked !== undefined && picked !== q.correct;
               return (
                 <div key={qIdx} className="rounded-2xl bg-white border-2 border-[#E5DEC9] p-5 shadow-sm space-y-3">
                   <p className="font-extrabold text-[#141D3D]">
-                    {qIdx + 1}. {isTa ? q.prompt_ta : q.prompt_en}
+                    {qIdx + 1}.{" "}
+                    {isTa ? q.prompt_ta : isTg ? q.prompt_tg || q.prompt_en : q.prompt_en}
                   </p>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                     {opts.map((opt, oIdx) => (
@@ -360,6 +405,8 @@ export function MathSymbols() {
                     <p className="text-xs font-extrabold text-rose-700">
                       {isTa
                         ? "சரியான பதில் இல்லை! மீண்டும் சரியான பதிலைத் தேர்ந்தெடுக்கவும்."
+                        : isTg
+                        ? "Ayyo! Wrong answer — vera option try pannunga!"
                         : "Not quite! Tap another option to retry."}
                     </p>
                   )}
@@ -402,7 +449,11 @@ export function MathSymbols() {
                 </div>
                 <div className="space-y-2">
                   {[...MATCH_ROUND].reverse().map((m) => {
-                    const label = isTa ? m.meaning_ta : m.meaning_en;
+                    const label = isTa
+                      ? m.meaning_ta
+                      : isTg
+                      ? m.meaning_tg || m.meaning_en
+                      : m.meaning_en;
                     const isDone = Object.values(matched).includes(m.meaning_en);
                     return (
                       <button

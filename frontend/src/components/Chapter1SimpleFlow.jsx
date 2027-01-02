@@ -21,6 +21,11 @@ import {
   BiteSizedQuestion,
   splitProblemParts,
 } from "./BiteSizedQuestion";
+import {
+  CHAPTER1_REFLECTIONS,
+  Chapter1Reflection,
+} from "./Chapter1Reflection";
+import { CHAPTER1_EXERCISE_STEPS } from "../data/chapter1ExerciseSteps";
 
 const CH1_TOPICS = [
   {
@@ -80,12 +85,14 @@ export function Chapter1SimpleFlow({
   const [shakeIdx, setShakeIdx] = useState(null);
   const [tryDone, setTryDone] = useState(false);
   const [showHelpers, setShowHelpers] = useState(false);
+  const [showStep2Hint, setShowStep2Hint] = useState(false);
 
   const [kind, rawIdx] = selectedKey.split("-");
   const idx = Number(rawIdx) || 0;
   const isExample = kind === "example";
   const currentItem = isExample ? examples[idx] : exercises[idx];
   const hasPrerequisites = Boolean(CHAPTER1_PREREQUISITES[selectedKey]);
+  const hasReflection = Boolean(CHAPTER1_REFLECTIONS[selectedKey]);
 
   const selectProblem = (key) => {
     setSelectedKey(key);
@@ -95,6 +102,7 @@ export function Chapter1SimpleFlow({
     setShakeIdx(null);
     setTryDone(false);
     setShowHelpers(false);
+    setShowStep2Hint(false);
   };
 
   const totalProblems = examples.length + exercises.length;
@@ -137,16 +145,35 @@ export function Chapter1SimpleFlow({
   const problemText = isTa
     ? currentItem?.problem_ta || currentItem?.problem
     : currentItem?.problem;
-  const stepsList = isTa
+  const exStepPack = !isExample ? CHAPTER1_EXERCISE_STEPS[selectedKey] : null;
+  const rawStepsList = isTa
     ? currentItem?.steps_ta || currentItem?.steps || []
     : isTg
     ? currentItem?.steps_tg || currentItem?.steps || []
     : currentItem?.steps || [];
-  const finalAnswerText = isTa
-    ? currentItem?.final_answer_ta || currentItem?.final_answer
-    : isTg
-    ? currentItem?.final_answer_tg || currentItem?.final_answer
-    : currentItem?.final_answer;
+  const stepsList =
+    rawStepsList.length > 0
+      ? rawStepsList
+      : exStepPack
+      ? isTa
+        ? exStepPack.steps_ta
+        : isTg
+        ? exStepPack.steps_tg
+        : exStepPack.steps_en
+      : [];
+  const finalAnswerText =
+    (isTa
+      ? currentItem?.final_answer_ta || currentItem?.final_answer
+      : isTg
+      ? currentItem?.final_answer_tg || currentItem?.final_answer
+      : currentItem?.final_answer) ||
+    (exStepPack
+      ? isTa
+        ? exStepPack.final_ta
+        : isTg
+        ? exStepPack.final_tg
+        : exStepPack.final_en
+      : "");
   const hintText = isTa
     ? currentItem?.hint_ta || currentItem?.hint
     : isTg
@@ -196,6 +223,16 @@ export function Chapter1SimpleFlow({
       ta: "3. நீங்களே முயற்சி செய்யுங்கள்",
       tg: "3. Neenga Try Pannunga",
     },
+    ...(hasReflection
+      ? [
+          {
+            num: 4,
+            en: "4. Reflection",
+            ta: "4. சுய மதிப்பீடு",
+            tg: "4. Reflection Check",
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -377,7 +414,11 @@ export function Chapter1SimpleFlow({
                 {/* Simple Steps */}
                 <div
                   className={`grid grid-cols-1 ${
-                    hasPrerequisites ? "sm:grid-cols-4" : "sm:grid-cols-3"
+                    stepLabels.length >= 5
+                      ? "sm:grid-cols-5"
+                      : stepLabels.length === 4
+                      ? "sm:grid-cols-4"
+                      : "sm:grid-cols-3"
                   } gap-2`}
                 >
                   {stepLabels.map((st) => {
@@ -550,11 +591,46 @@ export function Chapter1SimpleFlow({
                     </span>
                   </div>
 
-                  <p className="text-sm font-bold text-slate-800 bg-white rounded-2xl border border-[#E5DEC9] p-4">
-                    {problemText}
-                  </p>
+                  <div className="rounded-2xl bg-white border border-[#E5DEC9] p-4 space-y-1.5 text-sm font-bold text-slate-800">
+                    {splitProblemParts(problemText).map((part, pIdx) => (
+                      <p key={pIdx}>{part}</p>
+                    ))}
+                  </div>
 
-                  {isExample && stepsList.length > 0 ? (
+                  {hintText && (
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => setShowStep2Hint((v) => !v)}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5DEC9] bg-white hover:bg-[#FFFDF5] px-3.5 py-2 text-xs font-extrabold text-[#141D3D] transition"
+                      >
+                        <Lightbulb className="h-3.5 w-3.5 text-[#C85A27]" />
+                        <span>
+                          {showStep2Hint
+                            ? isTa
+                              ? "குறிப்பை மறை"
+                              : isTg
+                              ? "Hint Hide Pannu"
+                              : "Hide Hint"
+                            : isTa
+                            ? "குறிப்பு வேண்டுமா?"
+                            : isTg
+                            ? "Need a Hint?"
+                            : "Need a Hint?"}
+                        </span>
+                      </button>
+                      {showStep2Hint && (
+                        <div className="mt-2 rounded-2xl bg-white border-2 border-[#E5DEC9] p-4 text-sm font-bold text-[#141D3D]">
+                          <span className="text-[#C85A27] font-black">
+                            {isTa ? "குறிப்பு:" : "Hint:"}{" "}
+                          </span>
+                          {hintText}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {stepsList.length > 0 ? (
                     <>
                       <div className="space-y-2.5">
                         {stepsList.slice(0, revealedSteps).map((st, sIdx) => (
@@ -572,8 +648,12 @@ export function Chapter1SimpleFlow({
                           onClick={() => setRevealedSteps((n) => n + 1)}
                           className="rounded-xl bg-[#141D3D] hover:bg-[#1e2a54] px-5 py-2.5 text-xs font-extrabold text-white"
                         >
-                          {isTa ? "அடுத்த படி காட்டு" : "Reveal Next Step"} ({revealedSteps}/
-                          {stepsList.length})
+                          {isTa
+                            ? "அடுத்த படி காட்டு"
+                            : isTg
+                            ? "Next Step Kaattu"
+                            : "Reveal Next Step"}{" "}
+                          ({revealedSteps}/{stepsList.length})
                         </button>
                       ) : (
                         <div className="rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-4 text-sm font-black text-emerald-900">
@@ -582,24 +662,11 @@ export function Chapter1SimpleFlow({
                       )}
                     </>
                   ) : (
-                    <div className="space-y-3">
-                      {hintText && (
-                        <div className="rounded-2xl bg-white border-2 border-[#E5DEC9] p-4 text-sm font-bold text-[#141D3D]">
-                          <span className="text-[#C85A27] font-black">
-                            {isTa ? "குறிப்பு:" : "Hint:"}{" "}
-                          </span>
-                          {hintText}
-                        </div>
-                      )}
-                      {solutionText && (
-                        <div className="rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-4 text-sm font-bold text-emerald-900">
-                          <span className="font-black">
-                            {isTa ? "வழிகாட்டப்பட்ட தீர்வு:" : "Guided Solution:"}{" "}
-                          </span>
-                          {solutionText}
-                        </div>
-                      )}
-                    </div>
+                    solutionText && (
+                      <div className="rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-4 text-sm font-bold text-emerald-900">
+                        {solutionText}
+                      </div>
+                    )
                   )}
 
                   <button
@@ -686,9 +753,35 @@ export function Chapter1SimpleFlow({
                           {currentItem.reflection.key_lesson}
                         </p>
                       )}
+                      {hasReflection && (
+                        <button
+                          type="button"
+                          onClick={() => setStepNum(4)}
+                          className="mt-2 inline-flex items-center gap-2 rounded-xl bg-[#C85A27] hover:bg-[#b24d1f] px-5 py-2.5 text-xs font-extrabold text-white shadow transition"
+                        >
+                          <span>
+                            {isTa
+                              ? "அடுத்து: சுய மதிப்பீடு (Reflection) →"
+                              : isTg
+                              ? "Next: Reflection Check Pannunga →"
+                              : "Next: Reflection Check →"}
+                          </span>
+                        </button>
+                      )}
                     </div>
                   )}
                 </div>
+              )}
+
+              {/* STEP 4: REFLECTION CHECK */}
+              {stepNum === 4 && hasReflection && (
+                <Chapter1Reflection
+                  key={selectedKey}
+                  problemKey={selectedKey}
+                  lang={lang}
+                  isTa={isTa}
+                  onDone={() => onMarkComplete(selectedKey)}
+                />
               )}
             </>
           )}
