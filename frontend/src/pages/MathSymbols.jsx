@@ -6,54 +6,33 @@ import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
 import { MATH_SYMBOLS, SYMBOL_CATEGORIES } from "../data/mathSymbols";
 
-const QUIZ_QUESTIONS = [
-  {
-    prompt_en: "Which symbol means 'belongs to'?",
-    prompt_ta: "'உறுப்பாகும் (Belongs to)' என்பதைக் குறிக்கும் குறியீடு எது?",
-    prompt_tg: "'Belongs to (Ulla irukku)' nu kaattura symbol edhu?",
-    options: ["∪", "∈", "∉", "⊂"],
-    correct: 1,
-  },
-  {
-    prompt_en: "What does the symbol ⊥ mean in Geometry?",
-    prompt_ta: "வடிவியலில் ⊥ என்ற குறியீடு எதைக் குறிக்கிறது?",
-    prompt_tg: "Geometry-la ⊥ symbol-ku enna artham?",
-    options_en: ["parallel to", "triangle", "perpendicular to", "congruent"],
-    options_ta: ["இணை (parallel)", "முக்கோணம் (triangle)", "செங்குத்து (perpendicular)", "சர்வசமம் (congruent)"],
-    options_tg: ["Parallel (Railway track)", "Triangle (Mukkona)", "Perpendicular (90° straight)", "Congruent (Same size)"],
-    correct: 2,
-  },
-  {
-    prompt_en: "Which symbol represents the set of all Integers?",
-    prompt_ta: "முழுக்கள் (Integers) கணத்தைக் குறிக்கும் குறியீடு எது?",
-    prompt_tg: "Integers (+, -, 0) set-a kaattura symbol edhu?",
-    options: ["ℕ", "𝕎", "ℤ", "ℝ"],
-    correct: 2,
-  },
-  {
-    prompt_en: "What does ∴ stand for in a mathematical proof?",
-    prompt_ta: "கணித நிரூபணத்தில் ∴ என்ற குறியீடு எதைக் குறிக்கிறது?",
-    prompt_tg: "Maths proof-la ∴ symbol-ku enna artham?",
-    options_en: ["since (or) because", "implies", "therefore", "similarly"],
-    options_ta: ["ஏனெனில் (since)", "உணர்த்துகிறது (implies)", "ஆகவே / எனவே (therefore)", "இதேபோல் (similarly)"],
-    options_tg: ["Since / Because (Yenna)", "Implies", "Therefore (Adhanaala)", "Similarly"],
-    correct: 2,
-  },
-  {
-    prompt_en: "Which symbol represents the empty set (null set)?",
-    prompt_ta: "வெற்றுக் கணம் (Empty set) என்பதைக் குறிக்கும் குறியீடு எது?",
-    prompt_tg: "Empty set (onnume illa) kaattura symbol edhu?",
-    options: ["𝕌", "∅ (or) { }", "P(A)", "Δ"],
-    correct: 1,
-  },
-];
+function buildSymbolRound(pool, roundIdx) {
+  const safePool = pool.length >= 4 ? pool : MATH_SYMBOLS;
+  const start = (roundIdx * 5) % safePool.length;
+  const chooseItems = Array.from({ length: Math.min(5, safePool.length) }, (_, i) => {
+    const target = safePool[(start + i) % safePool.length];
+    const distractors = [];
+    for (let j = 1; j < MATH_SYMBOLS.length && distractors.length < 3; j++) {
+      const cand = MATH_SYMBOLS[(start + i + j * 3) % MATH_SYMBOLS.length];
+      if (cand.symbol !== target.symbol && !distractors.some((d) => d.symbol === cand.symbol)) {
+        distractors.push(cand);
+      }
+    }
+    const slot = (roundIdx + i) % 4;
+    const options = [...distractors];
+    options.splice(slot, 0, target);
+    return { target, options, correct: slot };
+  });
 
-const MATCH_ROUND = [
-  { symbol: "∪", meaning_en: "union", meaning_ta: "சேர்ப்பு (Union)", meaning_tg: "Union (Ellaam Serthu)" },
-  { symbol: "∩", meaning_en: "intersection", meaning_ta: "வெட்டு (Intersection)", meaning_tg: "Intersection (Common Mattum)" },
-  { symbol: "∥", meaning_en: "parallel to", meaning_ta: "இணை (Parallel)", meaning_tg: "Parallel (Railway Track)" },
-  { symbol: "∵", meaning_en: "since (or) because", meaning_ta: "ஏனெனில் (Because)", meaning_tg: "Because (Yenna)" },
-];
+  const matchStart = (roundIdx * 4) % safePool.length;
+  const matchItems = Array.from({ length: Math.min(4, safePool.length) }, (_, i) => {
+    return safePool[(matchStart + i) % safePool.length];
+  });
+  const rotatedMatchRight =
+    matchItems.length > 1 ? [...matchItems.slice(1), matchItems[0]] : matchItems;
+
+  return { chooseItems, matchItems, rotatedMatchRight };
+}
 
 export function MathSymbols() {
   const { user } = useAuth();
@@ -69,10 +48,12 @@ export function MathSymbols() {
   const [cardIdx, setCardIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
 
-  // Quiz state
+  // Match & Choose Quiz state
+  const [roundIdx, setRoundIdx] = useState(0);
   const [quizAnswers, setQuizAnswers] = useState({});
   const [matchLeft, setMatchLeft] = useState(null);
   const [matched, setMatched] = useState({});
+  const [matchWrong, setMatchWrong] = useState(false);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -93,11 +74,24 @@ export function MathSymbols() {
 
   const currentCard = filtered[cardIdx % Math.max(1, filtered.length)] || MATH_SYMBOLS[0];
 
-  const mcqScore = QUIZ_QUESTIONS.reduce(
+  const roundData = useMemo(
+    () => buildSymbolRound(filtered.length >= 4 ? filtered : MATH_SYMBOLS, roundIdx),
+    [filtered, roundIdx]
+  );
+
+  const mcqScore = roundData.chooseItems.reduce(
     (acc, q, idx) => (quizAnswers[idx] === q.correct ? acc + 1 : acc),
     0
   );
-  const allMatchDone = Object.keys(matched).length === MATCH_ROUND.length;
+  const allMatchDone = Object.keys(matched).length === roundData.matchItems.length;
+
+  const startNextRound = () => {
+    setRoundIdx((r) => r + 1);
+    setQuizAnswers({});
+    setMatchLeft(null);
+    setMatched({});
+    setMatchWrong(false);
+  };
 
   const catLabel = (catId) => {
     const found = SYMBOL_CATEGORIES.find((c) => c.id === catId);
@@ -177,7 +171,7 @@ export function MathSymbols() {
             {[
               { id: "browse", label: isTa ? "அனைத்தும்" : "Browse All", icon: BookOpen },
               { id: "flashcards", label: isTa ? "ஃபிளாஷ்கார்டு" : "Flashcards", icon: Layers },
-              { id: "quiz", label: isTa ? "பயிற்சி வினாடி வினா" : "Practice Quiz", icon: Trophy },
+              { id: "quiz", label: isTa ? "பொருத்து & தேர்ந்தெடு" : isTg ? "Match & Choose" : "Match & Choose", icon: Trophy },
             ].map((tab) => {
               const Icon = tab.icon;
               return (
@@ -353,74 +347,114 @@ export function MathSymbols() {
           </section>
         )}
 
-        {/* MODE 3: PRACTICE QUIZ */}
+        {/* MODE 3: MATCH & CHOOSE */}
         {mode === "quiz" && (
           <section className="space-y-6 max-w-3xl mx-auto">
-            <div className="rounded-2xl bg-[#FFD66B] border-2 border-[#F5C64F] p-6 flex items-center justify-between">
+            <div className="rounded-2xl bg-[#FFD66B] border-2 border-[#F5C64F] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-[#141D3D]">
                 <Sparkles className="h-5 w-5 text-[#C85A27]" />
                 <h2 className="font-display text-lg font-bold">
-                  {isTa ? "குறியீடுகள் சவால்" : "Symbol Challenge"}
+                  {isTa
+                    ? `பொருத்து & தேர்ந்தெடு (சுற்று ${roundIdx + 1})`
+                    : isTg
+                    ? `Match & Choose (Round ${roundIdx + 1})`
+                    : `Match & Choose (Round ${roundIdx + 1})`}
                 </h2>
               </div>
-              <span className="rounded-full bg-[#141D3D] px-4 py-1 text-xs font-extrabold text-[#FFD66B]">
-                {isTa ? "மதிப்பெண்" : "MCQ Score"}: {mcqScore} / {QUIZ_QUESTIONS.length}
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="rounded-full bg-[#141D3D] px-4 py-1 text-xs font-extrabold text-[#FFD66B]">
+                  {isTa ? "மதிப்பெண்" : "Choose"}: {mcqScore} / {roundData.chooseItems.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={startNextRound}
+                  className="rounded-xl bg-[#C85A27] hover:bg-[#b24d1f] px-4 py-1.5 text-xs font-extrabold text-white"
+                >
+                  {isTa ? "அடுத்த சுற்று →" : "Next Round →"}
+                </button>
+              </div>
             </div>
 
-            {QUIZ_QUESTIONS.map((q, qIdx) => {
-              const opts =
-                isTa && q.options_ta
-                  ? q.options_ta
-                  : isTg && q.options_tg
-                  ? q.options_tg
-                  : q.options_en || q.options;
+            {/* CHOOSE THE BEST SYMBOL (4 OPTIONS) */}
+            {roundData.chooseItems.map((q, qIdx) => {
               const picked = quizAnswers[qIdx];
-              const isWrong = picked !== undefined && picked !== q.correct;
+              const isRight = picked === q.correct;
+              const isWrong = picked !== undefined && !isRight;
+              const targetMeaning = isTa
+                ? q.target.meaning_ta
+                : isTg
+                ? q.target.meaning_tg || q.target.meaning
+                : q.target.meaning;
+              const targetExplain = isTa
+                ? q.target.explanation_ta
+                : isTg
+                ? q.target.explanation_tg || q.target.explanation
+                : q.target.explanation;
+              const pickedItem = picked !== undefined ? q.options[picked] : null;
+              const pickedMeaning = pickedItem
+                ? isTa
+                  ? pickedItem.meaning_ta
+                  : isTg
+                  ? pickedItem.meaning_tg || pickedItem.meaning
+                  : pickedItem.meaning
+                : "";
+
               return (
-                <div key={qIdx} className="rounded-2xl bg-white border-2 border-[#E5DEC9] p-5 shadow-sm space-y-3">
+                <div key={`${roundIdx}-${qIdx}`} className="rounded-2xl bg-white border-2 border-[#E5DEC9] p-5 shadow-sm space-y-3">
                   <p className="font-extrabold text-[#141D3D]">
                     {qIdx + 1}.{" "}
-                    {isTa ? q.prompt_ta : isTg ? q.prompt_tg || q.prompt_en : q.prompt_en}
+                    {isTa
+                      ? `'${targetMeaning}' என்பதைக் குறிக்கும் குறியீடு எது?`
+                      : isTg
+                      ? `'${targetMeaning}' nu kaattura symbol edhu?`
+                      : `Which symbol means "${targetMeaning}"?`}
                   </p>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    {opts.map((opt, oIdx) => (
+                    {q.options.map((optItem, oIdx) => (
                       <button
                         key={oIdx}
                         type="button"
+                        disabled={isRight}
                         onClick={() => setQuizAnswers((prev) => ({ ...prev, [qIdx]: oIdx }))}
-                        className={`rounded-xl border-2 p-3 text-sm font-bold transition ${
+                        className={`rounded-xl border-2 p-3 font-mono text-base font-black transition ${
                           picked === oIdx
                             ? oIdx === q.correct
                               ? "bg-emerald-50 border-emerald-500 text-emerald-800"
                               : "bg-rose-50 border-rose-400 text-rose-700"
-                            : "bg-white border-[#E5DEC9] hover:bg-[#FFE596]/50"
+                            : "bg-white border-[#E5DEC9] hover:bg-[#FFE596]/50 text-[#141D3D]"
                         }`}
                       >
-                        {opt}
+                        {optItem.symbol}
                       </button>
                     ))}
                   </div>
-                  {isWrong && (
-                    <p className="text-xs font-extrabold text-rose-700">
+                  {isWrong && pickedItem && (
+                    <div className="rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs font-bold text-rose-800">
                       {isTa
-                        ? "சரியான பதில் இல்லை! மீண்டும் சரியான பதிலைத் தேர்ந்தெடுக்கவும்."
+                        ? `${pickedItem.symbol} என்பது '${pickedMeaning}' ஆகும் — மீண்டும் முயற்சி செய்யுங்கள்!`
                         : isTg
-                        ? "Ayyo! Wrong answer — vera option try pannunga!"
-                        : "Not quite! Tap another option to retry."}
-                    </p>
+                        ? `${pickedItem.symbol} na '${pickedMeaning}' — vera symbol try pannunga!`
+                        : `${pickedItem.symbol} actually means "${pickedMeaning}" — try another symbol!`}
+                    </div>
+                  )}
+                  {isRight && (
+                    <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs font-bold text-emerald-900">
+                      {q.target.symbol} — {targetExplain} ({isTa ? "எ.கா:" : "Ex:"} {q.target.example})
+                    </div>
                   )}
                 </div>
               );
             })}
 
-            {/* Match the Symbol */}
+            {/* MATCH THE SYMBOL */}
             <div className="rounded-2xl bg-white border-2 border-[#E5DEC9] p-6 shadow-sm space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-black text-[#141D3D]">
                   {isTa
                     ? "பொருத்துக (குறியீட்டைத் தொட்டு, அதன் அர்த்தத்தைத் தொடவும்)"
-                    : "Match the Symbol (Tap a symbol, then tap its meaning)"}
+                    : isTg
+                    ? "Match Pannunga (Left symbol click panni, right meaning click pannunga)"
+                    : "Match the Symbol (Tap a symbol on left, then its meaning on right)"}
                 </h3>
                 {allMatchDone && (
                   <span className="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-700">
@@ -428,48 +462,57 @@ export function MathSymbols() {
                   </span>
                 )}
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  {MATCH_ROUND.map((m) => (
+                  {roundData.matchItems.map((m) => (
                     <button
                       key={m.symbol}
                       type="button"
-                      onClick={() => setMatchLeft(m.symbol)}
-                      className={`w-full rounded-xl border-2 p-3 font-mono text-base font-black ${
+                      disabled={Boolean(matched[m.symbol])}
+                      onClick={() => {
+                        setMatchLeft(m.symbol);
+                        setMatchWrong(false);
+                      }}
+                      className={`w-full rounded-xl border-2 p-3 font-mono text-base font-black transition ${
                         matched[m.symbol]
                           ? "bg-emerald-50 border-emerald-400 text-emerald-800"
                           : matchLeft === m.symbol
                           ? "bg-[#C85A27] text-white border-[#C85A27]"
-                          : "bg-white border-[#E5DEC9]"
+                          : "bg-white border-[#E5DEC9] hover:bg-[#FFE596]/30"
                       }`}
                     >
-                      {m.symbol}
+                      {m.symbol} {matched[m.symbol] ? "✓" : ""}
                     </button>
                   ))}
                 </div>
                 <div className="space-y-2">
-                  {[...MATCH_ROUND].reverse().map((m) => {
+                  {roundData.rotatedMatchRight.map((m) => {
                     const label = isTa
                       ? m.meaning_ta
                       : isTg
-                      ? m.meaning_tg || m.meaning_en
-                      : m.meaning_en;
-                    const isDone = Object.values(matched).includes(m.meaning_en);
+                      ? m.meaning_tg || m.meaning
+                      : m.meaning;
+                    const isDone = Object.values(matched).includes(m.symbol);
                     return (
                       <button
-                        key={m.meaning_en}
+                        key={m.symbol}
                         type="button"
+                        disabled={isDone || !matchLeft}
                         onClick={() => {
-                          if (!matchLeft) return;
-                          const target = MATCH_ROUND.find((x) => x.symbol === matchLeft);
-                          if (target?.meaning_en === m.meaning_en) {
-                            setMatched((prev) => ({ ...prev, [matchLeft]: m.meaning_en }));
+                          if (!matchLeft || isDone) return;
+                          if (matchLeft === m.symbol) {
+                            setMatched((prev) => ({ ...prev, [matchLeft]: m.symbol }));
                             setMatchLeft(null);
+                            setMatchWrong(false);
+                          } else {
+                            setMatchWrong(true);
                           }
                         }}
-                        className={`w-full rounded-xl border-2 p-3 text-sm font-bold text-left capitalize ${
+                        className={`w-full rounded-xl border-2 p-3 text-sm font-bold text-left capitalize transition ${
                           isDone
                             ? "bg-emerald-50 border-emerald-400 text-emerald-800"
+                            : !matchLeft
+                            ? "bg-slate-50 border-[#E5DEC9] text-slate-400 cursor-not-allowed"
                             : "bg-white border-[#E5DEC9] hover:bg-[#FFE596]/50"
                         }`}
                       >
@@ -479,6 +522,15 @@ export function MathSymbols() {
                   })}
                 </div>
               </div>
+              {matchWrong && (
+                <p className="text-xs font-extrabold text-rose-700">
+                  {isTa
+                    ? "தவறான ஜோடி! மீண்டும் முயற்சி செய்யுங்கள்."
+                    : isTg
+                    ? "Wrong match! Vera meaning try pannunga."
+                    : "Not a match! Try another meaning."}
+                </p>
+              )}
             </div>
           </section>
         )}

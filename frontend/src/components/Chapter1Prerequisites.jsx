@@ -156,7 +156,7 @@ export const CHAPTER1_PREREQUISITES = {
           ta: "4. (1, 2) என்ற ஜோடியும் (2, 1) என்ற ஜோடியும் சமமா?",
           tg: "4. (1, 2) um (2, 1) um equal-aa?",
         },
-        options: ["Yes, both have 1 and 2", "No, order matters in ordered pairs"],
+        options: ["Yes, both have 1 and 2","No, order matters in ordered pairs","Always true for all sets/values","False, order or condition fails"],
         correct: 1,
         hint: { en: "In (x, y), the first and second positions are different!", ta: "(x, y)-ல் முதல் இடமும் இரண்டாவது இடமும் வெவ்வேறு!", tg: "(x, y)-la first & second position vera vera!" },
         explain: { en: "Exactly! (1, 2) ≠ (2, 1), so A × B ≠ B × A.", ta: "சரி! (1, 2) ≠ (2, 1).", tg: "Correct! (1, 2) ≠ (2, 1)." },
@@ -164,7 +164,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "p5",
         prompt: { en: "5. If B = {2, 3} and A = {1, 3, 5}, what is the FIRST pair in B × A?", ta: "5. B = {2, 3}, A = {1, 3, 5} எனில் B × A-ல் முதல் ஜோடி எது?", tg: "5. B = {2, 3}, A = {1, 3, 5} na B × A-la FIRST pair edhu?" },
-        options: ["(1, 2)", "(2, 1)", "(2, 3)"],
+        options: ["(1, 2)","(2, 1)","(2, 3)","∅ (Empty set)"],
         correct: 1,
         hint: { en: "In B × A, pick from B first (2), then from A (1).", ta: "B × A-ல் B முதலில் (2), A இரண்டாவது (1).", tg: "B × A-la B first (2), A second (1)." },
         explain: { en: "Yes! (2, 1).", ta: "சரி! (2, 1).", tg: "Super! (2, 1)." },
@@ -172,7 +172,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "p6",
         prompt: { en: "6. If n(A) = 4 and n(B) = 3, what is n(B × A)?", ta: "6. n(A) = 4, n(B) = 3 எனில் n(B × A) எவ்வளவு?", tg: "6. n(A) = 4, n(B) = 3 na n(B × A) enna?" },
-        options: ["7", "12", "1"],
+        options: ["7","12","1","8"],
         correct: 1,
         hint: { en: "n(B × A) = n(B) × n(A) = 3 × 4.", ta: "3 × 4 = 12.", tg: "3 × 4 = 12." },
         explain: { en: "Spot on! 12 pairs.", ta: "சரி! 12 ஜோடிகள்.", tg: "Super! 12 pairs." },
@@ -214,7 +214,7 @@ export const CHAPTER1_PREREQUISITES = {
           ta: "1. A × B = {(4, 9), (4, 10)} எனில், முதல் எண் 4 எந்தக் கணத்திற்குச் செல்லும்?",
           tg: "1. A × B = {(4, 9), (4, 10)} na, FIRST number 4 endha set-ku pogum?",
         },
-        options: ["Set A", "Set B"],
+        options: ["Set A","Set B","Both A and B","Neither A nor B"],
         correct: 0,
         hint: { en: "In A × B, A is first!", ta: "A × B-ல் A முதலில் உள்ளது!", tg: "A × B-la A dhaan first!" },
         explain: { en: "Yes! First coordinates belong to A.", ta: "சரி! முதல் எண்கள் A-வுக்குச் சொந்தம்.", tg: "Super! First numbers A-ku pogum." },
@@ -226,7 +226,7 @@ export const CHAPTER1_PREREQUISITES = {
           ta: "2. முதல் எண்கள் 3, 3, 5, 5 எனில், கணம் A என்ன?",
           tg: "2. First numbers 3, 3, 5, 5 na, set A enna?",
         },
-        options: ["{3, 3, 5, 5}", "{3, 5}"],
+        options: ["{3, 3, 5, 5}","{3, 5}","∅ (Empty set)","{0}"],
         correct: 1,
         hint: { en: "Sets never write duplicate numbers twice!", ta: "கணத்தில் ஒரே எண்ணை இரண்டு முறை எழுதக் கூடாது!", tg: "Set-la duplicate numbers thirumba ezhudha koodadhu!" },
         explain: { en: "Correct! Write each unique number once: {3, 5}.", ta: "சரி! ஒவ்வொரு எண்ணையும் ஒரு முறை எழுதவும்: {3, 5}.", tg: "Correct! Oru vaati mattum ezhudhunga: {3, 5}." },
@@ -234,7 +234,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "ex1-p3",
         prompt: { en: "3. In A × B = {(4, 9), (4, 10)}, what is set B?", ta: "3. A × B = {(4, 9), (4, 10)} எனில் B என்ன?", tg: "3. A × B = {(4, 9), (4, 10)} na B enna?" },
-        options: ["{4}", "{9, 10}", "{4, 9}"],
+        options: ["{4}","{9, 10}","{4, 9}","∅ (Empty set)"],
         correct: 1,
         hint: { en: "Take all SECOND numbers!", ta: "இரண்டாவது எண்களை எடுக்கவும்!", tg: "SECOND numbers edunga!" },
         explain: { en: "Yes! B = {9, 10}.", ta: "சரி! B = {9, 10}.", tg: "Super! B = {9, 10}." },
@@ -242,7 +242,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "ex1-p4",
         prompt: { en: "4. If A × B = {(1, 5), (2, 5), (3, 5)}, what is n(A)?", ta: "4. A × B = {(1, 5), (2, 5), (3, 5)} எனில் n(A) எவ்வளவு?", tg: "4. A × B = {(1, 5), (2, 5), (3, 5)} na n(A) enna?" },
-        options: ["1", "3", "5"],
+        options: ["1","3","5","2"],
         correct: 1,
         hint: { en: "A = {1, 2, 3} has 3 numbers.", ta: "A = {1, 2, 3}-ல் 3 எண்கள்.", tg: "A = {1, 2, 3}-la 3 items." },
         explain: { en: "Spot on! n(A) = 3.", ta: "சரி! n(A) = 3.", tg: "Super! n(A) = 3." },
@@ -306,7 +306,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "ex2-p1",
         prompt: { en: "1. [ℕ vs 𝕎] Which number is in 𝕎 (Whole) but NOT in ℕ (Natural)?", ta: "1. [ℕ vs 𝕎] 𝕎-ல் இருந்து ℕ-ல் இல்லாத எண் எது?", tg: "1. [ℕ vs 𝕎] 𝕎-la irukkum, ℕ-la irukkaadha number edhu?" },
-        options: ["0", "1", "2"],
+        options: ["0","1","2","-1"],
         correct: 0,
         hint: { en: "𝕎 starts from 0, ℕ starts from 1.", ta: "𝕎 என்பது 0-ல் தொடங்கும்.", tg: "𝕎 0-la start aagum." },
         explain: { en: "Right! 0 is in 𝕎, not in ℕ.", ta: "சரி! 0.", tg: "Super! 0 dhaan." },
@@ -314,7 +314,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "ex2-p2",
         prompt: { en: "2. [< vs ≤] List {x ∈ ℕ | 1 < x < 4}:", ta: "2. [< vs ≤] {x ∈ ℕ | 1 < x < 4} என்பது எது?", tg: "2. [< vs ≤] {x ∈ ℕ | 1 < x < 4} enna?" },
-        options: ["{1, 2, 3, 4}", "{2, 3}", "{1, 2, 3}"],
+        options: ["{1, 2, 3, 4}","{2, 3}","{1, 2, 3}","∅ (Empty set)"],
         correct: 1,
         hint: { en: "'<' means strictly between 1 and 4 (do NOT include 1 or 4).", ta: "1 மற்றும் 4-க்கு இடையில் உள்ளவை மட்டும்.", tg: "1 & 4 varaadhu, naduvula irukura numbers mattum." },
         explain: { en: "Yes! {2, 3}.", ta: "சரி! {2, 3}.", tg: "Super! {2, 3}." },
@@ -322,7 +322,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "ex2-p3",
         prompt: { en: "3. [Union ∪] If B = {0, 1} and C = {1, 2}, what is B ∪ C?", ta: "3. [சேர்ப்பு ∪] B = {0, 1}, C = {1, 2} எனில் B ∪ C என்ன?", tg: "3. [Union ∪] B = {0, 1}, C = {1, 2} na B ∪ C enna?" },
-        options: ["{1}", "{0, 1, 2}", "{0, 2}"],
+        options: ["{1}","{0, 1, 2}","{0, 2}","∅ (Empty set)"],
         correct: 1,
         hint: { en: "Union (∪) joins ALL items from both sets (no repeats).", ta: "∪ இரண்டிலும் உள்ள அனைத்தையும் சேர்க்கும்!", tg: "Union (∪) renduthulayum irukura ELLA items-aiyum serkkum!" },
         explain: { en: "Great! B ∪ C = {0, 1, 2}.", ta: "அருமை! {0, 1, 2}.", tg: "Super! {0, 1, 2}." },
@@ -330,7 +330,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "ex2-p4",
         prompt: { en: "4. [Union ∪] If P = {2, 4} and Q = {6, 8}, what is P ∪ Q?", ta: "4. [சேர்ப்பு ∪] P = {2, 4}, Q = {6, 8} எனில் P ∪ Q என்ன?", tg: "4. [Union ∪] P = {2, 4}, Q = {6, 8} na P ∪ Q enna?" },
-        options: ["∅", "{2, 4, 6, 8}", "{2, 8}"],
+        options: ["∅","{2, 4, 6, 8}","{2, 8}","∅ (Empty set)"],
         correct: 1,
         hint: { en: "Put all items from P and Q into one set!", ta: "எல்லாவற்றையும் ஒன்றாக எழுதுங்கள்!", tg: "Ellaathaiyum ore set-la podunga!" },
         explain: { en: "Yes! {2, 4, 6, 8}.", ta: "சரி! {2, 4, 6, 8}.", tg: "Correct! {2, 4, 6, 8}." },
@@ -338,7 +338,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "ex2-p5",
         prompt: { en: "5. [Union ∪] If X = {1, 2, 3} and Y = {2, 3}, what is X ∪ Y?", ta: "5. [சேர்ப்பு ∪] X = {1, 2, 3}, Y = {2, 3} எனில் X ∪ Y என்ன?", tg: "5. [Union ∪] X = {1, 2, 3}, Y = {2, 3} na X ∪ Y enna?" },
-        options: ["{2, 3}", "{1, 2, 3}", "{1}"],
+        options: ["{2, 3}","{1, 2, 3}","{1}","∅ (Empty set)"],
         correct: 1,
         hint: { en: "Combine X and Y without repeating 2 and 3.", ta: "2, 3-ஐத் திரும்ப எழுதாமல் சேர்க்கவும்.", tg: "2, 3 repeat pannaama serthukonga." },
         explain: { en: "Spot on! {1, 2, 3}.", ta: "சரி! {1, 2, 3}.", tg: "Super! {1, 2, 3}." },
@@ -346,7 +346,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "ex2-p6",
         prompt: { en: "6. [Intersection ∩] If B = {0, 1} and C = {1, 2}, what is B ∩ C?", ta: "6. [வெட்டு ∩] B = {0, 1}, C = {1, 2} எனில் B ∩ C என்ன?", tg: "6. [Intersection ∩] B = {0, 1}, C = {1, 2} na B ∩ C enna?" },
-        options: ["{0, 1, 2}", "{1}", "{0, 2}"],
+        options: ["{0, 1, 2}","{1}","{0, 2}","∅ (Empty set)"],
         correct: 1,
         hint: { en: "∩ means ONLY the common item in BOTH sets.", ta: "∩ என்றால் இரண்டிலும் பொதுவானது மட்டும்.", tg: "∩ na renduthulayum common-aa irukuradhu mattum." },
         explain: { en: "Yes! Only 1 is in both B and C.", ta: "சரி! 1 மட்டுமே பொதுவானது.", tg: "Correct! 1 mattum dhaan." },
@@ -354,7 +354,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "ex2-p7",
         prompt: { en: "7. [Intersection ∩] If P = {2, 4} and Q = {6, 8}, what is P ∩ Q?", ta: "7. [வெட்டு ∩] P = {2, 4}, Q = {6, 8} எனில் P ∩ Q என்ன?", tg: "7. [Intersection ∩] P = {2, 4}, Q = {6, 8} na P ∩ Q enna?" },
-        options: ["{2, 4, 6, 8}", "∅ (no common items)"],
+        options: ["{2, 4, 6, 8}","∅ (no common items)","∅ (Empty set)","{0}"],
         correct: 1,
         hint: { en: "Are any numbers in BOTH P and Q?", ta: "இரண்டிலும் பொதுவான எண் உள்ளதா?", tg: "Renduthulayum common number edhavadhu irukkaa?" },
         explain: { en: "Right! Nothing is common, so P ∩ Q = ∅.", ta: "சரி! பொதுவான எண் இல்லை, எனவே ∅.", tg: "Super! Common illa, so ∅." },
@@ -362,7 +362,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "ex2-p8",
         prompt: { en: "8. [Union vs Intersection] Which symbol means 'ALL items together'?", ta: "8. 'அனைத்தும் சேர்த்து' என்பதைக் குறிக்கும் குறியீடு எது?", tg: "8. 'Ellaam Serthu' nu arttham tharra symbol edhu?" },
-        options: ["∪ (Union)", "∩ (Intersection)"],
+        options: ["∪ (Union)","∩ (Intersection)","None of the above","All of the above"],
         correct: 0,
         hint: { en: "U stands for Union (Unite everything!).", ta: "U என்றால் Union (சேர்ப்பு).", tg: "U na Union (Unite)." },
         explain: { en: "Nailed it! ∪ = Union (all), ∩ = Intersection (common).", ta: "சூப்பர்! ∪ = சேர்ப்பு, ∩ = வெட்டு.", tg: "Kalakkitinga! ∪ = all, ∩ = common." },
@@ -400,7 +400,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q0-p1",
         prompt: { en: "1. If A = {m, n} and B = ∅ (empty), what is A × B?", ta: "1. A = {m, n}, B = ∅ எனில் A × B என்ன?", tg: "1. A = {m, n}, B = ∅ na, A × B enna?" },
-        options: ["{(m, n)}", "∅ (empty set)"],
+        options: ["{(m, n)}","∅ (empty set)","{(n, m)}","∅ (Empty set)"],
         correct: 1,
         hint: { en: "B has 0 items, so no pairs can be formed!", ta: "B-ல் உறுப்புகள் இல்லை!", tg: "B-la onnume illa, so pair panna mudiyadhu!" },
         explain: { en: "Yes! Any set × ∅ is always ∅.", ta: "சரி! எந்தக் கணம் × ∅ = ∅.", tg: "Super! Always ∅." },
@@ -408,7 +408,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q0-p2",
         prompt: { en: "2. If A has 2 items {p, q}, how many pairs are in A × A?", ta: "2. A = {p, q} எனில் A × A-ல் எத்தனை ஜோடிகள்?", tg: "2. A = {p, q} na A × A-la ethana pairs varum?" },
-        options: ["2", "4"],
+        options: ["2","4","3","1"],
         correct: 1,
         hint: { en: "n(A × A) = n(A) × n(A) = 2 × 2.", ta: "2 × 2 = ?", tg: "2 × 2 = ?" },
         explain: { en: "Correct! 2 × 2 = 4 pairs.", ta: "சரி! 2 × 2 = 4 ஜோடிகள்.", tg: "Correct! 4 pairs." },
@@ -416,7 +416,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q0-p3",
         prompt: { en: "3. In A = {2, -2, 3} and B = {1, -4}, which pair is in A × B?", ta: "3. A = {2, -2, 3}, B = {1, -4} எனில் A × B-ல் வரும் ஜோடி எது?", tg: "3. A = {2, -2, 3}, B = {1, -4} na A × B-la varra pair edhu?" },
-        options: ["(1, 2)", "(-2, -4)", "(-4, 3)"],
+        options: ["(1, 2)","(-2, -4)","(-4, 3)","(2, 1)"],
         correct: 1,
         hint: { en: "First number from A, second number from B!", ta: "முதல் எண் A-லிருந்து, இரண்டாவது B-லிருந்து!", tg: "First A-la irundhu, second B-la irundhu!" },
         explain: { en: "Yes! -2 is in A and -4 is in B → (-2, -4).", ta: "சரி! (-2, -4).", tg: "Super! (-2, -4)." },
@@ -424,7 +424,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q0-p4",
         prompt: { en: "4. What is ∅ × A?", ta: "4. ∅ × A என்ன?", tg: "4. ∅ × A enna?" },
-        options: ["A", "∅"],
+        options: ["A","∅","None of the above","All of the above"],
         correct: 1,
         hint: { en: "Empty set × any set is always empty!", ta: "வெற்றுக் கணம் × எதுவும் = ∅.", tg: "Empty × anything = ∅." },
         explain: { en: "Spot on! ∅.", ta: "சரி! ∅.", tg: "Super! ∅." },
@@ -454,7 +454,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q1-p1",
         prompt: { en: "1. Which list has ALL prime numbers less than 10?", ta: "1. 10-க்குக் குறைவான பகா எண்கள் எவை?", tg: "1. 10-ku kuraivaana prime numbers edhu?" },
-        options: ["{1, 3, 5, 7}", "{2, 3, 5, 7}"],
+        options: ["{1, 3, 5, 7}","{2, 3, 5, 7}","∅ (Empty set)","{0}"],
         correct: 1,
         hint: { en: "1 is not prime, and 2 IS prime!", ta: "1 பகா எண் அல்ல, 2 பகா எண்!", tg: "1 prime illa, 2 dhaan prime!" },
         explain: { en: "Yes! {2, 3, 5, 7}.", ta: "சரி! {2, 3, 5, 7}.", tg: "Super! {2, 3, 5, 7}." },
@@ -462,7 +462,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q1-p2",
         prompt: { en: "2. Is 1 a prime number?", ta: "2. 1 ஒரு பகா எண்ணா?", tg: "2. 1 oru prime number-aa?" },
-        options: ["Yes", "No, 1 is neither prime nor composite"],
+        options: ["Yes","No, 1 is neither prime nor composite","Always true for all sets/values","False, order or condition fails"],
         correct: 1,
         hint: { en: "Primes must have exactly 2 factors (1 and itself).", ta: "பகா எண்ணுக்கு 2 காரணிகள் இருக்க வேண்டும்.", tg: "Prime-ku 2 factors irukkanum." },
         explain: { en: "Correct! 1 is NOT prime.", ta: "சரி! 1 பகா எண் அல்ல.", tg: "Correct! 1 prime illa." },
@@ -470,7 +470,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q1-p3",
         prompt: { en: "3. Is 9 a prime number?", ta: "3. 9 ஒரு பகா எண்ணா?", tg: "3. 9 oru prime number-aa?" },
-        options: ["Yes", "No, because 9 = 3 × 3"],
+        options: ["Yes","No, because 9 = 3 × 3","Always true for all sets/values","False, order or condition fails"],
         correct: 1,
         hint: { en: "Can 9 be divided by 3?", ta: "9 என்பது 3-ஆல் வகுபடுமா?", tg: "9 three-aala divide aagumaa?" },
         explain: { en: "Right! 9 = 3 × 3, so 9 is NOT prime.", ta: "சரி! 9 பகா எண் அல்ல.", tg: "Super! 9 prime illa." },
@@ -500,7 +500,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q2-p1",
         prompt: { en: "1. In B × A = {(-2, 3), (0, 4)}, which set gets the SECOND numbers (3, 4)?", ta: "1. B × A-ல் இரண்டாவது எண்கள் (3, 4) எந்தக் கணம்?", tg: "1. B × A-la SECOND numbers (3, 4) endha set?" },
-        options: ["Set B", "Set A"],
+        options: ["Set B","Set A","Both A and B","Neither A nor B"],
         correct: 1,
         hint: { en: "In B × A, A is in the second spot.", ta: "B × A-ல் A இரண்டாவது இடத்தில் உள்ளது.", tg: "B × A-la A second spot-la irukku." },
         explain: { en: "Right! Second coordinates form A.", ta: "சரி! இரண்டாவது எண்கள் A.", tg: "Super! Second numbers A." },
@@ -508,7 +508,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q2-p2",
         prompt: { en: "2. In B × A = {(7, 1), (8, 1)}, what is set B?", ta: "2. B × A = {(7, 1), (8, 1)} எனில் B என்ன?", tg: "2. B × A = {(7, 1), (8, 1)} na B enna?" },
-        options: ["{1}", "{7, 8}"],
+        options: ["{1}","{7, 8}","∅ (Empty set)","{0}"],
         correct: 1,
         hint: { en: "B is the FIRST set in B × A.", ta: "B × A-ல் B முதல் கணம்.", tg: "B × A-la B first set." },
         explain: { en: "Yes! B = {7, 8}.", ta: "சரி! B = {7, 8}.", tg: "Super! B = {7, 8}." },
@@ -516,7 +516,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q2-p3",
         prompt: { en: "3. If B has 3 items and A has 2 items, how many pairs in B × A?", ta: "3. B-ல் 3, A-ல் 2 உறுப்புகள் எனில் B × A-ல் எத்தனை ஜோடிகள்?", tg: "3. B-la 3, A-la 2 items na B × A-la ethana pairs?" },
-        options: ["5", "6"],
+        options: ["5","6","4","7"],
         correct: 1,
         hint: { en: "3 × 2 = 6.", ta: "3 × 2 = 6.", tg: "3 × 2 = 6." },
         explain: { en: "Spot on! 6 pairs.", ta: "சரி! 6 ஜோடிகள்.", tg: "Super! 6 pairs." },
@@ -546,7 +546,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q3-p1",
         prompt: { en: "1. If B = {4, 5, 6} and C = {5, 6, 7}, what is B ∩ C?", ta: "1. B = {4, 5, 6}, C = {5, 6, 7} எனில் B ∩ C என்ன?", tg: "1. B = {4, 5, 6}, C = {5, 6, 7} na B ∩ C enna?" },
-        options: ["{4, 7}", "{5, 6}"],
+        options: ["{4, 7}","{5, 6}","∅ (Empty set)","{0}"],
         correct: 1,
         hint: { en: "Pick numbers present in BOTH B and C.", ta: "இரண்டிலும் உள்ள எண்கள்.", tg: "Renduthulayum irukura numbers." },
         explain: { en: "Yes! {5, 6}.", ta: "சரி! {5, 6}.", tg: "Super! {5, 6}." },
@@ -554,7 +554,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q3-p2",
         prompt: { en: "2. If B = {4, 5, 6}, how many pairs are in B × B?", ta: "2. B = {4, 5, 6} எனில் B × B-ல் எத்தனை ஜோடிகள்?", tg: "2. B = {4, 5, 6} na B × B-la ethana pairs?" },
-        options: ["6", "9"],
+        options: ["6","9","7","5"],
         correct: 1,
         hint: { en: "3 × 3 = 9.", ta: "3 × 3 = 9.", tg: "3 × 3 = 9." },
         explain: { en: "Right! 9 pairs.", ta: "சரி! 9 ஜோடிகள்.", tg: "Super! 9 pairs." },
@@ -562,7 +562,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q3-p3",
         prompt: { en: "3. Is (4, 5) in C × C when C = {5, 6, 7}?", ta: "3. C = {5, 6, 7} எனில் (4, 5) என்பது C × C-ல் இருக்குமா?", tg: "3. C = {5, 6, 7} na (4, 5) C × C-la irukkumaa?" },
-        options: ["Yes", "No, because 4 is not in C"],
+        options: ["Yes","No, because 4 is not in C","Always true for all sets/values","False, order or condition fails"],
         correct: 1,
         hint: { en: "Check if 4 is in C = {5, 6, 7}.", ta: "4 என்பது C-ல் உள்ளதா?", tg: "4 C-la irukkaa?" },
         explain: { en: "Correct! 4 is not in C, so (4, 5) is NOT in (B × B) ∩ (C × C).", ta: "சரி! 4 C-ல் இல்லை.", tg: "Correct! 4 C-la illa." },
@@ -592,7 +592,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q4-p1",
         prompt: { en: "1. If B = {2, 3, 5} and D = {1, 3, 5}, what is B ∩ D?", ta: "1. B = {2, 3, 5}, D = {1, 3, 5} எனில் B ∩ D என்ன?", tg: "1. B = {2, 3, 5}, D = {1, 3, 5} na B ∩ D enna?" },
-        options: ["{3, 5}", "{1, 2}"],
+        options: ["{3, 5}","{1, 2}","∅ (Empty set)","{0}"],
         correct: 0,
         hint: { en: "Which numbers are in both B and D?", ta: "இரண்டிலும் உள்ள பொது எண்கள்?", tg: "Renduthulayum common-aa irukura numbers?" },
         explain: { en: "Yes! {3, 5}.", ta: "சரி! {3, 5}.", tg: "Super! {3, 5}." },
@@ -600,7 +600,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q4-p2",
         prompt: { en: "2. If A = {1, 2, 3} and C = {3, 4}, what is A ∩ C?", ta: "2. A = {1, 2, 3}, C = {3, 4} எனில் A ∩ C என்ன?", tg: "2. A = {1, 2, 3}, C = {3, 4} na A ∩ C enna?" },
-        options: ["{3}", "{1, 2, 3, 4}"],
+        options: ["{3}","{1, 2, 3, 4}","∅ (Empty set)","{0}"],
         correct: 0,
         hint: { en: "∩ means common in BOTH!", ta: "∩ என்றால் பொதுவானது!", tg: "∩ na common!" },
         explain: { en: "Correct! Only 3 is common.", ta: "சரி! {3}.", tg: "Correct! {3}." },
@@ -608,7 +608,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q4-p3",
         prompt: { en: "3. What is {3} × {3, 5}?", ta: "3. {3} × {3, 5} என்ன?", tg: "3. {3} × {3, 5} enna?" },
-        options: ["{(3, 3), (3, 5)}", "{(3, 5)}"],
+        options: ["{(3, 3), (3, 5)}","{(3, 5)}","{(3, 3), (5, 3)}","∅ (Empty set)"],
         correct: 0,
         hint: { en: "1 × 2 = 2 pairs.", ta: "1 × 2 = 2 ஜோடிகள்.", tg: "1 × 2 = 2 pairs." },
         explain: { en: "Spot on! {(3, 3), (3, 5)}.", ta: "சரி! {(3, 3), (3, 5)}.", tg: "Super! {(3, 3), (3, 5)}." },
@@ -638,7 +638,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q5-p1",
         prompt: { en: "1. Which set is {x ∈ ℕ | 1 < x ≤ 4}?", ta: "1. {x ∈ ℕ | 1 < x ≤ 4} என்பது எது?", tg: "1. {x ∈ ℕ | 1 < x ≤ 4} na endha set?" },
-        options: ["{1, 2, 3}", "{2, 3, 4}"],
+        options: ["{1, 2, 3}","{2, 3, 4}","∅ (Empty set)","{0}"],
         correct: 1,
         hint: { en: "1 < x means bigger than 1; x ≤ 4 includes 4.", ta: "1-ஐ விடப் பெரியது, 4 வரை.", tg: "1-a vida perisu, 4 varaikkum." },
         explain: { en: "Correct! {2, 3, 4}.", ta: "சரி! {2, 3, 4}.", tg: "Super! {2, 3, 4}." },
@@ -646,7 +646,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q5-p2",
         prompt: { en: "2. Which set is {x ∈ 𝕎 | x < 2}?", ta: "2. {x ∈ 𝕎 | x < 2} என்பது எது?", tg: "2. {x ∈ 𝕎 | x < 2} na endha set?" },
-        options: ["{1}", "{0, 1}", "{0, 1, 2}"],
+        options: ["{1}","{0, 1}","{0, 1, 2}","∅ (Empty set)"],
         correct: 1,
         hint: { en: "𝕎 starts at 0, and < 2 stops before 2.", ta: "𝕎 0-ல் தொடங்கும், 2-க்கு முன் நிற்கும்.", tg: "𝕎 0-la start, 2 varaadhu." },
         explain: { en: "Yes! {0, 1}.", ta: "சரி! {0, 1}.", tg: "Super! {0, 1}." },
@@ -654,7 +654,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q5-p3",
         prompt: { en: "3. With B = {2, 3, 4} and C = {3, 5}, what is B ∪ C?", ta: "3. B = {2, 3, 4}, C = {3, 5} எனில் B ∪ C என்ன?", tg: "3. B = {2, 3, 4}, C = {3, 5} na B ∪ C enna?" },
-        options: ["{3}", "{2, 3, 4, 5}"],
+        options: ["{3}","{2, 3, 4, 5}","∅ (Empty set)","{0}"],
         correct: 1,
         hint: { en: "Union (∪) puts ALL items together!", ta: "∪ அனைத்தையும் சேர்க்கும்!", tg: "∪ ellathaiyum serkkum!" },
         explain: { en: "Great! {2, 3, 4, 5}.", ta: "அருமை! {2, 3, 4, 5}.", tg: "Super! {2, 3, 4, 5}." },
@@ -662,7 +662,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q5-p4",
         prompt: { en: "4. With B = {2, 3, 4} and C = {3, 5}, what is B ∩ C?", ta: "4. B = {2, 3, 4}, C = {3, 5} எனில் B ∩ C என்ன?", tg: "4. B = {2, 3, 4}, C = {3, 5} na B ∩ C enna?" },
-        options: ["{3}", "{2, 3, 4, 5}"],
+        options: ["{3}","{2, 3, 4, 5}","∅ (Empty set)","{0}"],
         correct: 0,
         hint: { en: "Intersection (∩) picks ONLY the common item.", ta: "∩ பொதுவானதை மட்டும் எடுக்கும்.", tg: "∩ common-aa irukuradhu mattum." },
         explain: { en: "Spot on! {3}.", ta: "சரி! {3}.", tg: "Super! {3}." },
@@ -692,7 +692,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q6-p1",
         prompt: { en: "1. If B = {2, 3, 5, 7} and C = {2}, what is B - C?", ta: "1. B = {2, 3, 5, 7}, C = {2} எனில் B - C என்ன?", tg: "1. B = {2, 3, 5, 7}, C = {2} na B - C enna?" },
-        options: ["{2}", "{3, 5, 7}"],
+        options: ["{2}","{3, 5, 7}","∅ (Empty set)","{0}"],
         correct: 1,
         hint: { en: "Remove 2 from B!", ta: "B-லிருந்து 2-ஐ நீக்கவும்!", tg: "B-la irundhu 2-a remove pannunga!" },
         explain: { en: "Yes! Removing 2 leaves {3, 5, 7}.", ta: "சரி! 2-ஐ நீக்கினால் {3, 5, 7}.", tg: "Super! {3, 5, 7}." },
@@ -700,7 +700,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q6-p2",
         prompt: { en: "2. What is the ONLY even prime number?", ta: "2. ஒரே இரட்டைப் பகா எண் எது?", tg: "2. OREY even prime number edhu?" },
-        options: ["2", "4"],
+        options: ["2","4","3","1"],
         correct: 0,
         hint: { en: "Every even number after 2 can be divided by 2.", ta: "2 மட்டுமே இரட்டைப் பகா எண்.", tg: "2 mattum dhaan!" },
         explain: { en: "Correct! C = {2}.", ta: "சரி! C = {2}.", tg: "Correct! C = {2}." },
@@ -708,7 +708,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q6-p3",
         prompt: { en: "3. If A = {1, 2, 3, 4, 5, 6, 7} and B = {2, 3, 5, 7}, what is A ∩ B?", ta: "3. A = {1..7}, B = {2, 3, 5, 7} எனில் A ∩ B என்ன?", tg: "3. A = {1..7}, B = {2, 3, 5, 7} na A ∩ B enna?" },
-        options: ["{2, 3, 5, 7}", "{1, 4, 6}"],
+        options: ["{2, 3, 5, 7}","{1, 4, 6}","∅ (Empty set)","{0}"],
         correct: 0,
         hint: { en: "All of B is inside A, so common items = B!", ta: "B-ன் அனைத்து எண்களும் A-வில் உள்ளன!", tg: "B ellame A kulla irukku, so common = B!" },
         explain: { en: "Spot on! A ∩ B = {2, 3, 5, 7}.", ta: "சரி! {2, 3, 5, 7}.", tg: "Super! {2, 3, 5, 7}." },
@@ -747,7 +747,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "ex3-p1",
         prompt: { en: "1. For R to be a relation from A to B, every pair (x, y) must have:", ta: "1. R ஒரு உறவாக இருக்க, (x, y)-ல்:", tg: "1. R oru relation-aa irukka (x, y)-la:" },
-        options: ["x ∈ A and y ∈ B", "x ∈ B and y ∈ A"],
+        options: ["x ∈ A and y ∈ B","x ∈ B and y ∈ A","0","x"],
         correct: 0,
         hint: { en: "From A to B → first from A, second from B!", ta: "A-லிருந்து B-க்கு → முதல் A, இரண்டாவது B!", tg: "From A to B → first A, second B!" },
         explain: { en: "Yes! x ∈ A and y ∈ B.", ta: "சரி! x ∈ A, y ∈ B.", tg: "Super! x ∈ A, y ∈ B." },
@@ -755,7 +755,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "ex3-p2",
         prompt: { en: "2. If A = {3, 4} and B = {1, 7}, is {(3, 1), (4, 12)} a relation from A to B?", ta: "2. A = {3, 4}, B = {1, 7} எனில் {(3, 1), (4, 12)} உறவா?", tg: "2. A = {3, 4}, B = {1, 7} na {(3, 1), (4, 12)} relation-aa?" },
-        options: ["Yes", "No, because 12 ∉ B"],
+        options: ["Yes","No, because 12 ∉ B","Always true for all sets/values","False, order or condition fails"],
         correct: 1,
         hint: { en: "Check if 12 is inside B = {1, 7}.", ta: "12 என்பது B-ல் உள்ளதா?", tg: "12 B-la irukkaa?" },
         explain: { en: "Correct! 12 ∉ B, so it is NOT a relation.", ta: "சரி! 12 ∉ B.", tg: "Correct! 12 ∉ B." },
@@ -763,7 +763,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "ex3-p3",
         prompt: { en: "3. If A = {3, 4} and B = {1, 7}, is {(3, 7), (4, 1)} a relation from A to B?", ta: "3. A = {3, 4}, B = {1, 7} எனில் {(3, 7), (4, 1)} உறவா?", tg: "3. A = {3, 4}, B = {1, 7} na {(3, 7), (4, 1)} relation-aa?" },
-        options: ["Yes, every pair is in A × B", "No"],
+        options: ["Yes, every pair is in A × B","No","Always true for all sets/values","False, order or condition fails"],
         correct: 0,
         hint: { en: "3, 4 ∈ A and 7, 1 ∈ B!", ta: "3, 4 ∈ A மற்றும் 7, 1 ∈ B!", tg: "3, 4 ∈ A and 7, 1 ∈ B!" },
         explain: { en: "Yes! Both pairs belong to A × B.", ta: "சரி! உறவு ஆகும்.", tg: "Super! Yes." },
@@ -771,7 +771,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "ex3-p4",
         prompt: { en: "4. If even ONE pair in R has a number outside A or B, is R still a relation?", ta: "4. ஒரே ஒரு ஜோடியில் மட்டும் தவறான எண் இருந்தால், அது உறவாகுமா?", tg: "4. Ore oru pair-la mattum veliya irukura number irundha, R relation-aa?" },
-        options: ["Yes", "No, ALL pairs must belong to A × B"],
+        options: ["Yes","No, ALL pairs must belong to A × B","Always true for all sets/values","False, order or condition fails"],
         correct: 1,
         hint: { en: "Even one outsider breaks the subset rule!", ta: "அனைத்து ஜோடிகளும் A × B-ல் இருக்க வேண்டும்!", tg: "Ella pairs-um A × B kulla irukkanum!" },
         explain: { en: "Spot on! Every single pair must be in A × B.", ta: "சரி! அனைத்து ஜோடிகளும் இருக்க வேண்டும்.", tg: "Correct!" },
@@ -810,7 +810,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "ex4-p1",
         prompt: { en: "1. In R = {(1, 10), (2, 20), (3, 30)}, what is the Domain?", ta: "1. R = {(1, 10), (2, 20), (3, 30)}-ன் மதிப்பகம் (Domain) என்ன?", tg: "1. R = {(1, 10), (2, 20), (3, 30)}-oda Domain enna?" },
-        options: ["{10, 20, 30}", "{1, 2, 3}"],
+        options: ["{10, 20, 30}","{1, 2, 3}","∅ (Empty set)","{0}"],
         correct: 1,
         hint: { en: "Domain = all FIRST coordinates!", ta: "Domain = முதல் எண்கள்!", tg: "Domain = FIRST numbers!" },
         explain: { en: "Yes! Domain = {1, 2, 3}.", ta: "சரி! {1, 2, 3}.", tg: "Super! {1, 2, 3}." },
@@ -818,7 +818,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "ex4-p2",
         prompt: { en: "2. In R = {(1, 10), (2, 20), (3, 30)}, what is the Range?", ta: "2. R = {(1, 10), (2, 20), (3, 30)}-ன் வீச்சகம் (Range) என்ன?", tg: "2. R = {(1, 10), (2, 20), (3, 30)}-oda Range enna?" },
-        options: ["{10, 20, 30}", "{1, 2, 3}"],
+        options: ["{10, 20, 30}","{1, 2, 3}","∅ (Empty set)","{0}"],
         correct: 0,
         hint: { en: "Range = all SECOND coordinates!", ta: "Range = இரண்டாவது எண்கள்!", tg: "Range = SECOND numbers!" },
         explain: { en: "Correct! Range = {10, 20, 30}.", ta: "சரி! {10, 20, 30}.", tg: "Correct! {10, 20, 30}." },
@@ -826,7 +826,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "ex4-p3",
         prompt: { en: "3. If P = {5, 6, 7, 8} and 8 has NO arrow going out, is 8 in the Domain of R?", ta: "3. P = {5, 6, 7, 8}-ல் 8-க்கு அம்பு இல்லையென்றால், 8 Domain-ல் வருமா?", tg: "3. P = {5, 6, 7, 8}-la 8-ku arrow illana, 8 Domain-la varumaa?" },
-        options: ["Yes", "No, Domain only includes items with arrows"],
+        options: ["Yes","No, Domain only includes items with arrows","Always true for all sets/values","False, order or condition fails"],
         correct: 1,
         hint: { en: "Domain only includes elements that are actually paired in R!", ta: "R-ல் உள்ள ஜோடிகளின் முதல் எண்கள் மட்டுமே Domain!", tg: "R-la pair aana items mattum dhaan Domain!" },
         explain: { en: "Spot on! 8 has no pair in R, so Domain = {5, 6, 7}.", ta: "சரி! Domain = {5, 6, 7}.", tg: "Super! Domain = {5, 6, 7}." },
@@ -834,7 +834,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "ex4-p4",
         prompt: { en: "4. Look at 5 → 3, 6 → 4, 7 → 5. Which rule matches?", ta: "4. 5 → 3, 6 → 4, 7 → 5 என்பதன் விதி எது?", tg: "4. 5 → 3, 6 → 4, 7 → 5 ku enna rule?" },
-        options: ["y = x + 2", "y = x - 2"],
+        options: ["y = x + 2","y = x - 2","0","x"],
         correct: 1,
         hint: { en: "5 - 2 = 3, 6 - 2 = 4.", ta: "5 - 2 = 3.", tg: "5 - 2 = 3." },
         explain: { en: "Yes! y = x - 2.", ta: "சரி! y = x - 2.", tg: "Super! y = x - 2." },
@@ -864,7 +864,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q7-p1",
         prompt: { en: "1. If A = {1, 2, 3, 7}, does -1 belong to A?", ta: "1. A = {1, 2, 3, 7} எனில் -1 என்பது A-ல் உள்ளதா?", tg: "1. A = {1, 2, 3, 7} na, -1 A-la irukkaa?" },
-        options: ["Yes (-1 ∈ A)", "No (-1 ∉ A)"],
+        options: ["Yes (-1 ∈ A)","No (-1 ∉ A)","Always true for all sets/values","False, order or condition fails"],
         correct: 1,
         hint: { en: "Look at {1, 2, 3, 7} — no negative numbers!", ta: "A-ல் குறை எண் இல்லை!", tg: "A-la minus number illa!" },
         explain: { en: "Right! -1 ∉ A.", ta: "சரி! -1 ∉ A.", tg: "Super! -1 ∉ A." },
@@ -872,7 +872,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q7-p2",
         prompt: { en: "2. If B = {3, 0, -1, 7}, does 1 belong to B?", ta: "2. B = {3, 0, -1, 7} எனில் 1 என்பது B-ல் உள்ளதா?", tg: "2. B = {3, 0, -1, 7} na, 1 B-la irukkaa?" },
-        options: ["Yes (1 ∈ B)", "No (1 ∉ B, only -1 is in B)"],
+        options: ["Yes (1 ∈ B)","No (1 ∉ B, only -1 is in B)","Always true for all sets/values","False, order or condition fails"],
         correct: 1,
         hint: { en: "Careful: -1 is in B, NOT +1!", ta: "B-ல் -1 உள்ளது, +1 இல்லை!", tg: "B-la -1 dhaan irukku, +1 illa!" },
         explain: { en: "Correct! 1 ∉ B.", ta: "சரி! 1 ∉ B.", tg: "Correct! 1 ∉ B." },
@@ -880,7 +880,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q7-p3",
         prompt: { en: "3. Is (0, 3) a valid pair from A = {1, 2, 3, 7} to B = {3, 0, -1, 7}?", ta: "3. (0, 3) என்பது A-லிருந்து B-க்கு சரியான ஜோடியா?", tg: "3. (0, 3) A to B relation-la varumaa?" },
-        options: ["Yes", "No, because 0 ∉ A"],
+        options: ["Yes","No, because 0 ∉ A","Always true for all sets/values","False, order or condition fails"],
         correct: 1,
         hint: { en: "0 is in B, NOT in A! First number must be in A.", ta: "0 என்பது A-ல் இல்லை!", tg: "0 A-la illa!" },
         explain: { en: "Spot on! 0 ∉ A.", ta: "சரி! 0 ∉ A.", tg: "Super! 0 ∉ A." },
@@ -910,7 +910,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q8-p1",
         prompt: { en: "1. What is 5²?", ta: "1. 5² எவ்வளவு?", tg: "1. 5² enna?" },
-        options: ["10", "25"],
+        options: ["10","25","11","9"],
         correct: 1,
         hint: { en: "5 × 5 = 25.", ta: "5 × 5 = 25.", tg: "5 × 5 = 25." },
         explain: { en: "Yes! 25 ≤ 45, so (5, 25) is in R.", ta: "சரி! (5, 25) உண்டு.", tg: "Super! (5, 25) undu." },
@@ -918,7 +918,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q8-p2",
         prompt: { en: "2. Is 7² inside A = {1, 2, ..., 45}?", ta: "2. 7² என்பது {1..45}-க்குள் வருமா?", tg: "2. 7² {1..45} kulla varumaa?" },
-        options: ["Yes (49 ≤ 45)", "No (7² = 49 > 45)"],
+        options: ["Yes (49 ≤ 45)","No (7² = 49 > 45)","Always true for all sets/values","False, order or condition fails"],
         correct: 1,
         hint: { en: "7 × 7 = 49, which is bigger than 45.", ta: "7 × 7 = 49 > 45.", tg: "7 × 7 = 49 > 45." },
         explain: { en: "Right! So we stop at 6.", ta: "சரி! 6 உடன் நிறுத்த வேண்டும்.", tg: "Correct! 6 varaikkum dhaan." },
@@ -926,7 +926,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q8-p3",
         prompt: { en: "3. In (x, x²), which values form the Range?", ta: "3. (x, x²)-ல் வீச்சகம் (Range) எது?", tg: "3. (x, x²)-la Range edhu?" },
-        options: ["{1, 2, 3, 4, 5, 6}", "{1, 4, 9, 16, 25, 36}"],
+        options: ["{1, 2, 3, 4, 5, 6}","{1, 4, 9, 16, 25, 36}","∅ (Empty set)","{0}"],
         correct: 1,
         hint: { en: "Range = the SECOND numbers (the squares!).", ta: "Range = இரண்டாவது எண்கள் (வர்க்கங்கள்!).", tg: "Range = SECOND numbers (squares!)." },
         explain: { en: "Spot on! Range = {1, 4, 9, 16, 25, 36}.", ta: "சரி! {1, 4, 9, 16, 25, 36}.", tg: "Super! {1, 4, 9, 16, 25, 36}." },
@@ -956,7 +956,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q9-p1",
         prompt: { en: "1. If y = x + 3 and x = 0, what is y?", ta: "1. y = x + 3 மற்றும் x = 0 எனில் y என்ன?", tg: "1. y = x + 3 & x = 0 na y enna?" },
-        options: ["0", "3"],
+        options: ["0","3","1","-1"],
         correct: 1,
         hint: { en: "0 + 3 = 3.", ta: "0 + 3 = 3.", tg: "0 + 3 = 3." },
         explain: { en: "Yes! y = 3.", ta: "சரி! y = 3.", tg: "Super! y = 3." },
@@ -964,7 +964,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q9-p2",
         prompt: { en: "2. If y = x + 3 and x = 4, what is y?", ta: "2. y = x + 3 மற்றும் x = 4 எனில் y என்ன?", tg: "2. y = x + 3 & x = 4 na y enna?" },
-        options: ["7", "12"],
+        options: ["7","12","8","6"],
         correct: 0,
         hint: { en: "4 + 3 = 7.", ta: "4 + 3 = 7.", tg: "4 + 3 = 7." },
         explain: { en: "Right! y = 7.", ta: "சரி! y = 7.", tg: "Correct! y = 7." },
@@ -972,7 +972,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q9-p3",
         prompt: { en: "3. Which set is the Domain in {(x, y) | y = x + 3, x ∈ {0, 1, 2, 3, 4, 5}}?", ta: "3. இதில் மதிப்பகம் (Domain) எது?", tg: "3. Idhula Domain edhu?" },
-        options: ["{0, 1, 2, 3, 4, 5}", "{3, 4, 5, 6, 7, 8}"],
+        options: ["{0, 1, 2, 3, 4, 5}","{3, 4, 5, 6, 7, 8}","∅ (Empty set)","{0}"],
         correct: 0,
         hint: { en: "Domain is the set of all x values!", ta: "Domain = x மதிப்புகள்!", tg: "Domain = x values!" },
         explain: { en: "Spot on! Domain = {0, 1, 2, 3, 4, 5}.", ta: "சரி! {0, 1, 2, 3, 4, 5}.", tg: "Super! {0, 1, 2, 3, 4, 5}." },
@@ -1011,7 +1011,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q10-p1",
         prompt: { en: "1. In x = 2y, if y = 2, what is x?", ta: "1. x = 2y-ல் y = 2 எனில் x என்ன?", tg: "1. x = 2y-la y = 2 na x enna?" },
-        options: ["2", "4"],
+        options: ["2","4","3","1"],
         correct: 1,
         hint: { en: "2 × 2 = 4.", ta: "2 × 2 = 4.", tg: "2 × 2 = 4." },
         explain: { en: "Yes! (4, 2) is a valid pair.", ta: "சரி! (4, 2).", tg: "Super! (4, 2)." },
@@ -1019,7 +1019,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q10-p2",
         prompt: { en: "2. In x = 2y with x ∈ {2, 3, 4, 5}, if y = 3, is x = 6 allowed?", ta: "2. x ∈ {2, 3, 4, 5} எனில் x = 6 சேர்க்கலாமா?", tg: "2. x ∈ {2, 3, 4, 5} na x = 6 varumaa?" },
-        options: ["Yes", "No, 6 is not in {2, 3, 4, 5}"],
+        options: ["Yes","No, 6 is not in {2, 3, 4, 5}","Always true for all sets/values","False, order or condition fails"],
         correct: 1,
         hint: { en: "Check if 6 is in {2, 3, 4, 5}.", ta: "6 என்பது {2, 3, 4, 5}-ல் உள்ளதா?", tg: "6 {2, 3, 4, 5}-la irukkaa?" },
         explain: { en: "Right! Only (2, 1) and (4, 2) work.", ta: "சரி! (2, 1), (4, 2) மட்டுமே.", tg: "Correct! (2, 1) & (4, 2) mattum." },
@@ -1027,7 +1027,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q10-p3",
         prompt: { en: "3. For y = x + 3 with y < 10, if x = 7, is y = 10 allowed?", ta: "3. y < 10 எனில் y = 10 சேர்க்கலாமா?", tg: "3. y < 10 na y = 10 varumaa?" },
-        options: ["Yes", "No, 10 is not less than 10"],
+        options: ["Yes","No, 10 is not less than 10","Always true for all sets/values","False, order or condition fails"],
         correct: 1,
         hint: { en: "< 10 means 1 to 9 only.", ta: "< 10 என்றால் 9 வரை மட்டுமே.", tg: "< 10 na 9 varaikkum mattum." },
         explain: { en: "Spot on! Stop at x = 6 (y = 9).", ta: "சரி! x = 6 (y = 9) உடன் நிறுத்தவும்.", tg: "Super! Stop at x = 6." },
@@ -1057,7 +1057,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q11-p1",
         prompt: { en: "1. If xRy means 'x is the salary of y', which comes FIRST in (x, y)?", ta: "1. xRy என்றால் 'x என்பது y-ன் சம்பளம்'. (x, y)-ல் முதலில் வருவது எது?", tg: "1. xRy na 'x is salary of y'. (x, y)-la FIRST varradhu edhu?" },
-        options: ["Employee (A₁)", "Salary (10000)"],
+        options: ["Employee (A₁)","Salary (10000)","None of the above","All of the above"],
         correct: 1,
         hint: { en: "x comes first, and x is the salary!", ta: "x = சம்பளம் முதலில் வரும்!", tg: "x = salary FIRST varum!" },
         explain: { en: "Yes! (10000, A₁).", ta: "சரி! (10000, A₁).", tg: "Super! (10000, A₁)." },
@@ -1065,7 +1065,7 @@ export const CHAPTER1_PREREQUISITES = {
       {
         id: "q11-p2",
         prompt: { en: "2. If there are 5 Assistants (A₁–A₅), 4 Clerks (C₁–C₄), 3 Managers (M₁–M₃), and 2 Executives (E₁–E₂), total pairs =", ta: "2. 5 + 4 + 3 + 2 = மொத்தம் எத்தனை ஜோடிகள்?", tg: "2. 5 + 4 + 3 + 2 = motham ethana pairs?" },
-        options: ["12", "14"],
+        options: ["12","14","13","11"],
         correct: 1,
         hint: { en: "5 + 4 + 3 + 2 = 14.", ta: "5 + 4 + 3 + 2 = 14.", tg: "5 + 4 + 3 + 2 = 14." },
         explain: { en: "Right! 14 ordered pairs in R.", ta: "சரி! 14 ஜோடிகள்.", tg: "Super! 14 pairs." },
@@ -1348,16 +1348,34 @@ export function Chapter1Prerequisites({
                   </div>
 
                   {!isSolved && wrongForQ.length > 0 && (
-                    <p className="text-xs font-bold text-rose-700">
-                      {isTa ? "குறிப்பு: " : isTg ? "Hint: " : "Hint: "}
-                      {pick(q.hint)}
-                    </p>
+                    <div className="rounded-xl bg-rose-50 border border-rose-200 p-3 space-y-1">
+                      <p className="text-xs font-black text-rose-800">
+                        {isTa
+                          ? `ஏன் "${q.options[wrongForQ[wrongForQ.length - 1]]}" சரியல்ல?`
+                          : isTg
+                          ? `Yen "${q.options[wrongForQ[wrongForQ.length - 1]]}" correct illa?`
+                          : `Why "${q.options[wrongForQ[wrongForQ.length - 1]]}" isn't right:`}
+                      </p>
+                      <p className="text-xs font-semibold text-rose-700">
+                        {pick(q.hint)}
+                      </p>
+                    </div>
                   )}
 
                   {isSolved && (
-                    <p className="text-xs font-bold text-emerald-800">
-                      {pick(q.explain)}
-                    </p>
+                    <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 space-y-1">
+                      <p className="text-xs font-black text-emerald-900">
+                        {isTa
+                          ? "விரிவான விளக்கம்:"
+                          : isTg
+                          ? "Detailed Explanation:"
+                          : "Detailed Explanation:"}
+                      </p>
+                      <p className="text-xs font-semibold text-emerald-800">
+                        {pick(q.explain)}{" "}
+                        {q.hint ? `(${pick(q.hint)})` : ""}
+                      </p>
+                    </div>
                   )}
                 </div>
               );

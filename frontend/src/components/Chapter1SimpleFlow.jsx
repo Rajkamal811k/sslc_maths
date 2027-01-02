@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,7 +10,7 @@ import {
   Lightbulb,
   Sparkles,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { FormulaPlayground } from "./FormulaPlayground";
 import {
   CHAPTER1_PREREQUISITES,
@@ -75,17 +75,56 @@ export function Chapter1SimpleFlow({
   lang = "en",
 }) {
   const isTg = lang === "tg";
-  const [openTopic, setOpenTopic] = useState("1.1");
-  const [selectedKey, setSelectedKey] = useState("example-0");
-  const [stepNum, setStepNum] = useState(
-    CHAPTER1_PREREQUISITES["example-0"] ? 0 : 1
-  ); // 0: Prerequisites, 1: See Question, 2: Watch Steps, 3: You Try
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const findTopicForKey = (key) => {
+    const [k, raw] = (key || "").split("-");
+    const n = Number(raw);
+    const found = CH1_TOPICS.find((t) =>
+      k === "example" ? t.exampleIndices.includes(n) : t.exerciseIndices.includes(n)
+    );
+    return found ? found.id : "1.1";
+  };
+
+  const initialSum = searchParams.get("sum") || "example-0";
+  const initialTopic = searchParams.get("topic") || findTopicForKey(initialSum);
+  const rawStep = searchParams.get("step");
+  const initialStep =
+    rawStep !== null && !Number.isNaN(Number(rawStep))
+      ? Number(rawStep)
+      : CHAPTER1_PREREQUISITES[initialSum]
+      ? 0
+      : 1;
+
+  const [openTopic, setOpenTopic] = useState(initialTopic);
+  const [selectedKey, setSelectedKey] = useState(initialSum);
+  const [stepNum, setStepNumState] = useState(initialStep); // 0: Prerequisites, 1: See Question, 2: Watch Steps, 3: You Try, 4: Reflection
   const [revealedSteps, setRevealedSteps] = useState(1);
   const [wrongIndices, setWrongIndices] = useState([]);
   const [shakeIdx, setShakeIdx] = useState(null);
   const [tryDone, setTryDone] = useState(false);
   const [showHelpers, setShowHelpers] = useState(false);
   const [showStep2Hint, setShowStep2Hint] = useState(false);
+
+  const syncUrl = (nextTopic, nextSum, nextStep) => {
+    setSearchParams(
+      { topic: nextTopic, sum: nextSum, step: String(nextStep) },
+      { replace: true }
+    );
+  };
+
+  // Ensure initial URL has topic/sum/step so browser Back from /symbols returns here
+  useEffect(() => {
+    if (!searchParams.get("sum") || !searchParams.get("topic")) {
+      syncUrl(openTopic, selectedKey, stepNum);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const setStepNum = (nextStep) => {
+    setStepNumState(nextStep);
+    syncUrl(openTopic, selectedKey, nextStep);
+  };
 
   const [kind, rawIdx] = selectedKey.split("-");
   const idx = Number(rawIdx) || 0;
@@ -95,8 +134,12 @@ export function Chapter1SimpleFlow({
   const hasReflection = Boolean(CHAPTER1_REFLECTIONS[selectedKey]);
 
   const selectProblem = (key) => {
+    const nextTopic = findTopicForKey(key);
+    const nextStep = CHAPTER1_PREREQUISITES[key] ? 0 : 1;
+    setOpenTopic(nextTopic);
     setSelectedKey(key);
-    setStepNum(CHAPTER1_PREREQUISITES[key] ? 0 : 1);
+    setStepNumState(nextStep);
+    syncUrl(nextTopic, key, nextStep);
     setRevealedSteps(1);
     setWrongIndices([]);
     setShakeIdx(null);
@@ -278,7 +321,11 @@ export function Chapter1SimpleFlow({
                 <div key={topic.id}>
                   <button
                     type="button"
-                    onClick={() => setOpenTopic(isOpen ? "" : topic.id)}
+                    onClick={() => {
+                      const next = isOpen ? "" : topic.id;
+                      setOpenTopic(next);
+                      if (next) syncUrl(next, selectedKey, stepNum);
+                    }}
                     className="w-full flex items-center justify-between px-4 py-3 bg-[#FFFDF5] hover:bg-[#FFE596]/40 text-left transition"
                   >
                     <span className="flex items-center gap-2 text-xs sm:text-sm font-black text-[#141D3D]">
@@ -728,28 +775,39 @@ export function Chapter1SimpleFlow({
                   </div>
 
                   {wrongIndices.length > 0 && !tryDone && (
-                    <p className="text-xs font-bold text-rose-700">
-                      {isTa
-                        ? "அடடா! சரியான பதில் இல்லை — மீண்டும் முயற்சி செய்யுங்கள்!"
-                        : isTg
-                        ? "Ayyo! Wrong answer — marubadiyum try pannunga!"
-                        : "Oops! Not quite right—try again!"}
-                    </p>
+                    <div className="rounded-xl bg-rose-50 border border-rose-200 p-3.5 space-y-1">
+                      <p className="text-xs font-black text-rose-800">
+                        {isTa
+                          ? "அடடா! அந்தத் தேர்வு சரியல்ல — ஏன் எனப் பாருங்கள்:"
+                          : isTg
+                          ? "Ayyo! Andha choice correct illa — Hint paarunga:"
+                          : "Not quite! Here is why to re-check:"}
+                      </p>
+                      <p className="text-xs font-semibold text-rose-700">
+                        {hintText ||
+                          concept.simple_english ||
+                          (isTa
+                            ? "படிப்படியான தீர்வில் உள்ள விதியைப் பயன்படுத்தி மீண்டும் முயற்சி செய்யுங்கள்!"
+                            : isTg
+                            ? "Step 2-la irukura steps-a paathu marubadiyum try pannunga!"
+                            : "Re-check the formula and steps from Step 2, then try another option!")}
+                      </p>
+                    </div>
                   )}
 
                   {tryDone && (
                     <div className="rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-4 space-y-2 text-sm font-bold text-emerald-900">
-                      <p>
+                      <p className="font-black">
                         {isTa
-                          ? "அருமை! தேர்ச்சி பெற்றீர்கள்!"
+                          ? "அருமை! விரிவான விளக்கம்:"
                           : isTg
-                          ? "Super! Correct-aa pottutinga!"
-                          : "Awesome! Mastered!"}{" "}
-                        {tryData.solution}
+                          ? "Super! Detailed Explanation:"
+                          : "Awesome! Detailed Explanation:"}
                       </p>
+                      <p className="font-semibold">{tryData.solution}</p>
                       {currentItem.reflection?.key_lesson && (
                         <p className="text-xs text-emerald-800">
-                          {isTa ? "நினைவில் கொள்ள:" : "Remember:"}{" "}
+                          {isTa ? "நினைவில் கொள்ள:" : isTg ? "Remember:" : "Remember:"}{" "}
                           {currentItem.reflection.key_lesson}
                         </p>
                       )}

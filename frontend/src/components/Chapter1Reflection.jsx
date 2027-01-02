@@ -45,11 +45,7 @@ export const CHAPTER1_REFLECTIONS = {
           ta: "2. P × Q ≠ Q × P ஏன்?",
           tg: "2. P × Q um Q × P um yen equal illa?",
         },
-        options: [
-          "They have different number of pairs",
-          "Because (7, 9) ≠ (9, 7) — order matters",
-          "Because 7 + 9 ≠ 10",
-        ],
+        options: ["They have different number of pairs","Because (7, 9) ≠ (9, 7) — order matters","Because 7 + 9 ≠ 10","∅ (Empty set)"],
         correct: 1,
         hint: {
           en: "Compare (7, 9) and (9, 7).",
@@ -91,11 +87,7 @@ export const CHAPTER1_REFLECTIONS = {
           ta: "4. எந்த A, B கணங்களுக்கும் எப்போதும் சரியான கூற்று எது?",
           tg: "4. Endha sets A, B-kum EPPODHUME true aagura statement edhu?",
         },
-        options: [
-          "A × B = B × A",
-          "n(A × B) = n(B × A)",
-          "n(A × B) = n(A) + n(B)",
-        ],
+        options: ["A × B = B × A","n(A × B) = n(B × A)","n(A × B) = n(A) + n(B)","None of the above"],
         correct: 1,
         hint: {
           en: "The pairs may look different, but the COUNT of pairs is always the same!",
@@ -130,7 +122,7 @@ export const CHAPTER1_REFLECTIONS = {
           ta: "1. A × B = {(10, 1), (10, 2), (20, 1), (20, 2)} எனில் A என்ன?",
           tg: "1. A × B = {(10, 1), (10, 2), (20, 1), (20, 2)} na, A enna?",
         },
-        options: ["{1, 2}", "{10, 20}", "{10, 1}"],
+        options: ["{1, 2}","{10, 20}","{10, 1}","∅ (Empty set)"],
         correct: 1,
         hint: { en: "Take all unique FIRST numbers.", ta: "முதல் எண்களை மட்டும் எடுக்கவும்.", tg: "FIRST numbers mattum edunga." },
         explain: { en: "Yes! A = {10, 20}.", ta: "சரி! A = {10, 20}.", tg: "Super! A = {10, 20}." },
@@ -143,7 +135,7 @@ export const CHAPTER1_REFLECTIONS = {
           ta: "2. அதே A × B-லிருந்து B என்ன?",
           tg: "2. Adhe A × B-la irundhu B enna?",
         },
-        options: ["{1, 2}", "{10, 20}", "{2, 20}"],
+        options: ["{1, 2}","{10, 20}","{2, 20}","∅ (Empty set)"],
         correct: 0,
         hint: { en: "Take all unique SECOND numbers.", ta: "இரண்டாவது எண்களை மட்டும் எடுக்கவும்.", tg: "SECOND numbers mattum edunga." },
         explain: { en: "Correct! B = {1, 2}.", ta: "சரி! B = {1, 2}.", tg: "Correct! B = {1, 2}." },
@@ -156,7 +148,7 @@ export const CHAPTER1_REFLECTIONS = {
           ta: "3. இரண்டாவது எண்கள் 7, 7, 7 எனில் n(B) எவ்வளவு?",
           tg: "3. Second numbers 7, 7, 7 na, n(B) enna?",
         },
-        options: ["3", "1", "7"],
+        options: ["3","1","7","4"],
         correct: 1,
         hint: { en: "B = {7} has only 1 unique item!", ta: "B = {7}-ல் 1 உறுப்பு மட்டுமே உள்ளது!", tg: "B = {7}-la 1 item mattum dhaan!" },
         explain: { en: "Nice! Repeated items count only once, so n(B) = 1.", ta: "அருமை! n(B) = 1.", tg: "Super! n(B) = 1." },
@@ -183,7 +175,7 @@ export const CHAPTER1_REFLECTIONS = {
           ta: "1. {x ∈ 𝕎 | x ≤ 2} என்பது எது?",
           tg: "1. {x ∈ 𝕎 | x ≤ 2} na enna?",
         },
-        options: ["{1, 2}", "{0, 1, 2}", "{0, 1}"],
+        options: ["{1, 2}","{0, 1, 2}","{0, 1}","∅ (Empty set)"],
         correct: 1,
         hint: { en: "𝕎 starts at 0, and ≤ 2 includes 2.", ta: "𝕎 0-ல் தொடங்கும், ≤ 2 என்றால் 2 உண்டு.", tg: "𝕎 0-la start, ≤ 2 na 2-um varum." },
         explain: { en: "Yes! {0, 1, 2}.", ta: "சரி! {0, 1, 2}.", tg: "Super! {0, 1, 2}." },
@@ -196,7 +188,7 @@ export const CHAPTER1_REFLECTIONS = {
           ta: "2. X = {4, 5}, Y = {5, 6, 7} எனில் X ∪ Y என்ன?",
           tg: "2. X = {4, 5}, Y = {5, 6, 7} na X ∪ Y enna?",
         },
-        options: ["{5}", "{4, 5, 6, 7}", "{4, 6, 7}"],
+        options: ["{5}","{4, 5, 6, 7}","{4, 6, 7}","∅ (Empty set)"],
         correct: 1,
         hint: { en: "Union (∪) combines ALL items from both sets!", ta: "சேர்ப்பு (∪) இரண்டையும் ஒன்றாகச் சேர்க்கும்!", tg: "Union (∪) renduthulayum irukura ella items-aiyum serkkum!" },
         explain: { en: "Great! {4, 5, 6, 7}.", ta: "அருமை! {4, 5, 6, 7}.", tg: "Super! {4, 5, 6, 7}." },
@@ -209,7 +201,7 @@ export const CHAPTER1_REFLECTIONS = {
           ta: "3. X = {4, 5}, Y = {5, 6, 7} எனில் X ∩ Y என்ன?",
           tg: "3. X = {4, 5}, Y = {5, 6, 7} na X ∩ Y enna?",
         },
-        options: ["{5}", "{4, 5, 6, 7}", "∅"],
+        options: ["{5}","{4, 5, 6, 7}","∅","∅ (Empty set)"],
         correct: 0,
         hint: { en: "Intersection (∩) picks ONLY what is common in both.", ta: "வெட்டு (∩) பொதுவானதை மட்டும் எடுக்கும்.", tg: "Intersection (∩) common-aa irukuradhu mattum edukum." },
         explain: { en: "Spot on! Only 5 is common.", ta: "சரி! 5 மட்டுமே பொதுவானது.", tg: "Correct! 5 mattum common." },
@@ -222,7 +214,7 @@ export const CHAPTER1_REFLECTIONS = {
           ta: "4. A × (B ∪ C) எப்போதும் எதற்குச் சமம்?",
           tg: "4. A × (B ∪ C) eppodhume edhukku equal?",
         },
-        options: ["(A × B) ∩ (A × C)", "(A × B) ∪ (A × C)", "A ∪ (B × C)"],
+        options: ["(A × B) ∩ (A × C)","(A × B) ∪ (A × C)","A ∪ (B × C)","None of the above"],
         correct: 1,
         hint: { en: "Union stays Union when A × distributes inside!", ta: "∪ உள்ளே செல்லும்போது ∪ ஆகவே இருக்கும்!", tg: "∪ ulla pogumbodhu ∪-aave irukkum!" },
         explain: { en: "Nailed it! (A × B) ∪ (A × C).", ta: "சூப்பர்! (A × B) ∪ (A × C).", tg: "Kalakkitinga! (A × B) ∪ (A × C)." },
@@ -237,7 +229,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q0-1",
         conceptTag: "Empty Set ∅",
         prompt: { en: "1. If P = {10, 20, 30} and Q = ∅, what is Q × P?", ta: "1. P = {10, 20, 30}, Q = ∅ எனில் Q × P என்ன?", tg: "1. P = {10, 20, 30}, Q = ∅ na Q × P enna?" },
-        options: ["∅", "{10, 20, 30}", "{(0, 10)}"],
+        options: ["∅","{10, 20, 30}","{(0, 10)}","∅ (Empty set)"],
         correct: 0,
         hint: { en: "Empty × anything = ∅!", ta: "∅ × எதுவும் = ∅!", tg: "∅ × edhuvum = ∅!" },
         explain: { en: "Yes! Q × P = ∅.", ta: "சரி! Q × P = ∅.", tg: "Super! Q × P = ∅." },
@@ -246,7 +238,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q0-2",
         conceptTag: "A × A",
         prompt: { en: "2. If A = {-1, 2}, how many pairs are in A × A?", ta: "2. A = {-1, 2} எனில் A × A-ல் எத்தனை ஜோடிகள்?", tg: "2. A = {-1, 2} na A × A-la ethana pairs?" },
-        options: ["2", "4", "1"],
+        options: ["2","4","1","3"],
         correct: 1,
         hint: { en: "2 × 2 = 4.", ta: "2 × 2 = 4.", tg: "2 × 2 = 4." },
         explain: { en: "Correct! 4 pairs: {(-1,-1), (-1,2), (2,-1), (2,2)}.", ta: "சரி! 4 ஜோடிகள்.", tg: "Correct! 4 pairs." },
@@ -255,7 +247,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q0-3",
         conceptTag: "n(A × B)",
         prompt: { en: "3. If A has 3 items and B has 4 items, what is n(B × A)?", ta: "3. A-ல் 3, B-ல் 4 உறுப்புகள் எனில் n(B × A) என்ன?", tg: "3. A-la 3, B-la 4 items na n(B × A) enna?" },
-        options: ["7", "12", "1"],
+        options: ["7","12","1","8"],
         correct: 1,
         hint: { en: "4 × 3 = 12.", ta: "4 × 3 = 12.", tg: "4 × 3 = 12." },
         explain: { en: "Spot on! 12 pairs.", ta: "சரி! 12 ஜோடிகள்.", tg: "Super! 12 pairs." },
@@ -270,7 +262,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q1-1",
         conceptTag: "Primes",
         prompt: { en: "1. What is {x | x is a prime number less than 6}?", ta: "1. 6-க்குக் குறைவான பகா எண்கள் எவை?", tg: "1. 6-ku kuraivaana prime numbers edhu?" },
-        options: ["{1, 2, 3, 5}", "{2, 3, 5}", "{2, 4}"],
+        options: ["{1, 2, 3, 5}","{2, 3, 5}","{2, 4}","∅ (Empty set)"],
         correct: 1,
         hint: { en: "Remember: 1 is NOT prime!", ta: "1 பகா எண் அல்ல!", tg: "1 prime number illa!" },
         explain: { en: "Yes! {2, 3, 5}.", ta: "சரி! {2, 3, 5}.", tg: "Super! {2, 3, 5}." },
@@ -279,7 +271,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q1-2",
         conceptTag: "Count",
         prompt: { en: "2. If A = {10, 20} and B = {2, 3, 5}, what is n(A × B)?", ta: "2. A = {10, 20}, B = {2, 3, 5} எனில் n(A × B) என்ன?", tg: "2. A = {10, 20}, B = {2, 3, 5} na n(A × B) enna?" },
-        options: ["5", "6", "3"],
+        options: ["5","6","3","4"],
         correct: 1,
         hint: { en: "2 × 3 = 6.", ta: "2 × 3 = 6.", tg: "2 × 3 = 6." },
         explain: { en: "Right! 6 pairs.", ta: "சரி! 6 ஜோடிகள்.", tg: "Super! 6 pairs." },
@@ -288,7 +280,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q1-3",
         conceptTag: "B × A",
         prompt: { en: "3. Which pair belongs to B × A when A = {10, 20} and B = {2, 3, 5}?", ta: "3. B × A-ல் வரும் ஜோடி எது?", tg: "3. B × A-la varra pair edhu?" },
-        options: ["(10, 2)", "(2, 10)", "(2, 3)"],
+        options: ["(10, 2)","(2, 10)","(2, 3)","∅ (Empty set)"],
         correct: 1,
         hint: { en: "In B × A, B comes FIRST and A comes SECOND.", ta: "B × A-ல் B முதலில் வரும்.", tg: "B × A-la B FIRST varum." },
         explain: { en: "Yes! (2, 10) has 2 from B and 10 from A.", ta: "சரி! (2, 10).", tg: "Correct! (2, 10)." },
@@ -303,7 +295,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q2-1",
         conceptTag: "B × A",
         prompt: { en: "1. If B × A = {(5, 1), (5, 2), (6, 1), (6, 2)}, what is B?", ta: "1. B × A = {(5, 1), (5, 2), (6, 1), (6, 2)} எனில் B என்ன?", tg: "1. B × A = {(5, 1), (5, 2), (6, 1), (6, 2)} na B enna?" },
-        options: ["{1, 2}", "{5, 6}"],
+        options: ["{1, 2}","{5, 6}","∅ (Empty set)","{0}"],
         correct: 1,
         hint: { en: "In B × A, B is the FIRST coordinate!", ta: "B × A-ல் முதல் எண் B!", tg: "B × A-la FIRST number B!" },
         explain: { en: "Yes! B = {5, 6}.", ta: "சரி! B = {5, 6}.", tg: "Super! B = {5, 6}." },
@@ -312,7 +304,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q2-2",
         conceptTag: "B × A",
         prompt: { en: "2. From the same B × A, what is A?", ta: "2. அதே B × A-லிருந்து A என்ன?", tg: "2. Adhe B × A-la irundhu A enna?" },
-        options: ["{1, 2}", "{5, 6}"],
+        options: ["{1, 2}","{5, 6}","∅ (Empty set)","{0}"],
         correct: 0,
         hint: { en: "A is the SECOND coordinate in B × A.", ta: "இரண்டாவது எண் A.", tg: "SECOND number A." },
         explain: { en: "Right! A = {1, 2}.", ta: "சரி! A = {1, 2}.", tg: "Super! A = {1, 2}." },
@@ -327,7 +319,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q3-1",
         conceptTag: "∩",
         prompt: { en: "1. If B = {1, 2, 3} and C = {2, 3, 4}, what is B ∩ C?", ta: "1. B = {1, 2, 3}, C = {2, 3, 4} எனில் B ∩ C என்ன?", tg: "1. B = {1, 2, 3}, C = {2, 3, 4} na B ∩ C enna?" },
-        options: ["{1, 4}", "{2, 3}", "{1, 2, 3, 4}"],
+        options: ["{1, 4}","{2, 3}","{1, 2, 3, 4}","∅ (Empty set)"],
         correct: 1,
         hint: { en: "Common items in B and C.", ta: "பொதுவான எண்கள்.", tg: "Common items." },
         explain: { en: "Yes! {2, 3}.", ta: "சரி! {2, 3}.", tg: "Super! {2, 3}." },
@@ -336,7 +328,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q3-2",
         conceptTag: "Pairs Count",
         prompt: { en: "2. How many pairs are in (B × B) ∩ (C × C) when B ∩ C = {2, 3}?", ta: "2. (B × B) ∩ (C × C)-ல் எத்தனை ஜோடிகள்?", tg: "2. (B × B) ∩ (C × C)-la ethana pairs?" },
-        options: ["2", "4", "9"],
+        options: ["2","4","9","3"],
         correct: 1,
         hint: { en: "It equals (B ∩ C) × (B ∩ C) → 2 × 2.", ta: "2 × 2 = 4.", tg: "2 × 2 = 4." },
         explain: { en: "Correct! 4 pairs.", ta: "சரி! 4 ஜோடிகள்.", tg: "Correct! 4 pairs." },
@@ -351,7 +343,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q4-1",
         conceptTag: "Disjoint ∩",
         prompt: { en: "1. If P = {1, 2} and R = {8, 9} (no common items), what is P ∩ R?", ta: "1. P = {1, 2}, R = {8, 9} எனில் P ∩ R என்ன?", tg: "1. P = {1, 2}, R = {8, 9} na P ∩ R enna?" },
-        options: ["{1, 2, 8, 9}", "∅"],
+        options: ["{1, 2, 8, 9}","∅","∅ (Empty set)","{0}"],
         correct: 1,
         hint: { en: "Nothing is common!", ta: "பொதுவான எண் எதுவுமில்லை!", tg: "Edhuvume common illa!" },
         explain: { en: "Yes! P ∩ R = ∅.", ta: "சரி! ∅.", tg: "Super! ∅." },
@@ -360,7 +352,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q4-2",
         conceptTag: "Product",
         prompt: { en: "2. If A ∩ C = {7} and B ∩ D = {8, 9}, what is (A ∩ C) × (B ∩ D)?", ta: "2. A ∩ C = {7}, B ∩ D = {8, 9} எனில் (A ∩ C) × (B ∩ D) என்ன?", tg: "2. A ∩ C = {7}, B ∩ D = {8, 9} na (A ∩ C) × (B ∩ D) enna?" },
-        options: ["{(7, 8), (7, 9)}", "{(8, 7), (9, 7)}"],
+        options: ["{(7, 8), (7, 9)}","{(8, 7), (9, 7)}","∅ (Empty set)","{(0, 0)}"],
         correct: 0,
         hint: { en: "7 comes first!", ta: "7 முதலில் வரும்!", tg: "7 FIRST varum!" },
         explain: { en: "Correct! {(7, 8), (7, 9)}.", ta: "சரி! {(7, 8), (7, 9)}.", tg: "Correct! {(7, 8), (7, 9)}." },
@@ -375,7 +367,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q5-1",
         conceptTag: "< vs ≤",
         prompt: { en: "1. List {x ∈ ℕ | 2 ≤ x < 5}:", ta: "1. {x ∈ ℕ | 2 ≤ x < 5} என்பது எது?", tg: "1. {x ∈ ℕ | 2 ≤ x < 5} na enna?" },
-        options: ["{2, 3, 4}", "{3, 4, 5}", "{2, 3, 4, 5}"],
+        options: ["{2, 3, 4}","{3, 4, 5}","{2, 3, 4, 5}","∅ (Empty set)"],
         correct: 0,
         hint: { en: "2 is included (≤), 5 is excluded (<).", ta: "2 உண்டு, 5 இல்லை.", tg: "2 undu, 5 illa." },
         explain: { en: "Yes! {2, 3, 4}.", ta: "சரி! {2, 3, 4}.", tg: "Super! {2, 3, 4}." },
@@ -384,7 +376,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q5-2",
         conceptTag: "Union ∪",
         prompt: { en: "2. If A = {0, 1} and B = {2, 3}, what is A ∪ B?", ta: "2. A = {0, 1}, B = {2, 3} எனில் A ∪ B என்ன?", tg: "2. A = {0, 1}, B = {2, 3} na A ∪ B enna?" },
-        options: ["∅", "{0, 1, 2, 3}"],
+        options: ["∅","{0, 1, 2, 3}","∅ (Empty set)","{0}"],
         correct: 1,
         hint: { en: "Union puts ALL items together!", ta: "∪ அனைத்தையும் சேர்க்கும்!", tg: "∪ ellathaiyum serkkum!" },
         explain: { en: "Spot on! {0, 1, 2, 3}.", ta: "சரி! {0, 1, 2, 3}.", tg: "Super! {0, 1, 2, 3}." },
@@ -393,7 +385,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q5-3",
         conceptTag: "Intersection ∩",
         prompt: { en: "3. With A = {0, 1} and B = {2, 3}, what is A ∩ B?", ta: "3. A = {0, 1}, B = {2, 3} எனில் A ∩ B என்ன?", tg: "3. A = {0, 1}, B = {2, 3} na A ∩ B enna?" },
-        options: ["∅", "{0, 1, 2, 3}"],
+        options: ["∅","{0, 1, 2, 3}","∅ (Empty set)","{0}"],
         correct: 0,
         hint: { en: "No common items → empty set!", ta: "பொதுவான எண் இல்லாததால் ∅!", tg: "Common illana ∅!" },
         explain: { en: "Great! A ∩ B = ∅.", ta: "அருமை! ∅.", tg: "Super! ∅." },
@@ -408,7 +400,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q6-1",
         conceptTag: "Even Prime",
         prompt: { en: "1. Which is the ONLY even prime number?", ta: "1. ஒரே இரட்டைப் பகா எண் எது?", tg: "1. OREY even prime number edhu?" },
-        options: ["0", "2", "4"],
+        options: ["0","2","4","1"],
         correct: 1,
         hint: { en: "Every even number > 2 is divisible by 2.", ta: "2-க்கு மேல் உள்ள இரட்டை எண்கள் 2-ஆல் வகுபடும்.", tg: "2 dhaan even prime!" },
         explain: { en: "Yes! 2 is the only even prime.", ta: "சரி! 2.", tg: "Super! 2." },
@@ -417,7 +409,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q6-2",
         conceptTag: "Set Difference",
         prompt: { en: "2. If P = {1, 2, 3, 4} and Q = {2, 4}, what is P - Q?", ta: "2. P = {1, 2, 3, 4}, Q = {2, 4} எனில் P - Q என்ன?", tg: "2. P = {1, 2, 3, 4}, Q = {2, 4} na P - Q enna?" },
-        options: ["{2, 4}", "{1, 3}"],
+        options: ["{2, 4}","{1, 3}","∅ (Empty set)","{0}"],
         correct: 1,
         hint: { en: "Remove Q's items (2, 4) from P.", ta: "P-லிருந்து 2, 4-ஐ நீக்கவும்.", tg: "P-la irundhu 2, 4 remove pannunga." },
         explain: { en: "Correct! {1, 3}.", ta: "சரி! {1, 3}.", tg: "Correct! {1, 3}." },
@@ -426,7 +418,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q6-3",
         conceptTag: "Distributive -",
         prompt: { en: "3. A × (B - C) is always equal to:", ta: "3. A × (B - C) எதற்குச் சமம்?", tg: "3. A × (B - C) edhukku equal?" },
-        options: ["(A × B) - (A × C)", "(A × B) ∪ (A × C)"],
+        options: ["(A × B) - (A × C)","(A × B) ∪ (A × C)","None of the above","All of the above"],
         correct: 0,
         hint: { en: "Minus stays minus when A × distributes!", ta: "- அப்படியே - ஆக இருக்கும்!", tg: "- apdiye - aave irukkum!" },
         explain: { en: "Nailed it! (A × B) - (A × C).", ta: "சூப்பர்! (A × B) - (A × C).", tg: "Kalakkitinga! (A × B) - (A × C)." },
@@ -441,7 +433,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-ex3-1",
         conceptTag: "Relation Rule",
         prompt: { en: "1. If X = {1, 2} and Y = {8, 9}, is {(1, 8), (2, 9)} a relation from X to Y?", ta: "1. X = {1, 2}, Y = {8, 9} எனில் {(1, 8), (2, 9)} உறவா?", tg: "1. X = {1, 2}, Y = {8, 9} na {(1, 8), (2, 9)} relation-aa?" },
-        options: ["Yes (R ⊆ X × Y)", "No"],
+        options: ["Yes (R ⊆ X × Y)","No","Always true for all sets/values","False, order or condition fails"],
         correct: 0,
         hint: { en: "1, 2 ∈ X and 8, 9 ∈ Y.", ta: "அனைத்து எண்களும் கணங்களில் உள்ளன.", tg: "Ella numbers-um sets-la irukku." },
         explain: { en: "Yes! Every pair belongs to X × Y.", ta: "சரி! உறவு ஆகும்.", tg: "Super! Relation dhaan." },
@@ -450,7 +442,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-ex3-2",
         conceptTag: "∉ Check",
         prompt: { en: "2. Using X = {1, 2} and Y = {8, 9}, why is {(1, 8), (3, 9)} NOT a relation from X to Y?", ta: "2. {(1, 8), (3, 9)} ஏன் உறவு அல்ல?", tg: "2. {(1, 8), (3, 9)} yen relation illa?" },
-        options: ["Because 3 ∉ X", "Because 8 ∉ Y"],
+        options: ["Because 3 ∉ X","Because 8 ∉ Y","None of the above","All of the above"],
         correct: 0,
         hint: { en: "Check if 3 is in X = {1, 2}.", ta: "3 என்பது X-ல் உள்ளதா?", tg: "3 X-la irukkaa?" },
         explain: { en: "Correct! 3 ∉ X.", ta: "சரி! 3 ∉ X.", tg: "Correct! 3 ∉ X." },
@@ -465,7 +457,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-ex4-1",
         conceptTag: "Domain",
         prompt: { en: "1. If R = {(2, 5), (4, 7), (6, 9)}, what is the Domain?", ta: "1. R = {(2, 5), (4, 7), (6, 9)}-ன் மதிப்பகம் என்ன?", tg: "1. R = {(2, 5), (4, 7), (6, 9)}-oda Domain enna?" },
-        options: ["{5, 7, 9}", "{2, 4, 6}"],
+        options: ["{5, 7, 9}","{2, 4, 6}","∅ (Empty set)","{0}"],
         correct: 1,
         hint: { en: "Domain = FIRST numbers.", ta: "முதல் எண்கள்.", tg: "FIRST numbers." },
         explain: { en: "Yes! {2, 4, 6}.", ta: "சரி! {2, 4, 6}.", tg: "Super! {2, 4, 6}." },
@@ -474,7 +466,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-ex4-2",
         conceptTag: "Range",
         prompt: { en: "2. From the same R = {(2, 5), (4, 7), (6, 9)}, what is the Range?", ta: "2. அதே R-ன் வீச்சகம் என்ன?", tg: "2. Adhe R-oda Range enna?" },
-        options: ["{5, 7, 9}", "{2, 4, 6}"],
+        options: ["{5, 7, 9}","{2, 4, 6}","∅ (Empty set)","{0}"],
         correct: 0,
         hint: { en: "Range = SECOND numbers.", ta: "இரண்டாவது எண்கள்.", tg: "SECOND numbers." },
         explain: { en: "Right! {5, 7, 9}.", ta: "சரி! {5, 7, 9}.", tg: "Super! {5, 7, 9}." },
@@ -483,7 +475,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-ex4-3",
         conceptTag: "Set-Builder",
         prompt: { en: "3. Which rule connects (2, 5), (4, 7), (6, 9)?", ta: "3. (2, 5), (4, 7), (6, 9) ஆகியவற்றை இணைக்கும் விதி எது?", tg: "3. (2, 5), (4, 7), (6, 9)-oda rule enna?" },
-        options: ["y = x + 3", "y = x - 3"],
+        options: ["y = x + 3","y = x - 3","0","x"],
         correct: 0,
         hint: { en: "2 + 3 = 5, 4 + 3 = 7.", ta: "2 + 3 = 5.", tg: "2 + 3 = 5." },
         explain: { en: "Nailed it! y = x + 3.", ta: "சூப்பர்! y = x + 3.", tg: "Kalakkitinga! y = x + 3." },
@@ -498,7 +490,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q7-1",
         conceptTag: "Subset Check",
         prompt: { en: "1. Let P = {-2, 0, 2} and Q = {5, 6}. Which is a relation from P to Q?", ta: "1. P = {-2, 0, 2}, Q = {5, 6} எனில் எது உறவு?", tg: "1. P = {-2, 0, 2}, Q = {5, 6} na edhu relation?" },
-        options: ["{(-2, 5), (0, 6)}", "{(5, -2), (0, 6)}"],
+        options: ["{(-2, 5), (0, 6)}","{(5, -2), (0, 6)}","{(5, -2), (6, 0)}","∅ (Empty set)"],
         correct: 0,
         hint: { en: "First number must be in P, second in Q!", ta: "முதல் எண் P-லும், இரண்டாவது Q-லும் இருக்க வேண்டும்.", tg: "First P-la, second Q-la irukkanum." },
         explain: { en: "Yes! {(-2, 5), (0, 6)} ⊆ P × Q.", ta: "சரி! {(-2, 5), (0, 6)}.", tg: "Super! {(-2, 5), (0, 6)}." },
@@ -513,7 +505,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q8-1",
         conceptTag: "Square Limit",
         prompt: { en: "1. If A = {1, 2, ..., 20} and R pairs (x, x²), what is the largest x in Domain?", ta: "1. A = {1..20} எனில் (x, x²) உறவில் மிகப்பெரிய x எது?", tg: "1. A = {1..20} na (x, x²) relation-la largest x enna?" },
-        options: ["4 (since 4² = 16 ≤ 20)", "5 (since 5² = 25)"],
+        options: ["4 (since 4² = 16 ≤ 20)","5 (since 5² = 25)","None of the above","All of the above"],
         correct: 0,
         hint: { en: "25 is bigger than 20!", ta: "25 > 20!", tg: "25 > 20!" },
         explain: { en: "Yes! Stop at 4 (4² = 16 ≤ 20).", ta: "சரி! 4.", tg: "Super! 4." },
@@ -528,7 +520,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q9-1",
         conceptTag: "Rule y = x + 5",
         prompt: { en: "1. If R = {(x, y) | y = x + 5, x ∈ {1, 2}}, what is the Range?", ta: "1. y = x + 5, x ∈ {1, 2} எனில் வீச்சகம் என்ன?", tg: "1. y = x + 5, x ∈ {1, 2} na Range enna?" },
-        options: ["{1, 2}", "{6, 7}"],
+        options: ["{1, 2}","{6, 7}","∅ (Empty set)","{0}"],
         correct: 1,
         hint: { en: "1 + 5 = 6 and 2 + 5 = 7.", ta: "1 + 5 = 6, 2 + 5 = 7.", tg: "1 + 5 = 6, 2 + 5 = 7." },
         explain: { en: "Correct! Range = {6, 7}.", ta: "சரி! {6, 7}.", tg: "Super! {6, 7}." },
@@ -543,7 +535,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q10-1",
         conceptTag: "x = 2y",
         prompt: { en: "1. For {(x, y) | x = 2y, x ∈ {4, 6}, y ∈ {2, 3, 4}}, which pairs are in R?", ta: "1. x = 2y, x ∈ {4, 6}, y ∈ {2, 3, 4} எனில் R எது?", tg: "1. x = 2y, x ∈ {4, 6}, y ∈ {2, 3, 4} na R enna?" },
-        options: ["{(4, 2), (6, 3)}", "{(2, 4), (3, 6)}"],
+        options: ["{(4, 2), (6, 3)}","{(2, 4), (3, 6)}","∅ (Empty set)","{(0, 0)}"],
         correct: 0,
         hint: { en: "x = 2 × y, so x is double y!", ta: "x என்பது y-ன் இருமடங்கு!", tg: "x = 2 × y (double)!" },
         explain: { en: "Yes! (4, 2) and (6, 3).", ta: "சரி! {(4, 2), (6, 3)}.", tg: "Super! {(4, 2), (6, 3)}." },
@@ -558,7 +550,7 @@ export const CHAPTER1_REFLECTIONS = {
         id: "r-q11-1",
         conceptTag: "Pair Order",
         prompt: { en: "1. If xRy means 'x is the roll number of student y', which pair is correct?", ta: "1. xRy என்றால் 'x என்பது மாணவர் y-ன் வரிசை எண்'. சரியான ஜோடி எது?", tg: "1. xRy na 'x is roll number of y'. Correct pair edhu?" },
-        options: ["(101, Ravi)", "(Ravi, 101)"],
+        options: ["(101, Ravi)","(Ravi, 101)","∅ (Empty set)","{(0, 0)}"],
         correct: 0,
         hint: { en: "x = roll number comes FIRST!", ta: "x = வரிசை எண் முதலில் வரும்!", tg: "x = roll number FIRST varum!" },
         explain: { en: "Spot on! (101, Ravi).", ta: "சரி! (101, Ravi).", tg: "Super! (101, Ravi)." },
@@ -684,16 +676,33 @@ export function Chapter1Reflection({
               </div>
 
               {!isSolved && wrongForQ.length > 0 && (
-                <p className="text-xs font-bold text-rose-700">
-                  {isTa ? "குறிப்பு: " : isTg ? "Hint: " : "Hint: "}
-                  {pick(q.hint)}
-                </p>
+                <div className="rounded-xl bg-rose-50 border border-rose-200 p-3 space-y-1">
+                  <p className="text-xs font-black text-rose-800">
+                    {isTa
+                      ? `ஏன் "${q.options[wrongForQ[wrongForQ.length - 1]]}" சரியல்ல?`
+                      : isTg
+                      ? `Yen "${q.options[wrongForQ[wrongForQ.length - 1]]}" correct illa?`
+                      : `Why "${q.options[wrongForQ[wrongForQ.length - 1]]}" isn't right:`}
+                  </p>
+                  <p className="text-xs font-semibold text-rose-700">
+                    {pick(q.hint)}
+                  </p>
+                </div>
               )}
 
               {isSolved && (
-                <p className="text-xs font-bold text-emerald-800">
-                  {pick(q.explain)}
-                </p>
+                <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 space-y-1">
+                  <p className="text-xs font-black text-emerald-900">
+                    {isTa
+                      ? "விரிவான விளக்கம்:"
+                      : isTg
+                      ? "Detailed Explanation:"
+                      : "Detailed Explanation:"}
+                  </p>
+                  <p className="text-xs font-semibold text-emerald-800">
+                    {pick(q.explain)} {q.hint ? `(${pick(q.hint)})` : ""}
+                  </p>
+                </div>
               )}
             </div>
           );

@@ -87,10 +87,7 @@ export const BITE_SIZED_TASKS = {
         ta: "A × B = B × A ஆகுமா?",
         tg: "A × B = B × A varumaa?",
       },
-      options: [
-        "Yes, both have 6 pairs",
-        "No, because (1, 2) ≠ (2, 1)",
-      ],
+      options: ["Yes, both have 6 pairs","No, because (1, 2) ≠ (2, 1)","Always true for all sets/values","False, order or condition fails"],
       correct: 1,
       hint: {
         en: "Check if the pair (1, 2) is the same as (2, 1).",
@@ -181,7 +178,7 @@ export const BITE_SIZED_TASKS = {
         ta: "B = {0, 1}, C = {1, 2} எனில் B ∪ C என்ன?",
         tg: "B = {0, 1}, C = {1, 2} na B ∪ C enna?",
       },
-      options: ["{1}", "{0, 1, 2}", "{0, 2}"],
+      options: ["{1}","{0, 1, 2}","{0, 2}","∅ (Empty set)"],
       correct: 1,
       hint: { en: "Combine ALL elements from B and C.", ta: "B மற்றும் C இரண்டையும் சேர்க்கவும்.", tg: "B & C ellathaiyum serthukonga." },
       explain: { en: "Yes! B ∪ C = {0, 1, 2}, so A × (B ∪ C) has 2 × 3 = 6 pairs = (A × B) ∪ (A × C).", ta: "சரி! B ∪ C = {0, 1, 2}.", tg: "Super! B ∪ C = {0, 1, 2}." },
@@ -225,10 +222,7 @@ export const BITE_SIZED_TASKS = {
         ta: "A = B = {p, q} எனில் A × B என்ன?",
         tg: "A = B = {p, q} na A × B enna?",
       },
-      options: [
-        "{(p, p), (q, q)}",
-        "{(p, p), (p, q), (q, p), (q, q)}",
-      ],
+      options: ["{(p, p), (q, q)}","{(p, p), (p, q), (q, p), (q, q)}","∅ (Empty set)","{(0, 0)}"],
       correct: 1,
       hint: { en: "2 × 2 = 4 pairs! Include (p, q) and (q, p) too.", ta: "2 × 2 = 4 ஜோடிகள்!", tg: "2 × 2 = 4 pairs varanum!" },
       explain: { en: "Correct! All 4 pairs: {(p, p), (p, q), (q, p), (q, q)}.", ta: "சரி! 4 ஜோடிகளும் சரியே.", tg: "Correct! Ella 4 pairs-um." },
@@ -242,10 +236,7 @@ export const BITE_SIZED_TASKS = {
         ta: "A = {m, n}, B = ∅ எனில் எது சரி?",
         tg: "A = {m, n}, B = ∅ na edhu correct?",
       },
-      options: [
-        "A × B = ∅ and A × A = {(m, m), (m, n), (n, m), (n, n)}",
-        "A × B = {(m, 0), (n, 0)}",
-      ],
+      options: ["A × B = ∅ and A × A = {(m, m), (m, n), (n, m), (n, n)}","A × B = {(m, 0), (n, 0)}","A × B = ∅ and A × A = {(m, m), (n, m), (m, n), (n, n)}","∅ (Empty set)"],
       correct: 0,
       hint: { en: "∅ has no elements, so A × ∅ = ∅.", ta: "A × ∅ = ∅.", tg: "A × ∅ = ∅." },
       explain: { en: "Spot on! A × B = B × A = ∅, and A × A has 4 pairs.", ta: "அருமை! A × B = B × A = ∅.", tg: "Super! A × B = B × A = ∅." },
@@ -261,7 +252,7 @@ export const BITE_SIZED_TASKS = {
         ta: "B = {10-க்குக் குறைவான பகா எண்கள்} எனில் B என்ன?",
         tg: "B = {prime numbers < 10} na B enna?",
       },
-      options: ["{2, 3, 5, 7}", "{1, 2, 3, 5, 7}", "{2, 3, 5, 7, 9}"],
+      options: ["{2, 3, 5, 7}","{1, 2, 3, 5, 7}","{2, 3, 5, 7, 9}","∅ (Empty set)"],
       correct: 0,
       hint: { en: "1 is not prime and 9 = 3 × 3 is not prime.", ta: "1 மற்றும் 9 பகா எண்கள் அல்ல.", tg: "1 & 9 prime illa." },
       explain: { en: "Yes! B = {2, 3, 5, 7}.", ta: "சரி! B = {2, 3, 5, 7}.", tg: "Super! B = {2, 3, 5, 7}." },
@@ -312,10 +303,7 @@ export const BITE_SIZED_TASKS = {
         ta: "A = {5, 6} எனில் A × A என்ன?",
         tg: "A = {5, 6} na A × A enna?",
       },
-      options: [
-        "{(5, 5), (5, 6), (6, 5), (6, 6)}",
-        "{(5, 6), (6, 5)}",
-      ],
+      options: ["{(5, 5), (5, 6), (6, 5), (6, 6)}","{(5, 6), (6, 5)}","{(5, 5), (6, 5), (5, 6), (6, 6)}","∅ (Empty set)"],
       correct: 0,
       hint: { en: "Include (5, 5) and (6, 6) too — 2 × 2 = 4 pairs!", ta: "4 ஜோடிகள் வர வேண்டும்!", tg: "4 pairs varanum!" },
       explain: { en: "Yes! LHS = {(5, 5), (5, 6), (6, 5), (6, 6)}.", ta: "சரி! LHS = 4 ஜோடிகள்.", tg: "Super! 4 pairs." },
@@ -329,10 +317,7 @@ export const BITE_SIZED_TASKS = {
         ta: "(B × B) ∩ (C × C)-ல் உள்ள பொது ஜோடிகள் எவை?",
         tg: "(B × B) ∩ (C × C)-la common pairs edhu?",
       },
-      options: [
-        "{(5, 5), (5, 6), (6, 5), (6, 6)} — matches A × A!",
-        "{(4, 4), (7, 7)}",
-      ],
+      options: ["{(5, 5), (5, 6), (6, 5), (6, 6)} — matches A × A!","{(4, 4), (7, 7)}","{(5, 5), (6, 5), (5, 6), (6, 6)} — matches A × A!","∅ (Empty set)"],
       correct: 0,
       hint: { en: "Only pairs using {5, 6} appear in both B × B and C × C.", ta: "{5, 6} கொண்டு உருவாகும் ஜோடிகள் மட்டுமே பொதுவானவை.", tg: "{5, 6} pairs mattum dhaan rendulayum varum." },
       explain: { en: "Verified! LHS = RHS.", ta: "நிரூபிக்கப்பட்டது! LHS = RHS.", tg: "Verified! LHS = RHS." },
@@ -363,10 +348,7 @@ export const BITE_SIZED_TASKS = {
         ta: "{3} × {3, 5} என்ன? இது சமமா?",
         tg: "{3} × {3, 5} enna? Equal-aa?",
       },
-      options: [
-        "{(3, 3), (3, 5)} — Yes, True!",
-        "{(3, 5)} — False",
-      ],
+      options: ["{(3, 3), (3, 5)} — Yes, True!","{(3, 5)} — False","{(3, 3), (5, 3)} — Yes, True!","∅ (Empty set)"],
       correct: 0,
       hint: { en: "Pair 3 with 3 and 3 with 5.", ta: "3-ஐ 3 மற்றும் 5 உடன் ஜோடி சேர்க்கவும்.", tg: "3-a 3 & 5 kooda pair pannunga." },
       explain: { en: "Yes! Both LHS and RHS equal {(3, 3), (3, 5)}.", ta: "சரி! LHS = RHS = {(3, 3), (3, 5)}.", tg: "Super! True!" },
@@ -398,10 +380,7 @@ export const BITE_SIZED_TASKS = {
         ta: "B ∪ C மற்றும் B ∩ C எவை?",
         tg: "B ∪ C & B ∩ C enna?",
       },
-      options: [
-        "B ∪ C = {2, 3, 4, 5} and B ∩ C = {3}",
-        "B ∪ C = {3} and B ∩ C = {2, 3, 4, 5}",
-      ],
+      options: ["B ∪ C = {2, 3, 4, 5} and B ∩ C = {3}","B ∪ C = {3} and B ∩ C = {2, 3, 4, 5}","None of the above","All of the above"],
       correct: 0,
       hint: { en: "∪ combines all; ∩ takes only the common 3.", ta: "∪ எல்லாம், ∩ பொதுவான 3 மட்டும்.", tg: "∪ ellaam, ∩ common 3 mattum." },
       explain: { en: "Correct! Using these verifies all 3 distributive properties.", ta: "சரி! மூன்று பண்புகளும் நிரூபிக்கப்படுகின்றன.", tg: "Correct! Ellame verify aayidum." },
@@ -449,7 +428,7 @@ export const BITE_SIZED_TASKS = {
         ta: "R₁ = {(3,7), (4,7), (7,10), (8,1)} என்பது A-லிருந்து B-க்கு உறவா?",
         tg: "R₁ = {(3,7), (4,7), (7,10), (8,1)} A to B relation-aa?",
       },
-      options: ["Yes, every pair is in A × B", "No, there is an outsider"],
+      options: ["Yes, every pair is in A × B","No, there is an outsider","Always true for all sets/values","False, order or condition fails"],
       correct: 0,
       hint: { en: "3,4,7,8 ∈ A and 7,10,1 ∈ B!", ta: "அனைத்து முதல் எண்களும் A-ல், இரண்டாவது B-ல் உள்ளன.", tg: "Ella first numbers A-la, second numbers B-la irukku!" },
       explain: { en: "Yes! R₁ ⊆ A × B, so R₁ IS a relation.", ta: "சரி! R₁ ஒரு உறவு.", tg: "Super! R₁ relation dhaan." },
@@ -463,7 +442,7 @@ export const BITE_SIZED_TASKS = {
         ta: "R₂ = {(3,1), (4,12)} என்பது உறவா?",
         tg: "R₂ = {(3,1), (4,12)} relation-aa?",
       },
-      options: ["Yes", "No, because 12 ∉ B"],
+      options: ["Yes","No, because 12 ∉ B","Always true for all sets/values","False, order or condition fails"],
       correct: 1,
       hint: { en: "Check (4, 12): is 12 in B = {1, 7, 10}?", ta: "12 என்பது B-ல் உள்ளதா?", tg: "12 B-la irukkaa?" },
       explain: { en: "Right! (4, 12) ∉ A × B, so R₂ is NOT a relation.", ta: "சரி! R₂ உறவு அல்ல.", tg: "Correct! R₂ relation illa." },
@@ -477,7 +456,7 @@ export const BITE_SIZED_TASKS = {
         ta: "R₃-ல் B = {1, 7, 10}-ல் இல்லாத எண்கள் எவை?",
         tg: "R₃-la B = {1, 7, 10}-la illaadha numbers edhu?",
       },
-      options: ["8 and 11 (from (7,8) and (8,11))", "None — all are in B"],
+      options: ["8 and 11 (from (7,8) and (8,11))","None — all are in B","8 and 11 (from (8, 7) and (11, 8))","∅ (Empty set)"],
       correct: 0,
       hint: { en: "Look at (7, 8) and (8, 11).", ta: "(7, 8) மற்றும் (8, 11) பாருங்கள்.", tg: "(7, 8) & (8, 11) paarunga." },
       explain: { en: "Spot on! 8 ∉ B and 11 ∉ B, so R₃ is NOT a relation.", ta: "சரி! R₃ உறவு அல்ல.", tg: "Super! R₃ relation illa." },
@@ -789,7 +768,18 @@ export function BiteSizedQuestion({
             })}
           </div>
           {wrongMcq.length > 0 && !isCurrentDone && (
-            <p className="text-xs font-bold text-rose-700">{pick(task.hint)}</p>
+            <div className="rounded-xl bg-rose-50 border border-rose-200 p-3 space-y-1">
+              <p className="text-xs font-black text-rose-800">
+                {isTa
+                  ? `ஏன் "${task.options[wrongMcq[wrongMcq.length - 1]]}" சரியல்ல?`
+                  : isTg
+                  ? `Yen "${task.options[wrongMcq[wrongMcq.length - 1]]}" correct illa?`
+                  : `Why "${task.options[wrongMcq[wrongMcq.length - 1]]}" isn't right:`}
+              </p>
+              <p className="text-xs font-semibold text-rose-700">
+                {pick(task.hint)}
+              </p>
+            </div>
           )}
         </div>
       )}
@@ -880,9 +870,17 @@ export function BiteSizedQuestion({
       {/* Feedback & Next mini-question */}
       {isCurrentDone && (
         <div className="rounded-xl bg-emerald-50 border-2 border-emerald-300 p-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-start gap-2 text-xs sm:text-sm font-bold text-emerald-900">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-            <span>{pick(task.explain)}</span>
+          <div className="space-y-1 text-xs sm:text-sm font-bold text-emerald-900">
+            <div className="flex items-start gap-2">
+              <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+              <span>{pick(task.explain)}</span>
+            </div>
+            {task.hint && (
+              <p className="text-xs font-semibold text-emerald-800 pl-6">
+                {isTa ? "காரணம்: " : isTg ? "Reason: " : "Why: "}
+                {pick(task.hint)}
+              </p>
+            )}
           </div>
           <button
             type="button"
